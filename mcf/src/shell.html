@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>what is mean curvature flow?</title>
+<style>
+:root{--ink:#142f39;--muted:#576f76;--teal:#006e65;--bg:#f2f5f4;--line:#dce5e3;--deep:#102b36;--amber:#b6542f;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans CJK TC",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:1px solid #ccd9d7;background:white;border-radius:7px;font-size:13px;font-weight:550;padding:7px 12px;min-height:35px}
+button:hover,select:hover{background:#edf5f2;border-color:#9abbb4}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #eba253;outline-offset:3px}
+button.solid,button.solid:hover{background:var(--teal);border-color:var(--teal);color:white}
+button.soft{border-color:transparent;background:#e6f3ef;color:var(--teal)}
+button.plain{border-color:transparent;background:transparent;color:var(--muted)}
+button.plain:hover{color:var(--teal);background:#eaf3ef}
+svg{vertical-align:middle}
+.shell{max-width:1490px;padding:0 3.2%;margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.head{min-height:68px}
+.brand{display:flex;align-items:center;gap:12px}
+h1{margin:0;font:600 25px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.8px}
+.sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px}
+h2,h3,p{margin:0}h2{font-size:16px;font-weight:650}h3{font-size:15px}
+main{padding:20px 0 32px}
+.mono,output,td,.mathnum{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.math{font:italic 17px Georgia,"Times New Roman",serif}
+.small,small{font-size:12px;color:var(--muted)}
+.teal{color:var(--teal)}.orange{color:var(--amber)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 15px}
+.picker{display:flex;align-items:center;gap:7px}
+#model{background:white;font-size:14px;min-width:175px;padding-right:10px;max-width:100%}
+#scales{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:3px;border-radius:8px;background:#e4eae9}
+#scales button{padding:5px 10px;border:0;min-height:30px;min-width:41px;color:var(--muted);background:transparent;font:13px var(--mono);border-radius:5px}
+#scales button:hover{background:#f6fbfa}
+#scales button[aria-pressed=true]{color:white;background:var(--teal);font-weight:650}
+.board{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(334px,1fr);gap:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.lab{border:0;display:flex;flex-direction:column}
+.dark{background:var(--deep);color:#fff;padding:18px 20px 11px;display:flex;flex-direction:column;flex:1}
+.dark .small{color:#b2c6ce}
+.dark button{background:transparent;border-color:#3b5761;color:#deeff1;min-height:30px;padding:5px 11px;font-size:12px}
+.dark button:hover{background:#224451}
+.dark button[aria-pressed=true]{background:#ecfaf7;color:#16343e;border-color:transparent}
+.seg{display:flex;gap:3px;align-items:center}
+.seg button{border-radius:6px}
+.plot{position:relative;flex:1;min-height:320px;margin:7px 0}
+canvas{display:block;width:100%}
+#scope{position:absolute;inset:0;height:100%;touch-action:pan-y}
+#scope.drag{cursor:grab;touch-action:none}
+#scope.drag:active{cursor:grabbing}
+#legend{display:flex;align-items:center;gap:7px 17px;justify-content:center;flex-wrap:wrap;font:12px var(--mono);min-height:32px}
+#legend span,.key{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;vertical-align:middle;width:19px;border-top:2px solid currentColor}
+.time{padding:15px 19px 16px;border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0}
+#play{min-width:71px}
+#stamp{font-size:18px;font-weight:650;color:var(--teal)}
+.pills button{border:1px solid var(--line);padding:3px 9px;min-width:33px;min-height:29px;font-family:var(--mono);font-size:12px}
+.pills{gap:5px}
+input[type=range]{margin:12px 0 0;width:100%;accent-color:var(--teal);cursor:ew-resize;min-height:18px}
+.axis{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);gap:5px}
+.right{display:grid;grid-template-rows:auto 1fr;gap:14px;min-width:0}
+.side{padding:15px 17px}
+#world{height:134px;margin:4px 0}
+#equation{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px/1.7 var(--mono);margin-top:5px;color:#46646d}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.info{font:11px/1.5 var(--mono);color:var(--muted)}
+#entropy{height:154px;cursor:crosshair;touch-action:pan-y}
+.numbers{margin-top:7px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 18px;font-size:12px}
+.numbers b{font:600 16px var(--mono)}
+#maxcenter{margin-top:3px;font-size:12px;min-height:20px}
+.note{font-size:12px;color:var(--muted);line-height:1.64}
+#checkline{display:flex;flex-wrap:wrap;gap:7px 20px;align-items:center;margin:10px 1px;color:var(--muted);font-size:12px}
+#checkline b{font-weight:550;color:var(--teal)}
+#refineResult{color:var(--teal);font-weight:600}
+.results{padding:18px 20px;margin-top:13px}
+#question{margin:5px 0 12px;color:var(--muted);font-size:13px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}
+td,th{padding:7px 13px;border-bottom:1px solid #e8eeee}
+th{font-weight:500;color:var(--muted);background:#f6f8f8;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td button{border:none;background:none;padding:2px;min-height:24px;font:600 13px var(--mono);color:var(--teal)}
+tr.pick td{background:#e4f4ef;color:#005e56;font-weight:600}
+tr.pick td:first-child{box-shadow:inset 3px 0 var(--teal)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f1f8f5}
+tr:last-child td{border-bottom:0}
+#tableNote{margin-top:11px}
+footer{padding:14px 1px 8px;font-size:12px;color:var(--muted)}
+dialog{color:var(--ink);max-height:90vh;width:min(94vw,680px);padding:24px;border:0;border-radius:14px;box-shadow:0 18px 90px #0003}
+dialog::backdrop{background:#102b3666}
+dialog p,dialog li{font-size:14px;line-height:1.77}
+dialog p{margin:8px 0 12px}
+dialog h3{margin-top:18px;color:var(--teal)}
+dialog h2{font-size:19px}
+dialog a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+dialog input{border:1px solid var(--line);border-radius:6px;font:14px var(--mono);padding:10px;width:100%;display:block;margin:4px 0 14px}
+dialog label{font-weight:600;margin:7px 0;display:block}
+.close{font-size:17px;line-height:1}
+.formula{font:17px/1.7 Georgia,serif;color:var(--teal);text-align:center;background:#edf6f4;padding:9px;border-radius:7px}
+#error{padding:9px 16px;border-radius:7px;margin-bottom:14px;color:#8e351d;background:#feece5}
+#busy{position:fixed;inset:0;display:grid;place-content:center;background:#edf2f065;backdrop-filter:blur(3px);z-index:3}
+#busy[hidden],[hidden]{display:none!important}
+#busy>div{border:1px solid var(--line);background:white;padding:18px 24px;box-shadow:0 6px 30px #233f491c;border-radius:12px}
+.spin{width:16px;height:16px;border:2px solid #b2d4ce;border-right-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1120px){.shell{padding:0 2%}.board{grid-template-columns:minmax(0,1.62fr) minmax(319px,1fr);gap:12px}#scales button{padding:5px 7px;min-width:35px}.dark{padding:15px 14px 10px}.side{padding:13px 14px}.toolbar{gap:10px}.picker{gap:4px}.time{padding:13px}}
+@media(max-width:950px){.board{display:block}.right{margin-top:12px;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px}.plot{min-height:344px}.chooser{order:3;width:100%}#scales{flex:1}#scales button{flex:1}#world{height:155px}.sub{display:none}.head{min-height:62px}.results{padding:15px}}
+@media(max-width:670px){.shell{padding:0 12px}.head{gap:4px;min-height:58px}.head .row{gap:2px}.head button{font-size:12px;padding:6px 7px}.brand{gap:6px}.brand svg{width:30px}h1{font-size:20px}.toolbar{gap:9px}.picker{display:flex}#model{font-size:13px;min-width:0;max-width:43vw}.chooser{gap:5px;flex-direction:column;align-items:start}#scales{width:100%;gap:1px}#scales button{font-size:12px;padding:4px 2px;min-width:26px}.right{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto}.plot{min-height:300px}.dark{padding:13px 10px 7px}.dark button{padding:5px 7px}.dark h2{font-size:14px}.time{padding:11px 12px}.time .row{gap:6px}#stamp{font-size:16px}.pills button{padding:4px 7px;min-width:30px}#world{height:140px}#legend{gap:6px 12px;padding-bottom:4px}.axis span:nth-child(2){display:none}.side{padding:14px 15px}.head .more{display:none}.results{padding:14px 12px}td,th{padding:7px 10px}main{padding-top:12px}.small{font-size:11.5px}#refine{font-size:12px;padding:6px 8px}#edit{padding:6px 8px}}
+@media(max-width:370px){.brand svg{display:none}.picker{width:100%}#model{max-width:65vw}.plot{min-height:265px}#stamp{font-size:15px}.head h1{font-size:18px}.dark .seg button{font-size:11px}}
+@media(max-width:670px){#plotTitle .small{display:none}#scales button{flex:1 0 auto}.dark .row{gap:6px}#scaleName{font-size:12px}.time .pills{gap:3px}.pills button{padding:4px 6px}}
+.head{min-height:76px}
+h1{font-size:clamp(25px,2.25vw,36px);letter-spacing:-1px;color:#102f3c}
+button{font-size:14px}h2{font-size:18px}
+.actions{gap:14px}.language,.steps{display:flex;gap:2px}
+.language{border:1px solid var(--line);border-radius:8px;padding:3px}
+.language button{min-height:30px;padding:4px 10px;border:none;background:transparent;font-size:13px}
+.language button[aria-pressed=true]{background:#e2f4ee;color:var(--teal)}
+.steps{gap:28px;border-bottom:1px solid #d4dfdc}
+.steps button{border:0;border-radius:0;background:none;color:#536b72;font-size:15px;padding:14px 3px 12px;border-bottom:3px solid transparent}
+.steps button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal);font-weight:650}
+.steps button:hover{color:#006e65}
+.lecture{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(330px,1fr);gap:16px}
+.meshPanel{display:flex;flex-direction:column}
+.meshDark{background:radial-gradient(ellipse at 49% 48%,#1e4351,#102c38 70%,#102934);color:white;padding:17px 21px;display:flex;flex-direction:column;flex:1}
+.meshDark button{border-color:#53717a;background:#0d293360;min-height:31px;padding:6px 11px;color:#d3ebee;font-size:13px}
+.meshDark button:hover,.meshDark button[aria-pressed=true]{background:#eff9f9;color:#164250}
+.stage{position:relative;min-height:clamp(315px,48vh,580px);flex:1}
+#globe{position:absolute;inset:0;height:100%;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+#meshLoading{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:center;background:#102b36a8}
+#meshLoading .spin{border-right-color:#35d5b6}
+.legend3{display:flex;align-items:center;flex-wrap:wrap;gap:7px 19px;color:#deeced;font-size:14px}
+.gesture{font-size:13px;color:#bed1d6;margin-left:auto}
+.meshTime{padding:13px 20px 16px;border:none}
+.meshTime input{margin-top:9px}
+#meshT{font:600 18px var(--mono);color:var(--teal)}
+#goMesh{min-width:93px}
+.insight{display:flex;flex-direction:column;gap:14px;min-width:0}
+.insight section{padding:17px 21px}
+.insight .plain{font-size:13px;padding:4px;min-height:28px;color:var(--teal)}
+.insight p{color:#3f5a64;font-size:15px;line-height:1.7}
+.areaPanel{display:flex;flex-direction:column;flex:1}
+#areaPlot{height:clamp(125px,17vh,202px);cursor:crosshair;margin-top:8px;flex:1;min-height:120px}
+.readout{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:11px;border-top:1px solid #e2ebeb;font-size:16px}
+#pointDirection{font-size:15px;font-weight:600}
+.areaText b,#areaDiff,#pointH{font-size:17px;font-weight:600}
+.endnote{margin-top:13px;color:#36545e;font-size:14px}
+#research .side h2{font-size:16px}
+#research .dark h2{font-size:16px}
+math{font-family:'Latin Modern Math','STIX Two Math','Cambria Math',math;font-size:1.13em}
+math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%;font-size:1em}
+.heroMath,.mathDisp{color:#006555;font-size:clamp(21px,1.7vw,27px);padding:15px 4px;text-align:center;overflow-x:auto}
+.heroMath{margin:8px 0 12px;background:#edf6f3;border-radius:9px}
+#equation{font:15px/1.5 Georgia,serif;min-height:27px;padding:3px 0;overflow:auto}
+#equation .mathDisp{font-size:17px;padding:2px 0}
+#equation math{margin:0}
+#methods{width:min(96vw,980px);max-height:92dvh;padding:0;border:1px solid #d8e7e3;overflow:hidden}
+.notewrap{max-height:91dvh;display:flex;flex-direction:column}
+.notehead{padding:18px 28px 0;border-bottom:1px solid #dce7e3}
+.notebar{display:flex;gap:5px;overflow:auto;padding-bottom:10px;margin-top:14px}
+.notebar button{white-space:nowrap;border:none;font-size:14px;color:#526d74;flex:1}
+.notebar button[aria-pressed=true]{background:#e2f3ef;color:#00675b}
+#pages{min-height:0;overflow-y:auto;padding:20px clamp(18px,4vw,58px);overscroll-behavior:contain}
+#pages h3{font-size:clamp(21px,2.1vw,27px);line-height:1.3;margin-top:0;color:var(--ink);letter-spacing:-.2px}
+#pages h4{font-size:19px;color:var(--teal);margin:20px 0 6px}
+#pages p,#pages li{font-size:clamp(16px,1.3vw,19px);line-height:1.68}
+#pages ul{padding-left:20px}
+#pages .mathDisp{margin:14px auto;background:#eff7f4;border-radius:8px;padding:15px 10px}
+#pages a{font-size:15px}
+.notefloor{padding:11px 24px;border-top:1px solid var(--line)}
+#methodCount{color:var(--muted);font-family:var(--mono)}
+#pages p.prompt{color:#006557;padding-left:13px;border-left:3px solid #61c3ae}
+@media(max-width:1150px){.insight section{padding:14px 16px}.insight p{font-size:14px}.heroMath{padding:12px 5px}.stage{min-height:324px}.lecture{grid-template-columns:minmax(0,1.6fr) minmax(315px,1fr)}.gesture{font-size:12px}}
+@media(max-width:910px){.head{min-height:65px}.lecture{display:block}.insight{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}.meshDark{padding:14px 16px}.stage{min-height:clamp(280px,42vh,455px)}.actions{gap:3px}.mini{gap:5px}.actions button{font-size:13px}#areaPlot{max-height:145px}.meshTime{padding:10px 15px}#intro{padding-top:14px}}
+@media(max-width:690px){.insight{display:flex}.head{padding:10px 0;gap:7px}.steps{gap:13px}.steps button{font-size:13px;padding:10px 0 8px}h1{font-size:clamp(20px,5.9vw,26px)}.head .brand{width:100%;justify-content:center}.actions{flex:1;justify-content:space-between}.mini button{padding:4px 6px;font-size:12px}.language button{font-size:13px;min-height:29px}.meshDark{padding:14px 11px}.meshDark h2{font-size:15px}.stage{min-height:clamp(240px,74vw,370px)}.legend3{font-size:12px;gap:4px 12px}.gesture{margin:0}.meshTime{padding:10px}.meshTime button{font-size:12px;padding:6px 9px}#goMesh{min-width:66px}#meshT{font-size:15px}.notehead{padding:10px 13px 0}.notebar{margin-top:6px}.notebar button{font-size:13px;padding:6px 8px}.notefloor{padding:8px 14px}#pages{padding:18px 15px}#pages .mathDisp{font-size:19px}.endnote .small{display:none}#methods{width:98vw}}
+@media(max-height:770px) and (min-width:911px){.head{min-height:58px}.steps button{padding:9px 3px}main{padding:13px 0}.meshDark{padding:11px 17px}.meshTime{padding:9px 17px}.stage{min-height:295px}.insight section{padding:11px 17px}.heroMath{padding:10px 3px;margin:6px 0 9px;font-size:21px}.insight p{font-size:14px}#areaPlot{min-height:108px;height:112px}.readout{padding-top:7px;margin-top:7px}.endnote{margin-top:7px}}
+</style>
+@@style@@</head>
+<body>
+<header><div class="shell"><div class="row between head">
+<div class="brand"><svg width="44" height="42" viewBox="0 0 44 42" fill="none" stroke="#007b6b" stroke-width="1.7" aria-hidden="true"><g transform="translate(22 21) rotate(-25)"><ellipse rx="20" ry="11"/><ellipse rx="15" ry="9"/><ellipse rx="10" ry="7"/><ellipse rx="5" ry="5"/></g></svg><h1 data-slot="title"></h1></div>
+<div class="row actions"><button class="plain" id="help">Methods &amp; limits</button>
+<select hidden id="marks" aria-label="Saved views"><option>Saved views</option></select><button id="editTalk" class="soft">Edit talk</button></div>
+</div></div></header>
+<div class="shell">
+<nav class="steps"><button id="introNav" aria-pressed="true">01　Closed surfaces</button><button id="researchNav" aria-pressed="false">02　Blow-up analysis</button></nav>
+<main id="intro">
+<div class="lecture">
+<section class="panel meshPanel">
+<div class="meshDark">
+<div class="row between"><h2 data-slot="surface"></h2><div class="row mini"><button id="meshLines" aria-pressed="false">Mesh</button><button id="resetView">Reset view</button></div></div>
+<div class="stage"><canvas id="globe" role="img" aria-label="Rotate the irregular surface or select a point to inspect its velocity"></canvas>
+<div id="meshLoading" role="status"><div class="spin"></div> <span id="solveTxt">Computing the flow…</span></div></div>
+<div class="legend3"><span><i class="dot" style="background:#6ddfd4"></i>Inward</span><span><i class="dot" style="background:#ffab74"></i>Outward</span><span class="gesture">Drag to rotate · Click to inspect velocity</span></div>
+</div>
+<div class="time meshTime">
+<div class="row between"><div class="row"><button id="goMesh" class="solid" disabled>▶ Play</button><button id="rewind">↺ Restart</button></div><output id="meshT">t = 0.000</output></div>
+<input id="meshTime" min="0" max="200" step="1" value="0" type="range" aria-label="Flow time">
+<div class="axis"><span>0</span><span>Flow time t</span><span>0.20</span></div>
+</div>
+</section>
+<div class="insight">
+<section class="panel pointPanel">
+<div class="row between"><h2 data-slot="velocity"></h2><button id="velNotes" class="plain">Definition ↗</button></div>
+<div class="heroMath" data-slot="speed-law"></div>
+<p data-slot="speed-tip"></p>
+<div class="readout"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">H =</annotation></semantics></math> <b id="pointH" class="mono">—</b></span><span id="pointDirection"></span></div>
+</section>
+<section class="panel areaPanel">
+<div class="row between"><h2 data-slot="area"></h2><button id="areaNotes" class="plain">Derivation ↗</button></div>
+<div class="heroMath" data-slot="area-law"></div>
+<div class="row between"><span class="areaText"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|M_t|</annotation></semantics></math>　<b id="areaNow" class="mono">—</b></span><span id="areaDiff" class="mono teal"></span></div>
+<canvas id="areaPlot" role="img" aria-label="Surface area versus time. Select a time on the plot."></canvas>
+</section>
+</div>
+</div>
+<div class="row between endnote"><span data-slot="caption"></span><span class="small">Space to play or pause　← → step</span></div>
+</main>
+<main id="research" hidden>
+<div class="toolbar">
+<div class="picker"><select id="model" aria-label="Surface experiment"></select><button id="edit" aria-label="Edit initial curve"><i>ƒ</i> <span>Initial curve</span></button></div>
+<div class="row chooser"><strong id="scaleName">Base scale Qᵢ</strong><div id="scales" role="group" aria-label="Curvature at the chosen basepoint"></div></div>
+<button id="refine" class="soft">Refine mesh</button>
+</div>
+<div id="error" hidden role="alert"></div>
+<div class="board">
+<section class="panel lab">
+<div class="dark">
+<div class="row between"><h2 id="plotTitle">Blow-up</h2>
+<div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div></div>
+<div id="anchorRead" class="small mono" style="margin-top:6px"></div>
+<div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
+<div id="legend"></div>
+</div>
+<div class="time">
+<div class="row between">
+<div class="row"><button id="play" class="solid">▶ Play</button><output id="stamp">s = −1</output></div>
+<div class="row pills"><button id="earliest">Earliest</button><button data-s="-64">−64</button><button data-s="-4">−4</button><button data-s="-1">−1</button><button data-s="0">0</button></div>
+</div>
+<input id="time" type="range" min="0" max="2400" step="1" value="2200" aria-label="Rescaled time s">
+<div class="axis"><span id="begin"></span><span>Rescaled time s · log scale</span><span>0  Basepoint</span></div>
+</div>
+</section>
+<div class="right">
+<section class="panel side">
+<div class="row between"><h2 data-slot="profile"></h2><span id="physical" class="mono small"></span></div>
+<div id="equation" aria-label="Initial equation"></div>
+<canvas id="world" role="img" aria-label="Whole profile, fixed basepoint and Gaussian center"></canvas>
+<div class="row between small"><span><i class="dot" style="background:#b6542f"></i>Basepoint pᵢ</span><span style="color:#006e65">⊕ Gaussian center</span><span id="crossings"></span></div>
+</section>
+<section class="panel side">
+<div class="row between"><h2 data-slot="entropy"></h2><button id="def" class="plain" style="min-height:23px;padding:1px 3px;font-size:12px">Reading the plot ↗</button></div>
+<div class="numbers">
+<span class="key teal"><i class="sw"></i> λ̂ <b id="lambda"></b></span>
+<span class="key orange"><i class="sw" style="border-top-style:dashed"></i> Θᵢ <b id="theta"></b></span>
+</div>
+<canvas id="entropy" role="img" aria-label="Estimated global entropy and fixed-basepoint Huisken ratio. Click to select a time."></canvas>
+<div id="maxcenter" class="mono small"></div>
+<div id="hint" class="note"></div>
+</section>
+</div>
+</div>
+<div id="checkline"><span id="runInfo" role="status"></span><span id="refineResult"></span></div>
+<section class="panel results">
+<div class="row between"><h2 data-slot="comparison"></h2><span class="small" id="readS"></span></div>
+<p id="question"></p>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p class="note" id="tableNote"></p>
+</section>
+<footer>This experiment covers finite time windows with regular base times. Longer histories alone neither establish Type II behavior nor prove the existence of an ancient limit.</footer>
+</main>
+</div>
+<div id="busy" hidden><div class="row"><span class="spin"></span><span id="progress" role="status">Solving MCF…</span><button id="abort" hidden>Cancel</button></div></div>
+<dialog id="editor"><div class="row between"><h2>Initial generating curve</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Enter a smooth, regular, periodic curve for u ∈ [0, 2π]. At a self-intersection the branches keep their separate parameter order.</p>
+<label for="kind">Surface construction</label><select id="kind"><option value="rot">Revolve about z, r &gt; 0</option><option value="prod">Plane curve × ℝ</option></select>
+<label id="xl" for="x"></label><input id="x" spellcheck="false" maxlength="250">
+<label id="yl" for="y"></label><input id="y" spellcheck="false" maxlength="250">
+<p class="note">Use u, pi, sin, cos, tan, exp, log, sqrt, abs, asin, acos, atan, sinh, cosh and ^. Try 2sin(u) and 2 + 0.62sin(2u). Checks at the endpoints and sampled points can miss singular behavior between nodes.</p>
+<p id="bad" role="alert" class="orange"></p>
+<div class="row between"><button id="eg">Asymmetric example</button><button class="solid" id="apply">Run flow</button></div>
+</dialog>
+<dialog id="methods" aria-labelledby="methodsTitle"><div class="notewrap">
+<div class="notehead"><div class="row between"><h2 id="methodsTitle">Methods &amp; limits</h2><div class="row"><button id="editPage" class="soft">Edit page</button><button class="plain close" aria-label="Close">×</button></div></div>
+<div class="notebar"></div></div>
+<div id="pages"></div><div class="row between notefloor"><button id="prevNote">← Previous</button><span id="methodCount"></span><button id="nextNote" class="solid">Next →</button></div>
+</div></dialog>
+<template id="eq-rot"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.2</mn><mo>sin</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0.62</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=2.2\sin u,\quad r=2+0.62\sin(2u)</annotation></semantics></math></div></template>
+<template id="eq-eight"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2.2</mn><mo>sin</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mn>0.62</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=2.2\sin u,\quad y=0.62\sin(2u)</annotation></semantics></math></div></template>
+<template id="eq-multi"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0.62</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=2\sin(2u),\quad r=2+0.62\sin(3u)</annotation></semantics></math></div></template>
+<template id="eq-torus"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.25</mn><mo>cos</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0.65</mn><mo>sin</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">z=1.25\cos u,\quad r=2+0.65\sin u</annotation></semantics></math></div></template>
+<template id="eq-circle"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo>cos</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mo>sin</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">x=\cos u,\quad y=\sin u</annotation></semantics></math></div></template>
+<template id="eq-oval"><div class="mathDisp"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>y</mi><mo>=</mo><msup><mi>e</mi><mi>t</mi></msup><mo>cosh</mo><mi>x</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos y=e^t\cosh x,\quad t&lt;0</annotation></semantics></math></div></template>
+@@editor@@
+<script id="kernel">@@kernel@@</script>
+<script id="meshKernel">@@meshKernel@@</script>
+<script id="viewer">@@viewer@@</script>
+<script>@@studio@@</script></body></html>

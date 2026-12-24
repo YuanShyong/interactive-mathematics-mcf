@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "project": "mcf",
+  "fixed": [
+    {
+      "id": "title",
+      "type": "Heading",
+      "text": "what is mean curvature flow?"
+    },
+    {
+      "id": "surface",
+      "type": "Heading",
+      "text": "An irregular closed surface"
+    },
+    {
+      "id": "velocity",
+      "type": "Heading",
+      "text": "How does a point move?"
+    },
+    {
+      "id": "area",
+      "type": "Heading",
+      "text": "How does area change?"
+    },
+    {
+      "id": "profile",
+      "type": "Heading",
+      "text": "Original profile"
+    },
+    {
+      "id": "entropy",
+      "type": "Heading",
+      "text": "Entropy & density"
+    },
+    {
+      "id": "comparison",
+      "type": "Heading",
+      "text": "Do the rescaled profiles agree at the same time s?"
+    },
+    {
+      "id": "speed-law",
+      "type": "Equation",
+      "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"
+    },
+    {
+      "id": "area-law",
+      "type": "Equation",
+      "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t} H^2\\,d\\mu_t"
+    },
+    {
+      "id": "speed-tip",
+      "type": "Caption",
+      "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."
+    },
+    {
+      "id": "caption",
+      "type": "Caption",
+      "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."
+    },
+    {
+      "id": "q-rot",
+      "type": "Caption",
+      "text": "Immersed surface of revolution · Does the azimuthal curvature fraction decay? Compare the same tip with the grim reaper cylinder at several times."
+    },
+    {
+      "id": "q-eight",
+      "type": "Caption",
+      "text": "Figure eight × ℝ · Compare the right tip with the grim reaper, then check how the crossing affects global entropy."
+    },
+    {
+      "id": "q-multi",
+      "type": "Caption",
+      "text": "Multiple crossings · Inspect the branches at the earliest time. The peak curvature can switch branches and increase the profile distance."
+    },
+    {
+      "id": "q-torus",
+      "type": "Caption",
+      "text": "Embedded torus · Does the profile become circular as entropy approaches the cylinder value? The curvature maximum can switch sides."
+    },
+    {
+      "id": "q-circle",
+      "type": "Caption",
+      "text": "Cylinder check · The exact radius is √(1−2t). All scales should agree with the dashed circle and λ should stay near √(2π/e) ≈ 1.52035."
+    },
+    {
+      "id": "q-oval",
+      "type": "Caption",
+      "text": "Exact ancient solution × ℝ · At s = −1, switch between the first and last basepoints. Which tip looks more like a translator?"
+    },
+    {
+      "id": "q-custom",
+      "type": "Caption",
+      "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-flow",
+      "title": "The flow",
+      "blocks": [
+        {
+          "id": "flow-1",
+          "type": "Title",
+          "text": "Which way does a surface move?"
+        },
+        {
+          "id": "flow-2",
+          "type": "Text",
+          "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."
+        },
+        {
+          "id": "flow-3",
+          "type": "Equation",
+          "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X=-H\\nu."
+        },
+        {
+          "id": "flow-4",
+          "type": "Text",
+          "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H<0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."
+        },
+        {
+          "id": "flow-5",
+          "type": "Heading",
+          "text": "A sphere of radius $R$"
+        },
+        {
+          "id": "flow-6",
+          "type": "Text",
+          "text": "Both principal curvatures equal $1/R$, so the solution remains spherical."
+        },
+        {
+          "id": "flow-7",
+          "type": "Equation",
+          "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{R_0^2-4t},\\qquad T=\\frac{R_0^2}{4}."
+        },
+        {
+          "id": "flow-8",
+          "type": "Prompt",
+          "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"
+        }
+      ]
+    },
+    {
+      "id": "page-area",
+      "title": "Area",
+      "blocks": [
+        {
+          "id": "area-1",
+          "type": "Title",
+          "text": "How can the surface move outward and still lose area?"
+        },
+        {
+          "id": "area-2",
+          "type": "Text",
+          "text": "For a compact surface without boundary and velocity field $V$, the first variation of area gives"
+        },
+        {
+          "id": "area-3",
+          "type": "Equation",
+          "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."
+        },
+        {
+          "id": "area-4",
+          "type": "Text",
+          "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"
+        },
+        {
+          "id": "area-5",
+          "type": "Equation",
+          "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t}|\\vec H|^2\\,d\\mu_t=-\\int_{M_t}H^2\\,d\\mu_t\\leq 0."
+        },
+        {
+          "id": "area-6",
+          "type": "Text",
+          "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."
+        },
+        {
+          "id": "area-7",
+          "type": "Heading",
+          "text": "Check on the round sphere"
+        },
+        {
+          "id": "area-8",
+          "type": "Equation",
+          "text": "|M_t|=4\\pi(R_0^2-4t),\\qquad -\\int_{M_t} H^2\\,d\\mu_t=-16\\pi."
+        },
+        {
+          "id": "area-9",
+          "type": "Prompt",
+          "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."
+        }
+      ]
+    },
+    {
+      "id": "page-limits",
+      "title": "Singularities",
+      "blocks": [
+        {
+          "id": "limits-1",
+          "type": "Title",
+          "text": "What survives a curvature blow-up?"
+        },
+        {
+          "id": "limits-2",
+          "type": "Text",
+          "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t<T}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."
+        },
+        {
+          "id": "limits-3",
+          "type": "Text",
+          "text": "Choose a high-curvature point $p_i\\in M_{t_i}$ and let $Q_i=\\vert A\\vert (p_i,t_i)$. Parabolic rescaling preserves MCF and normalizes the curvature norm to one at the basepoint."
+        },
+        {
+          "id": "limits-4",
+          "type": "Equation",
+          "text": "\\widetilde M_s^{\\,i}=Q_i\\bigl(M_{t_i+s/Q_i^2}-p_i\\bigr),\\qquad -Q_i^2(t_i-t_0)\\le s\\le 0."
+        },
+        {
+          "id": "limits-5",
+          "type": "Text",
+          "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."
+        },
+        {
+          "id": "limits-6",
+          "type": "Heading",
+          "text": "Blow-down and the order of limits"
+        },
+        {
+          "id": "limits-7",
+          "type": "Equation",
+          "text": "\\frac{1}{R}\\widetilde M^{\\,i}_{-R^2}=\\frac{Q_i}{R}\\left(M_{t_i-R^2/Q_i^2}-p_i\\right)."
+        },
+        {
+          "id": "limits-8",
+          "type": "Text",
+          "text": "Blow-down fixes $i$ and compares $R,R/2,R/4$ for $R=\\sqrt{-s}$. To examine an ancient limit at minus infinity, first increase $i$ for fixed $R$, then study $R\\to\\infty$. The earliest recorded slices can still reflect the initial shape."
+        },
+        {
+          "id": "limits-9",
+          "type": "Prompt",
+          "text": "Compare $s=-1$ and $s=-4$. If two shapes agree at one instant, must their motions also agree?"
+        }
+      ]
+    },
+    {
+      "id": "page-density",
+      "title": "Entropy",
+      "blocks": [
+        {
+          "id": "density-1",
+          "type": "Title",
+          "text": "Global entropy and a fixed Gaussian center"
+        },
+        {
+          "id": "density-2",
+          "type": "Text",
+          "text": "For a surface $M\\subset\\mathbb R^3$, the Gaussian area at center $c$ and length scale $\\sqrt{\\tau}$ is"
+        },
+        {
+          "id": "density-3",
+          "type": "Equation",
+          "text": "F_{c,\\tau}(M)=\\frac{1}{4\\pi\\tau}\\int_M e^{-\\frac{|x-c|^2}{4\\tau}}\\,d\\mu."
+        },
+        {
+          "id": "density-4",
+          "type": "Equation",
+          "text": "\\lambda(M)=\\sup_{c\\in\\mathbb R^3,\\ \\tau>0}F_{c,\\tau}(M)."
+        },
+        {
+          "id": "density-5",
+          "type": "Text",
+          "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."
+        },
+        {
+          "id": "density-6",
+          "type": "Heading",
+          "text": "Hold a spacetime point fixed"
+        },
+        {
+          "id": "density-7",
+          "type": "Equation",
+          "text": "\\Theta_i(s)=F_{p_i,-s/Q_i^2}\\left(M_{t_i+s/Q_i^2}\\right)=F_{0,-s}(\\widetilde M_s^{\\,i}),\\quad s<0."
+        },
+        {
+          "id": "density-8",
+          "type": "Text",
+          "text": "In rescaled coordinates, let $y$ denote position. For smooth closed surfaces, Huisken’s monotonicity formula reads"
+        },
+        {
+          "id": "density-9",
+          "type": "Equation",
+          "text": "\\frac{d}{ds}\\Theta_i(s)=-\\int_{\\widetilde M_s^{\\,i}} \\left|\\vec H+\\frac{y^\\perp}{2(-s)}\\right|^2\\frac{e^{-|y|^2/(4(-s))}}{4\\pi(-s)}\\,d\\mu_s."
+        },
+        {
+          "id": "density-10",
+          "type": "Text",
+          "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."
+        },
+        {
+          "id": "density-11",
+          "type": "Text",
+          "text": "Huisken monotonicity makes $\\Theta_i$ nonincreasing as $s$ increases. At a regular single-sheet point it tends to one as $s\\uparrow0$. Entropy is also nonincreasing along a smooth closed flow. Check the mesh and the search if a numerical curve rises."
+        },
+        {
+          "id": "density-12",
+          "type": "Equation",
+          "text": "\\lambda(\\mathbb R^2)=1,\\qquad\\lambda(S^2)=\\frac4e,\\qquad\\lambda(S^1\\times\\mathbb R)=\\sqrt{\\frac{2\\pi}{e}}."
+        },
+        {
+          "id": "density-13",
+          "type": "Prompt",
+          "text": "The green cross marks the estimated Gaussian center and its dashed circle has radius $2\\sqrt\\tau$. The orange basepoint has a circle of radius $4/Q_i$. When do the two centers separate?"
+        }
+      ]
+    },
+    {
+      "id": "page-numerics",
+      "title": "Numerics",
+      "blocks": [
+        {
+          "id": "numerics-1",
+          "type": "Title",
+          "text": "Numerical methods and limits"
+        },
+        {
+          "id": "numerics-2",
+          "type": "Heading",
+          "text": "Closed surface"
+        },
+        {
+          "id": "numerics-3",
+          "type": "Text",
+          "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."
+        },
+        {
+          "id": "numerics-4",
+          "type": "Equation",
+          "text": "(M^k+\\Delta t\\,S^k)X^{k+1}=M^k X^k,\\qquad\\Delta t=10^{-3}."
+        },
+        {
+          "id": "numerics-5",
+          "type": "Text",
+          "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."
+        },
+        {
+          "id": "numerics-6",
+          "type": "Text",
+          "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."
+        },
+        {
+          "id": "numerics-7",
+          "type": "Heading",
+          "text": "Rotational and product surfaces"
+        },
+        {
+          "id": "numerics-8",
+          "type": "Text",
+          "text": "Evolve the generating curve $\\gamma=(z,r)$ with $n=(-r_u,z_u)/\\vert \\gamma_u\\vert $ and $\\kappa=\\langle\\gamma_{uu},n\\rangle/\\vert \\gamma_u\\vert ^2$. The signed speed along $n$ is given below. For a product, omit the second term."
+        },
+        {
+          "id": "numerics-9",
+          "type": "Equation",
+          "text": "\\langle\\partial_t\\gamma,n\\rangle=\\kappa-\\frac{n_r}{r},\\qquad |A|^2=\\kappa^2+\\frac{n_r^2}{r^2}."
+        },
+        {
+          "id": "numerics-10",
+          "type": "Text",
+          "text": "The solver uses fourth-order centered differences, explicit midpoint steps, periodic six-point arclength resampling and linear time interpolation. Symmetric figure eights preserve the prescribed reflections. Crossings remain separate. A quadratic peak fit and cubic coordinate interpolation locate the basepoint. We stop at 128 times the initial peak, $Qh$ near 0.22, approach to the axis, or a step limit. Refinement matches nearby $Q_i$ at $2N$ and compares the same $s$ using each run’s own basepoint."
+        },
+        {
+          "id": "numerics-11",
+          "type": "Heading",
+          "text": "Profile comparisons and reference solutions"
+        },
+        {
+          "id": "numerics-12",
+          "type": "Text",
+          "text": "The overlay uses the earliest available, middle and selected scales. $D_4$ compares adjacent profiles in both directions, using the largest distance from vertices and edge midpoints in the radius-four ball to the other full polyline. It ignores multiplicity and derivatives. Peaks can switch branches. $E_G$ uses the maximum distance to the profile from 81 points on the following translator for $\\vert Y\\vert \\le1.2$, with no further fitting."
+        },
+        {
+          "id": "numerics-13",
+          "type": "Equation",
+          "text": "X=\\log(\\cos Y)-s,\\qquad |Y|<\\pi/2."
+        },
+        {
+          "id": "numerics-14",
+          "type": "Text",
+          "text": "The reference cylinder has $(X+1)^2+Y^2=1-2s$. The Angenent oval $\\cos y=e^t\\cosh x$ for $t<0$ is multiplied by a line. This exact ancient solution is displayed back to $t=-32$. Clipping in 3D affects only the view."
+        },
+        {
+          "id": "numerics-15",
+          "type": "Heading",
+          "text": "Entropy search"
+        },
+        {
+          "id": "numerics-16",
+          "type": "Text",
+          "text": "Angular integration for surfaces of revolution allows off-axis centers $(z_0,\\rho_0)$. For a product we integrate out the straight factor. Arclength quadrature uses 13 logarithmic scales for $\\sqrt\\tau$ from 1.25 times the largest mesh spacing to the bounding-box diagonal, multiple centers and up to four local searches. The plot joins samples and omits unresolved density scales. Finite search may miss extrema and quadrature introduces error."
+        }
+      ]
+    },
+    {
+      "id": "page-sources",
+      "title": "References",
+      "blocks": [
+        {
+          "id": "sources-1",
+          "type": "Title",
+          "text": "Further reading"
+        },
+        {
+          "id": "sources-2",
+          "type": "Heading",
+          "text": "From the equation to singularities"
+        },
+        {
+          "id": "sources-3",
+          "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf",
+          "type": "Reference",
+          "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."
+        },
+        {
+          "id": "sources-4",
+          "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf",
+          "type": "Reference",
+          "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."
+        },
+        {
+          "id": "sources-5",
+          "url": "https://annals.math.princeton.edu/2012/175-2/p07",
+          "type": "Reference",
+          "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."
+        },
+        {
+          "id": "sources-6",
+          "type": "Heading",
+          "text": "From blow-ups to ancient solutions"
+        },
+        {
+          "id": "sources-7",
+          "url": "https://arxiv.org/abs/2106.09213",
+          "type": "Reference",
+          "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."
+        },
+        {
+          "id": "sources-8",
+          "url": "https://arxiv.org/abs/0806.1757",
+          "type": "Reference",
+          "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."
+        },
+        {
+          "id": "sources-9",
+          "url": "https://arxiv.org/abs/1308.4095",
+          "type": "Reference",
+          "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."
+        }
+      ]
+    }
+  ]
+}

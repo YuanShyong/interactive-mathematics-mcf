@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "katex": "0.16.25"
+  },
+  "name": "interactive-mathematics-mcf",
+  "scripts": {
+    "test": "node tests/check.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,0 +1,43 @@
+#studio{width:min(1540px,98vw);height:95dvh;max-height:96dvh;padding:0;overflow:hidden;max-width:none}
+#studio::backdrop,#draft::backdrop{background:#0d2739aa}
+.workbench{height:100%;display:flex;flex-direction:column}
+#studio button,#studio select{font-size:13px;min-height:33px;padding:6px 10px}
+.bar,.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar{padding:13px 16px;border-bottom:1px solid var(--line)}.bar strong{font-size:17px;margin-right:13px}.pen{color:var(--teal)}.spacer{flex:1}
+#studio small,#syntax{font-size:12px;line-height:1.6;color:#526d75}
+#saveState{margin-left:5px}
+.desk{display:grid;grid-template-columns:204px minmax(0,1fr) clamp(280px,25vw,370px);flex:1;min-height:0}
+.desk>aside,.sheet{overflow:auto;min-width:0;overscroll-behavior:contain}
+.outline{padding:5px 11px 24px;background:#fafcfb;border-right:1px solid var(--line)}
+#studio .outline button{width:100%;display:block;margin:2px 0;background:transparent;border-color:transparent;text-align:left;overflow-wrap:anywhere}
+#studio .outline button:hover{background:#eef5f2}
+#studio .outline button[aria-current=true]{background:#d9efe9;color:#005849;font-weight:650}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#678087;margin:21px 9px 8px}
+#studio #newPage,#studio #newShot{color:var(--teal);border:1px dashed #c8dad7;margin-top:9px}
+.sheet{background:#edf2f1;padding:0 20px 20px}
+.sheet>.tools{background:#edf2f1;position:sticky;top:0;z-index:2;padding:13px 0}
+.paper{background:white;border:1px solid #dce5e3;border-radius:10px;box-shadow:0 4px 9px #15353408;padding:clamp(10px,1.6vw,26px);min-height:85%}
+.chunk{display:flex;align-items:flex-start;border:1px solid transparent;border-radius:7px;margin:5px 0;padding:9px 10px;cursor:pointer;gap:8px;scroll-margin:68px}
+.chunk:hover{border-color:#a3c9bf}.chunk[aria-current=true]{border-color:#138578;background:#f1faf7;box-shadow:0 0 0 1px #138578}
+.chunk.over{border-top:3px solid var(--teal)}.handle{cursor:grab;color:#8ba89e;font-size:19px;user-select:none}
+.chunk>div:last-child{flex:1;min-width:0}.chunk :is(h3,h4,p){margin:0;font-size:16px;line-height:1.6}
+.chunk h3{font-size:25px;line-height:1.25}.chunk h4{font-size:18px;color:var(--teal)}
+.chunk .mathDisp{padding:5px 0;font-size:19px}.chunk .eyebrow{margin:0 0 6px}
+.chunk .prompt{color:var(--teal)}.prose{white-space:pre-wrap;overflow-wrap:anywhere}
+#studio .inspector{padding:20px;border-left:1px solid var(--line)}
+#studio label{margin:0;font-size:13px;font-weight:600}
+#studio input:not([type=file]),#studio textarea{width:100%;padding:9px;border:1px solid #c0d2ce;border-radius:7px;color:var(--ink);font:14px/1.6 var(--mono);background:#fafcfb}
+#studio #tabTitle{flex:1;min-width:80px;font:14px inherit}
+#studio textarea{resize:vertical;min-height:130px;height:30vh;margin-top:10px}
+#studio :focus-visible{outline:2px solid #008671;outline-offset:1px}
+#pageTools{margin-bottom:22px}#pageTools .tools{margin-top:6px}
+#blockType{margin-left:auto}#studio hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#studio #delBlock,#studio #delPage,#editErr,.texError{color:#a3341d}
+.katex-display{margin:0!important}.katex{font-size:1.06em!important}.katex-display>.katex{font-size:1em!important}
+#pages .prose,.chunk .prose,[data-slot]{overflow-wrap:anywhere}
+#pages .theorem,.paper .theorem{background:#f4f8fa;border-left:3px solid #2f7093;padding:14px}
+#pages .mathDisp{font-size:clamp(18px,1.6vw,24px)}
+#marks{max-width:160px;font-size:13px}#studio .shot{display:flex;align-items:center}
+#studio .shot button:last-child{width:auto;color:#964636}
+@media(max-width:1050px){.desk{grid-template-columns:160px minmax(0,1fr) 262px}.sheet{padding:0 10px 15px}.paper{padding:8px}.chunk{padding:6px}.inspector{padding:12px!important}.bar{padding:9px}}
+@media(max-width:780px){.desk{display:flex;flex-direction:column;overflow:auto}.desk>aside,.sheet{flex:none;overflow:visible}.outline{max-height:126px;overflow:auto!important}.sheet{max-height:41vh;overflow:auto!important}.bar{gap:3px}#studio .bar button{font-size:11px;padding:4px}.bar strong{display:none}#studio textarea{height:135px}.actions{flex-wrap:wrap}}

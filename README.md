@@ -1,1 +1,40 @@
 # interactive-mathematics-mcf
+
+## Mean curvature flow
+
+Open **mcf/index.html** in a modern desktop browser. This English edition includes the editor, solver, LaTeX renderer and fonts. Only reference links need a network connection. No upload or sign-in is required.
+
+### Editing a talk
+
+1. Select **Edit talk**. In **Methods & limits**, select **Edit page** to start at the current chapter. Double-click a note or a fixed title to edit it directly.
+2. Select a block in the center and type in the right-hand panel. Insert inline math with dollar signs, for example `$H=2/R$`. Equation blocks take plain LaTeX without delimiters. KaTeX supports a subset of LaTeX. Invalid expressions are flagged before presenting or exporting. Check the mathematics yourself.
+3. Add pages or blocks in Lecture notes. Drag by the dotted handle or use the arrow buttons. The first six pages are navigation targets and cannot be deleted. Simulation panels have fixed positions. Their titles, explanatory prompts, captions and main formulas can be edited. Computed readings and model equations remain tied to the solver.
+4. Use **Present** to view the selected section. Escape closes the editor after validation. **Undo** and **Redo** work during the current session.
+5. To return to a particular experiment, pause it, select **Edit talk**, then **Save current view**. Use **Saved views** at the top to replay. A bookmark stores camera and time settings, the selected vertex or model and basepoint, and the view mode. It does not embed simulation arrays or the optional refinement run. Changing models may require a fresh solve.
+
+### Keeping your work
+
+- **Export HTML** downloads an independent editable copy with the current content and saved views. This does not overwrite the file you opened.
+- **Save JSON** backs up the editable project without the numerical code. Use **Import JSON** on compatible future releases, then export a new HTML. Import replaces the working content and is undoable. Incompatible schemas are rejected. Keep backups when upgrading.
+- Browser drafts are best effort. File origins, private windows, cleared storage and browser settings can prevent restoration. A draft prompt offers a choice on reopening. Keep a downloaded copy for a real talk.
+- Treat exported HTML and JSON as private if they contain unpublished material. Distribution includes all editable content.
+
+### Development
+
+The ready-to-use file is tracked. To rebuild it, run these commands from the project root with Node.js 20 or newer, npm and Python 3.10 or newer installed.
+
+```sh
+npm ci --ignore-scripts
+python3 build.py
+npm test
+```
+
+- `editor/` contains the editor layout, styles, content validation and persistence.
+- `mcf/src/content.json` is the starting document. Preserve IDs and add migrations before changing required keys or the schema.
+- `mcf/src/adapter.js` connects the presentation to the MCF viewer. The two kernels implement evolution and diagnostics independently of the content.
+- `tests/check.cjs` runs scripted DOM checks with mocked browser services and independent numerical regression checks. It does not verify rendered pixels or prove convergence.
+- Opening and editing the built file does not rewrite the source tree. To incorporate saved content in a new build, validate the JSON via Import JSON first and retain a backup of the original source document.
+
+The closed mesh demonstration ends at t = 0.20. Entropy and rescaling use separate rotational and product examples. Finite time windows do not establish a singularity type or convergence to an ancient solution.
+
+KaTeX 0.16.25 is bundled under its MIT license. Its notice is embedded in the generated file.

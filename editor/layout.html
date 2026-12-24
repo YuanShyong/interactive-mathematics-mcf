@@ -1,0 +1,24 @@
+<dialog id="studio" aria-label="Presentation editor">
+<div class="workbench">
+<div class="bar"><strong><span class="pen">✎</span> Edit talk</strong>
+<button id="undoEdit" title="Ctrl or Command + Z">↶ Undo</button><button id="redoEdit" title="Ctrl or Command + Shift + Z">↷ Redo</button>
+<small id="saveState" role="status"></small><span class="spacer"></span>
+<button id="loadData">Import JSON</button><input hidden type="file" id="readData" accept=".json,application/json">
+<button id="saveData">Save JSON</button><button id="saveHTML">Export HTML</button><button class="solid" id="presentNow">Present →</button></div>
+<div class="desk">
+<aside class="outline"><div class="eyebrow">Simulations</div><div id="fixedList"></div>
+<div class="eyebrow">Lecture notes</div><div id="chapters"></div><button id="newPage">＋ New page</button>
+<div class="eyebrow">Saved views</div><div id="shots"></div><button id="newShot">＋ Save current view</button>
+</aside>
+<section class="sheet"><div class="tools"><strong id="nowPage"></strong><span class="spacer"></span><select id="newType" aria-label="New block type"></select><button id="plusBlock" class="soft">＋ Add block</button></div>
+<div class="paper" id="paper"></div></section>
+<aside class="inspector">
+<div id="pageTools"><label for="tabTitle">Page name</label><div class="tools"><input id="tabTitle" maxlength="60"><button id="delPage" title="Remove this page">Delete</button></div></div>
+<div id="properties"><div class="tools"><label for="blockType" id="fieldName">Block</label><select id="blockType" aria-label="Block type"></select></div>
+<textarea spellcheck="false" id="sourceText" aria-label="Edit content" maxlength="12000"></textarea>
+<div id="linkBox"><label for="sourceURL">Reference URL</label><input id="sourceURL" type="url" placeholder="https://…"></div>
+<p id="syntax"></p><div id="moveTools" class="tools"><button id="upBlock" title="Move up">↑</button><button id="downBlock" title="Move down">↓</button><button id="copyBlock">Duplicate</button><button id="delBlock">Remove</button></div></div>
+<p id="editErr" role="alert"></p><hr><small>Click a block to edit. Drag its handle or use the arrows to reorder notes. Simulation readings stay linked to the solver.</small>
+<p><small>Drafts stay in this browser when available. Export HTML for a portable, editable copy. Save JSON before upgrading.</small></p>
+</aside></div></div></dialog>
+<dialog id="draft"><h2>Resume your local draft?</h2><p id="draftInfo"></p><div class="row"><button id="skipDraft">Open embedded version</button><button class="solid" id="takeDraft">Restore draft</button></div></dialog>
