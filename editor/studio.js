@@ -9,7 +9,7 @@ const count=host.groups.length,isFixed=()=>section<count,chapter=()=>doc.pages[s
 function blocks(){return isFixed()?host.groups[section].ids.map(id=>doc.fixed.find(b=>b.id===id)):chapter().blocks}
 function check(d){
  const reject=()=>{throw Error('Incompatible project or missing data. The current talk is unchanged.')};
- if(d?.schemaVersion!==1||d.project!==base.project||!Array.isArray(d.fixed)||!Array.isArray(d.pages)||!Array.isArray(d.views)||d.pages.length<host.corePages||d.pages.length>150||d.fixed.length!==base.fixed.length)reject();
+ if(d?.schemaVersion!==base.schemaVersion||d.project!==base.project||!Array.isArray(d.fixed)||!Array.isArray(d.pages)||!Array.isArray(d.views)||d.pages.length<host.corePages||d.pages.length>150||d.fixed.length!==base.fixed.length)reject();
  let seen=new Set(),str=(v,max=12000)=>typeof v==='string'&&v.length<=max;
  function id(b){if(!str(b.id,100)||!b.id||seen.has(b.id))reject();seen.add(b.id)}
  function test(b){id(b);if(!str(b.text)||!types.includes(b.type)||(b.url!=null&&!str(b.url,4096)))reject()}
@@ -154,7 +154,7 @@ el('delBlock').onclick=()=>edit(()=>blocks().splice(pos,1));
 el('newPage').onclick=()=>{edit(()=>{doc.pages.push({id:uid(),title:'New page',blocks:[{id:uid(),type:'Title',text:'Untitled'}]});section=count+doc.pages.length-1;pos=0});el('tabTitle').select()};
 el('delPage').onclick=()=>edit(()=>{doc.pages.splice(section-count,1);section--;pos=0});
 el('newShot').onclick=()=>{
- try{let data=host.capture(),name=prompt('Name this simulation view',data.kind==='mesh'?'Surface · t = '+(data.idx/1000).toFixed(3):data.model+' · s = '+data.s.toFixed(3));
+ try{let data=host.capture(),name=prompt('Name this simulation view',host.viewName?.(data)??(data.kind==='mesh'?'Surface · t = '+(data.idx/1000).toFixed(3):data.model+' · s = '+data.s.toFixed(3)));
  if(name?.trim())edit(()=>doc.views.push({...data,name:name.trim().slice(0,100),id:uid()}))}catch(e){err.textContent=e.message}
 };
 function start(i,j=0){host.pause();if(el('methods').open)el('methods').close();studio.showModal();go(i,j)}
@@ -179,7 +179,7 @@ el('saveData').onclick=()=>download('mcf-project.json',JSON.stringify(doc,null,2
 el('loadData').onclick=()=>el('readData').click();
 el('readData').onchange=async e=>{
  let f=e.target.files[0];e.target.value='';if(!f)return;
- try{if(f.size>4000000)throw Error('Use a JSON project smaller than 4 MB.');let data=JSON.parse(await f.text());check(data);edit(()=>{doc=data;section=pos=0});valid()}
+ try{if(f.size>4000000)throw Error('Use a JSON project smaller than 4 MB.');let data=JSON.parse(await f.text());host.upgrade?.(data,base);check(data);edit(()=>{doc=data;section=pos=0});valid()}
  catch(ex){err.textContent='Import failed. '+ex.message}
 };
 el('saveHTML').onclick=()=>{

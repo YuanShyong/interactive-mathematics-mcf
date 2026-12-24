@@ -8,7 +8,7 @@ Open **mcf/index.html** in a modern desktop browser. This English edition includ
 
 1. Select **Edit talk**. In **Methods & limits**, select **Edit page** to start at the current chapter. Double-click a note or a fixed title to edit it directly.
 2. Select a block in the center and type in the right-hand panel. Insert inline math with dollar signs, for example `$H=2/R$`. Equation blocks take plain LaTeX without delimiters. KaTeX supports a subset of LaTeX. Invalid expressions are flagged before presenting or exporting. Check the mathematics yourself.
-3. Add pages or blocks in Lecture notes. Drag by the dotted handle or use the arrow buttons. The first six pages are navigation targets and cannot be deleted. Simulation panels have fixed positions. Their titles, explanatory prompts, captions and main formulas can be edited. Computed readings and model equations remain tied to the solver.
+3. Add pages or blocks in Lecture notes. Drag by the dotted handle or use the arrow buttons. The first seven pages are navigation targets and cannot be deleted. Simulation panels have fixed positions. Their titles, explanatory prompts, captions and main formulas can be edited. Computed readings and model equations remain tied to the solver.
 4. Use **Present** to view the selected section. Escape closes the editor after validation. **Undo** and **Redo** work during the current session.
 5. To return to a particular experiment, pause it, select **Edit talk**, then **Save current view**. Use **Saved views** at the top to replay. A bookmark stores camera and time settings, the selected vertex or model and basepoint, and the view mode. It does not embed simulation arrays or the optional refinement run. Changing models may require a fresh solve.
 
@@ -38,3 +38,11 @@ npm test
 The closed mesh demonstration ends at t = 0.20. Entropy and rescaling use separate rotational and product examples. Finite time windows do not establish a singularity type or convergence to an ancient solution.
 
 KaTeX 0.16.25 is bundled under its MIT license. Its notice is embedded in the generated file.
+
+### Solitons and ancient flow
+
+Open **03 → Two limits**. At a fixed rescaled time, move from **Same** to **Separate** to **Far apart**. The solid Angenent oval sections are centered at the right tip of each base slice. The dashed profiles show a translator on the left and a shrinking cylinder on the right. Rewind and play to compare motion across the interval. The horizontal gap uses only a local part of each right branch.
+
+The past tip limit has bounded curvature scale. The finite-time extinction is Type I. The expander illustrates a forward evolution from a wedge. Use **Ancient oval** to see a changing aspect ratio and **Why these limits?** for derivations and references. Switch to **3D surface** to rotate both product surfaces together.
+
+Version 2 imports version 1 project JSON by inserting the Solitons page after the six previous core pages. Export a JSON backup from the earlier HTML before switching versions. Browser-only drafts do not move between files.

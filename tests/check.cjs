@@ -15,7 +15,7 @@ function load(s,prior){
   w.addEventListener('error',e=>issues.push(e.message))
  }}).window;
  let d=win.document,$=id=>d.getElementById(id),click=id=>$(id).click(),write=(text,id='sourceText')=>{$(id).value=text;$(id).dispatchEvent(new win.Event('input'))};
- assert.deepEqual(issues,[]);assert.equal(d.querySelectorAll('#pages article').length,6+(s===html?0:1));
+ assert.deepEqual(issues,[]);assert.equal(d.querySelectorAll('#pages article').length,7+(s===html?0:1));
  assert.deepEqual([...d.querySelectorAll('.texError')].map(n=>n.dataset.error),[]);
  return {win,d,$,click,write,blobs,issues}
 }
@@ -44,9 +44,20 @@ function load(s,prior){
  w.eval("switchDemo(false);init('oval');switchDemo(true);mode(true);setTime(-4)");
  fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');assert.equal(fresh.$('marks').options.length,3);
  fresh.click('introNav');fresh.$('marks').value='1';fresh.$('marks').onchange();assert.equal(fresh.$('space').getAttribute('aria-pressed'),'true');assert.equal(fresh.$('time').getAttribute('aria-valuetext'),'-4');
+ fresh.click('familyNav');fresh.click('dimSwitch');fresh.$('pairBtns').lastElementChild.click();
+ fresh.write(400,'fTime');assert.ok(fresh.$('fE0').textContent.includes('e-8'));
+ fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');
+ fresh.click('introNav');fresh.$('marks').value='2';fresh.$('marks').onchange();
+ assert.equal(fresh.$('families').hidden,false);assert.equal(fresh.$('dimSwitch').getAttribute('aria-pressed'),'true');
+ fresh.click('fInspect');assert.ok(fresh.$('anchorRead').textContent.includes('−8')||fresh.$('anchorRead').textContent.includes('-8'));
+ assert.equal(fresh.$('time').getAttribute('aria-valuetext'),'-1');
  assert.deepEqual(fresh.issues,[]);fresh.win.close();console.log('PASS saved view controls and analytic blow-up view');
  let recovery=load(html,stored);assert.ok(recovery.$('draft').open);recovery.click('takeDraft');assert.equal(recovery.$('sourceText').value,'A shrinking sphere');
  let f=recovery.$('readData');Object.defineProperty(f,'files',{value:[new Blob([JSON.stringify(data)])],configurable:true});await f.onchange({target:f});assert.equal(recovery.$('editErr').textContent,'');
+ let old={...data,schemaVersion:1,fixed:data.fixed.filter(b=>!b.id.startsWith('model-')),pages:data.pages.filter(p=>p.id!=='page-solitons')};
+ Object.defineProperty(f,'files',{value:[new Blob([JSON.stringify(old)])],configurable:true});await f.onchange({target:f});assert.equal(recovery.$('editErr').textContent,'');
+ recovery.click('saveData');let upgraded=JSON.parse(await recovery.blobs.at(-1).text());
+ assert.deepEqual(upgraded,data);
  Object.defineProperty(f,'files',{value:[new Blob(['{}'])]});await f.onchange({target:f});assert.ok(recovery.$('editErr').textContent.includes('failed'));recovery.win.close();
  console.log('PASS notes, formulas, history, reorder, recovery, JSON import, HTML export and reopen');
  const vm=require('node:vm');

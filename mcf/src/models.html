@@ -1,0 +1,35 @@
+<main id="families" hidden>
+ <div class="row between fbar">
+  <div class="familyBtns" id="familyPick" role="group" aria-label="Flow">
+   <button data-f="limits">Two limits</button><button data-f="shrink">Shrinker</button><button data-f="translate">Translator</button><button data-f="expand">Expander</button><button data-f="oval">Ancient oval</button>
+  </div>
+  <div class="row"><button class="soft" id="fNotes">Why these limits? ↗</button><button id="dimSwitch" aria-pressed="false">3D surface</button></div>
+ </div>
+ <section class="panel">
+ <div class="fplots">
+  <div><div class="row between"><h2 id="fH0"></h2><output id="fT0"></output></div>
+   <canvas id="fC0" role="img" aria-label="Earlier tip or physical flow"></canvas>
+   <div class="row between fsub"><span id="fL0"></span><output id="fE0"></output></div></div>
+  <div><div class="row between"><h2 id="fH1"></h2><output id="fT1"></output></div>
+   <canvas id="fC1" role="img" aria-label="Later tip or normalized flow"></canvas>
+   <div class="row between fsub"><span id="fL1"></span><output id="fE1"></output></div></div>
+ </div>
+ <div class="ftimeline">
+  <button id="fPlay" class="solid">▶ Play</button><button id="fReset" aria-label="Rewind timeline">↺</button>
+  <input id="fTime" aria-label="Soliton timeline" type="range" min="0" max="600" value="400">
+  <output id="fStamp"></output>
+ </div>
+ </section>
+ <div class="row between fbar">
+  <div class="row" id="pairGroup"><strong>Base times</strong><div class="familyBtns" id="pairBtns"><button>Same</button><button>Separate</button><button>Far apart</button></div></div>
+  <span id="fLegend"></span>
+  <span id="fGesture" hidden>Drag to rotate both views</span>
+  <button id="fInspect" class="plain">Inspect in 02 ↗</button>
+ </div>
+ <section class="panel fExplain" id="fDetails"><div data-for="limits"><h2 data-slot="model-limits-title"></h2><p data-slot="model-limits-caption"></p></div><div class="mathDisp" data-for="limits" data-slot="model-limits-law"></div>
+<div data-for="shrink"><h2 data-slot="model-shrink-title"></h2><p data-slot="model-shrink-caption"></p></div><div class="mathDisp" data-for="shrink" data-slot="model-shrink-law"></div>
+<div data-for="translate"><h2 data-slot="model-translate-title"></h2><p data-slot="model-translate-caption"></p></div><div class="mathDisp" data-for="translate" data-slot="model-translate-law"></div>
+<div data-for="expand"><h2 data-slot="model-expand-title"></h2><p data-slot="model-expand-caption"></p></div><div class="mathDisp" data-for="expand" data-slot="model-expand-law"></div>
+<div data-for="oval"><h2 data-slot="model-oval-title"></h2><p data-slot="model-oval-caption"></p></div><div class="mathDisp" data-for="oval" data-slot="model-oval-law"></div>
+</section>
+</main>

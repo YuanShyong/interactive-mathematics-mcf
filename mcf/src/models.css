@@ -1,0 +1,19 @@
+#families{padding-top:0}
+.fbar{padding:13px 0}.familyBtns{display:flex;gap:3px;flex-wrap:wrap;background:#e4edea;border-radius:9px;padding:3px}
+.familyBtns button{background:transparent;border:0;color:#425d64;min-height:31px}
+.familyBtns button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #183e3820}
+#dimSwitch[aria-pressed=true]{background:var(--teal);color:white}
+.fplots{display:grid;grid-template-columns:1fr 1fr;background:#324f5d;gap:1px;color:white}
+.fplots>div{min-width:0;background:radial-gradient(ellipse at center,#183e4e,#0e2734);padding:15px 18px 12px}
+.fplots canvas{height:clamp(232px,36vh,525px);margin:5px 0}
+.fplots canvas.rotatable{touch-action:none;cursor:grab}
+.fplots h2{font-size:17px}.fplots output{color:#adced5;font-size:13px}
+.fsub{color:#f9c38c;font-size:13px}.fsub output{color:#85ebd8}
+.ftimeline{display:flex;align-items:center;gap:10px;padding:12px 18px}
+#fTime{flex:1;min-width:50px;margin:0}#fStamp{width:108px;text-align:right;font-size:14px}#fPlay{min-width:87px}
+.fExplain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:17px 20px;gap:18px;align-items:center}
+.fExplain .mathDisp{font-size:clamp(16px,1.5vw,22px);padding:10px 4px}
+.fExplain p{line-height:1.6;font-size:15px}.fExplain h2{margin-bottom:5px}
+#fLegend,#fGesture{color:#44636f;font-size:13px}
+@media(max-width:900px){.fplots>div{padding:12px}.fplots h2{font-size:15px}.fplots canvas{height:250px}.fExplain{grid-template-columns:1fr;gap:6px}.fplots .row{gap:4px}.steps{gap:13px;overflow:auto}.steps button{flex-shrink:0}}
+@media(max-width:620px){.fplots{grid-template-columns:1fr}.fplots canvas{height:202px}.ftimeline{padding:9px;gap:5px}.familyBtns button{padding:4px 8px;font-size:12px}#fPlay{min-width:66px}#fStamp{font-size:12px;width:80px}.fbar{padding:9px 0}.steps button{flex-shrink:1;font-size:12px}.fExplain{padding:12px}}

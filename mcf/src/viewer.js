@@ -333,8 +333,8 @@ $('abort').onclick=()=>{if(worker){worker.terminate();worker=null;}$('busy').hid
 function init(id){load({...models[id],id},id==='multi'?640:id==='oval'?768:id==='custom'?512:256);}
 for(let id of ['rot','eight','multi','torus','circle','oval'])$('model').add(new Option(modelName(id),id));
 $('model').onchange=()=>init($('model').value);
-function modal(id){pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
-$('help').onclick=()=>openNotes(researchActive?2:0);$('def').onclick=()=>openNotes(3);
+function modal(id){familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
+$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:0);$('def').onclick=()=>openNotes(3);
 
 for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close();
 $('edit').onclick=()=>{
@@ -363,7 +363,7 @@ let result=null,idx=0,yaw=-.53,pitch=.15,wire=false,selection=0,gesture=null,pla
 const globe=$('globe'), layer=document.createElement('canvas'),brush=layer.getContext('2d');
 let zbuffer,idbuffer,rect,xyz,visual,light,color,surfaceImage;
 function drawMesh(){
- if(!result||researchActive)return;
+ if(!result||researchActive||$('intro').hidden)return;
  const {T,n,frames}=result,F=frames[idx],{P,N,H}=F;
  let C=canvas('globe');if(!C)return;
  let {c,w,h}=C;
@@ -454,7 +454,7 @@ function plotArea(){
  line(c,A,b,A,Y(0),'#a1b8b8',1,[2,3]);dot(c,A,b,4.7,'#006e65','white');
 }
 function refreshIntro(){
- if(!result||researchActive)return;
+ if(!result||researchActive||$('intro').hidden)return;
  const F=result.frames[idx];$('meshTime').value=idx;
  put('meshT','t = '+F.t.toFixed(3));put('areaNow',F.area.toFixed(3));
  put('areaDiff',(100*(F.area/result.area0-1)).toFixed(1)+'%');
@@ -505,6 +505,7 @@ function computeMesh(){
  }catch(e){fallback();}
 }
 function switchDemo(research){
+ familyView.hide();
  stop();pauseLecture();researchActive=research;
  $('research').hidden=!research;$('intro').hidden=research;
  $('introNav').setAttribute('aria-pressed',!research);$('researchNav').setAttribute('aria-pressed',research);
@@ -534,6 +535,7 @@ document.addEventListener('keydown',e=>{
   return;
  }
  if($('editor').open||!$('busy').hidden||e.target.tagName==='SELECT')return;
+ if(familyView.visible()){familyView.key(e);return}
  if(e.code==='Space'){
    if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&!['goMesh','play'].includes(e.target.id))return;
    e.preventDefault();if(!e.repeat){if(researchActive)$('play').click();else startLecture();}
@@ -542,5 +544,5 @@ document.addEventListener('keydown',e=>{
    e.preventDefault();seek(idx+(e.key==='ArrowRight'?1:-1));
  }
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();pauseLecture();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){familyView.stop();stop();pauseLecture();}});
 computeMesh();

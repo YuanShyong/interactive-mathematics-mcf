@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "mcf",
   "fixed": [
     {
@@ -91,6 +91,81 @@
       "id": "q-custom",
       "type": "Caption",
       "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."
+    },
+    {
+      "id": "model-limits-title",
+      "type": "Heading",
+      "text": "One ancient flow, two different limits"
+    },
+    {
+      "id": "model-limits-caption",
+      "type": "Caption",
+      "text": "Start with Same, then choose Far apart. The past tip approaches a translator. Near extinction the oval becomes round. Only the right column uses base times approaching the finite singularity."
+    },
+    {
+      "id": "model-limits-law",
+      "type": "Equation",
+      "text": "\\widetilde M_s^{\\,i}=Q_i\\big(M_{t_i+s/Q_i^2}-p_i\\big)"
+    },
+    {
+      "id": "model-shrink-title",
+      "type": "Heading",
+      "text": "Shrinkers preserve shape under dilation"
+    },
+    {
+      "id": "model-shrink-caption",
+      "type": "Caption",
+      "text": "The round cylinder collapses onto its axis at time zero. Rescale about the axis by the inverse square root of the time remaining. Its radius stays fixed in the right panel."
+    },
+    {
+      "id": "model-shrink-law",
+      "type": "Equation",
+      "text": "R(t)=\\sqrt{-2t},\\quad \\vec H_{-1}=-\\tfrac12 X^\\perp"
+    },
+    {
+      "id": "model-translate-title",
+      "type": "Heading",
+      "text": "A translator moves without changing shape"
+    },
+    {
+      "id": "model-translate-caption",
+      "type": "Caption",
+      "text": "The grim reaper cylinder travels left at unit speed for all time. Follow its tip to see the fixed profile. Compare it with the numerical figure-eight tip in 02."
+    },
+    {
+      "id": "model-translate-law",
+      "type": "Equation",
+      "text": "x=\\log\\cos y-t,\\qquad |y|<\\pi/2"
+    },
+    {
+      "id": "model-expand-title",
+      "type": "Heading",
+      "text": "An expander smooths a wedge"
+    },
+    {
+      "id": "model-expand-caption",
+      "type": "Caption",
+      "text": "The two rays in cross-section meet at a corner at time zero. A smooth profile emerges for positive time. This is a forward model from a cone, distinct from a pre-singularity blow-up."
+    },
+    {
+      "id": "model-expand-law",
+      "type": "Equation",
+      "text": "y=\\sqrt t\\,f(x/\\sqrt t),\\quad \\vec H_{1}=\\tfrac12 X^\\perp"
+    },
+    {
+      "id": "model-oval-title",
+      "type": "Heading",
+      "text": "An ancient solution can change shape"
+    },
+    {
+      "id": "model-oval-caption",
+      "type": "Caption",
+      "text": "The long-to-short semiaxis ratio is unchanged by dilations and rigid motions. Watch it decrease toward one. The right profile keeps its half-height fixed, yet its width changes."
+    },
+    {
+      "id": "model-oval-law",
+      "type": "Equation",
+      "text": "\\cos y=e^t\\cosh x,\\quad |y|<\\pi/2,\\quad t<0"
     }
   ],
   "pages": [
@@ -453,6 +528,130 @@
           "url": "https://arxiv.org/abs/1308.4095",
           "type": "Reference",
           "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."
+        }
+      ]
+    },
+    {
+      "id": "page-solitons",
+      "title": "Solitons",
+      "blocks": [
+        {
+          "id": "soliton-note-1",
+          "type": "Title",
+          "text": "Which motions preserve shape?"
+        },
+        {
+          "id": "soliton-note-2",
+          "type": "Text",
+          "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."
+        },
+        {
+          "id": "soliton-note-3",
+          "type": "Text",
+          "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."
+        },
+        {
+          "id": "soliton-note-4",
+          "type": "Heading",
+          "text": "Three ways to freeze the motion"
+        },
+        {
+          "id": "soliton-note-5",
+          "type": "Equation",
+          "text": "M_t=\\sqrt{-t}\\,M_{-1},\\qquad M_t=M_0+tV,\\qquad M_t=\\sqrt t\\,M_1."
+        },
+        {
+          "id": "soliton-note-6",
+          "type": "Equation",
+          "text": "\\vec H_{-1}=-X^\\perp/2,\\quad \\vec H_0=V^\\perp,\\quad \\vec H_1=X^\\perp/2."
+        },
+        {
+          "id": "soliton-note-7",
+          "type": "Text",
+          "text": "The three columns represent a shrinker, a translator and an expander, respectively. For the grim reaper $V=-e_1$. The expanding profile is an even graph solving the equation below for $\\xi=x/\\sqrt t$."
+        },
+        {
+          "id": "soliton-note-8",
+          "type": "Equation",
+          "text": "\\frac{f^{\\prime\\prime}}{1+(f^\\prime)^2}=\\frac{f-\\xi f^\\prime}{2},\\quad f(0)=1,\\quad f^\\prime(0)=0."
+        },
+        {
+          "id": "soliton-note-9",
+          "type": "Text",
+          "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."
+        },
+        {
+          "id": "soliton-note-10",
+          "type": "Heading",
+          "text": "A non-soliton ancient solution"
+        },
+        {
+          "id": "soliton-note-11",
+          "type": "Text",
+          "text": "The Angenent oval has half-length $a(t)=\\operatorname{arcosh}(e^{-t})$ and half-height $b(t)=\\arccos(e^t)$. Its aspect ratio $a/b$ goes from infinity to one. The product with a line is a noncompact ancient surface, distinct from a compact ancient oval in three dimensions."
+        },
+        {
+          "id": "soliton-note-12",
+          "type": "Equation",
+          "text": "p_i=(a(t_i),0,0),\\quad Q_i=|A|(p_i,t_i)=\\frac{1}{\\sqrt{1-e^{2t_i}}}."
+        },
+        {
+          "id": "soliton-note-13",
+          "type": "Text",
+          "text": "Keep each basepoint fixed as $s$ varies. For $t=t_i+s/Q_i^2$, use $X=Q_i(x-a(t_i))$ and $Y=Q_i y$. The exact rescaled equation is"
+        },
+        {
+          "id": "soliton-note-14",
+          "type": "Equation",
+          "text": "\\cos(Y/Q_i)=e^{s/Q_i^2}\\left(\\cosh(X/Q_i)+Q_i^{-1}\\sinh(X/Q_i)\\right)."
+        },
+        {
+          "id": "soliton-note-15",
+          "type": "Heading",
+          "text": "Past tip and extinction limit"
+        },
+        {
+          "id": "soliton-note-16",
+          "type": "Text",
+          "text": "As $t_i\\to-\\infty$, $Q_i\\to1$. The equation becomes $\\cos Y=e^{s+X}$. This is a translated past tip limit. The curvature scale stays bounded, so this example does not give a finite-time Type II singularity."
+        },
+        {
+          "id": "soliton-note-17",
+          "type": "Text",
+          "text": "As $t_i\\uparrow0$, $Q_i\\to\\infty$. Expand both sides through order $Q_i^{-2}$ to obtain the shrinking cylinder in tip coordinates. Its center is at $X=-1$ and its rescaled extinction time is $s=1/2$. The original extinction is Type I since $(-t)Q(t)^2\\to 1/2$."
+        },
+        {
+          "id": "soliton-note-18",
+          "type": "Equation",
+          "text": "X=\\log\\cos Y-s,\\qquad (X+1)^2+Y^2=1-2s."
+        },
+        {
+          "id": "soliton-note-19",
+          "type": "Text",
+          "text": "The solid curves use the exact oval equation sampled at 601 points. Dashed lines show the two limiting models. The ring marks the origin of each fixed tip frame. The slider runs from $s=-3$ to $0$. The displayed $\\Delta X$ is the largest absolute horizontal difference on the right branches at 101 heights $0\\le Y\\le0.9$. It measures a local graph error only. Inspect in 02 selects the left base time and the same $s$."
+        },
+        {
+          "id": "soliton-note-20",
+          "type": "Prompt",
+          "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"
+        },
+        {
+          "id": "soliton-note-21",
+          "type": "Reference",
+          "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.",
+          "url": "https://arxiv.org/abs/0806.1757"
+        },
+        {
+          "id": "soliton-note-22",
+          "type": "Reference",
+          "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.",
+          "url": "https://arxiv.org/abs/math/0702698"
+        },
+        {
+          "id": "soliton-note-23",
+          "type": "Reference",
+          "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.",
+          "url": "https://arxiv.org/abs/2106.09213"
         }
       ]
     }
