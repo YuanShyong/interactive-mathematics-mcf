@@ -1,6 +1,12 @@
-# interactive-mathematics-mcf
+# What is mean curvature flow?
 
-## Mean curvature flow
+An interactive introduction to mean curvature flow, designed together by **Yuan Shyong Ooi** and **GPT Astra 6.3**.
+
+[Open the interactive presentation](https://yuanshyong.github.io/interactive-mathematics-mcf/)
+
+Rotate a surface to see which way it moves, watch a sphere collapse, and zoom in on a singularity. The four chapters are designed for live talks and self-guided exploration.
+
+## Running offline
 
 Open **mcf/index.html** in a modern desktop browser. This English edition includes the editor, solver, LaTeX renderer and fonts. Only reference links need a network connection. No upload or sign-in is required.
 
