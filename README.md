@@ -4,6 +4,14 @@
 
 Open **mcf/index.html** in a modern desktop browser. This English edition includes the editor, solver, LaTeX renderer and fonts. Only reference links need a network connection. No upload or sign-in is required.
 
+### Presenting the introduction
+
+Use Page Down and Page Up or the four chapter buttons. Start with the irregular surface in Motion, then compare a shrinking sphere and cylinder at fixed and magnified scales in Singularities. Special solutions compares the motion in two frames. Results gives a short reading list with sources. **Analysis ↗** opens the full numerical tools. **← Introduction** returns to the last chapter.
+
+In **Results**, select **Edit result** or choose **Edit talk → New result**. Give the entry a short menu name. Enter a date and publication status, a question, the conclusion with its assumptions, why it matters and an HTTPS paper link. Choose **Present** to review it, then **Export HTML** for an offline copy and **Save JSON** for the next update. New entries appear first. The list is curated manually. Export does not publish to GitHub.
+
+Schema 4 stores these entries separately in `results`. Importing a version 1–3 backup adds the new introductory text and starter results while retaining earlier notes.
+
 ### Editing a talk
 
 1. Select **Edit talk**. In **Methods & limits**, select **Edit page** to start at the current chapter. Double-click a note or a fixed title to edit it directly.

@@ -1,0 +1,87 @@
+#tourNav,#motionText,#modelLead,#highlights,#pinch{display:none}
+body.guided{background:#f6f8f6}
+.guided .steps,.guided #intro .insight,.guided #intro .endnote,.guided #families #fInspect,.guided #families #fDetails .mathDisp,.guided #families #fDetails,.guided #families .fbar:has(#fInspect),.guided #familyPick [data-f=limits]{display:none}
+.guided #tourNav{display:flex;gap:clamp(12px,3.5vw,62px);border-bottom:1px solid #cddfd9}
+#tourNav button{background:none;border:0;padding:16px 0 13px;border-bottom:3px solid transparent;border-radius:0;color:#526e73;font-size:16px}
+#tourNav button span{font:13px var(--mono);padding-right:6px}
+#tourNav button[aria-pressed=true]{color:#006e65;border-bottom-color:#008574}
+#tourNav button:hover{color:#008574}
+.guided #intro .lecture,.tourSpread{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.55fr);gap:clamp(22px,4vw,72px);align-items:center}
+.guided #motionText,.guided #pinch,.guided #highlights{display:block}
+.guided #intro,.guided #pinch,.guided #highlights{padding-top:clamp(22px,4vh,54px)}
+.guided #intro .stage,#collapse{height:clamp(280px,47vh,645px);min-height:260px}
+.kicker{font-size:12px;letter-spacing:1.7px;color:#00746b;font-weight:650;text-transform:uppercase;margin-bottom:13px}
+.tourText h2,.tourHeading h2,#story h3{font:500 clamp(32px,3.35vw,53px)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.tourText p,.tourHeading p,#story p{font-size:clamp(16px,1.35vw,21px);line-height:1.58;color:#304d55;margin:18px 0;text-wrap:pretty}
+.tourText p.observe{font-size:clamp(15px,1.18vw,18px);border-left:3px solid #309c89;padding-left:14px}
+.equationLine{font-size:clamp(17px,1.5vw,24px);color:#00675d;overflow-x:auto}
+.equationLine .katex-display{margin:4px 0;text-align:left}
+.equationLine .katex-display>.katex{text-align:left}
+.areaStat{border-top:1px solid #cddfd9;display:flex;align-items:baseline;gap:10px;padding:13px 0 5px;flex-wrap:wrap;color:#43616a}
+.areaStat strong{font:600 20px var(--mono);color:#103c48}
+.areaStat output{color:#00766b;font-weight:600}
+.tourNext{color:white;background:#00695f;border:none;min-height:45px;font-size:15px;padding:12px 18px;margin-top:22px}
+.tourNext:hover{background:#005348}
+.specimen{background:radial-gradient(ellipse at 50% 45%,#1d4654,#0d2934);color:white;padding:16px 18px}
+.specimen button{background:transparent;color:#d6eee9;border-color:#51707b}
+.specimen button[aria-pressed=true]{background:#f3fffc;color:#0a423e}
+.pairLabels{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:15px;color:#c0e7e4}
+.tourFoot{margin-top:14px;font-size:14px;color:#536d73;line-height:1.6}
+.guided #modelLead,.tourHeading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:23px 0 8px}
+.tourHeading h2{font-size:clamp(29px,2.7vw,45px)}
+.tourHeading .kicker{margin-bottom:7px}
+.tourHeading p{margin:0;width:100%;font-size:clamp(16px,1.28vw,20px)}
+.tourHeading .tourNext{margin:0}
+.guided #highlights .tourHeading{margin-top:0}
+.storyGrid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.3fr);gap:30px;margin-top:29px}
+#papers{max-height:64vh;overflow-y:auto}
+#papers button{text-align:left;font-size:17px;line-height:1.4;width:100%;background:transparent;border:0;border-bottom:1px solid #dce7e3;border-radius:0;padding:17px 16px}
+#papers button[aria-pressed=true]{background:#e0f1eb;color:#006257;border-left:3px solid #00746b}
+#papers button:hover{background:#edf5f2}
+#papers small{display:block;margin-bottom:5px;letter-spacing:.5px;font-size:12px}
+#story{padding:clamp(20px,3.1vw,46px);overflow-wrap:anywhere}
+#story h3{font-size:clamp(27px,2.5vw,41px)}
+#story h4{font-size:14px;color:#00746b;margin:26px 0 6px}
+#story h4+p{margin-top:0}
+#story p:last-child{margin-bottom:0}
+#story a{color:#006f65;text-underline-offset:4px}
+#story .cite{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:15px}
+#story .mathDisp{font-size:19px}
+#story .prompt{color:#006e65}
+#newResult{color:#00695f}
+#resultList button{overflow-wrap:anywhere}
+.guided .meshDark .legend3{font-size:13px}
+@media(max-width:930px){
+ .guided #intro .lecture,.tourSpread{grid-template-columns:minmax(0,1fr)}
+ .tourText{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;align-items:center}
+ .tourText .kicker,.tourText h2{grid-column:1/-1;margin:0}
+ .tourText p,.tourText .tourNext,.tourText .areaStat{margin:0}
+ .storyGrid{gap:14px}
+ #tourNav button{font-size:14px}
+}
+@media(max-width:660px){
+ #tourNav button{font-size:12px;line-height:1.25;flex:1;padding:9px 0}
+ #tourNav button span{display:none}
+ .guided #tourNav{gap:6px}
+ .tourText,.storyGrid{display:block}
+ .tourText p,.tourText .tourNext,.tourText .areaStat{margin:12px 0}
+ .tourText .kicker{margin-bottom:8px}
+ .guided .tourNext{padding:8px 11px;min-height:35px;font-size:14px}
+ .guided #intro .stage,#collapse{height:290px}
+ #papers{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+ #papers button{min-width:170px;font-size:14px;padding:9px}
+ .guided .actions{flex-wrap:wrap}
+ .storyGrid{margin-top:12px}
+}
+#tourHint{margin-left:auto;align-self:center;color:#526e73}
+@media(max-width:1060px){#tourHint{display:none}}
+#story .kicker{font-size:13px;margin:0 0 15px;color:#00746b}
+@media(min-width:931px) and (max-height:850px){
+ #collapse{height:41vh}
+ #story{padding:23px 30px}
+ .storyGrid{margin-top:18px}
+ #story p,.tourText p{line-height:1.45;margin:14px 0}
+ #story h4{margin-top:16px}
+ #story .cite{margin-top:15px;padding-top:11px}
+ #tourNav button{padding:11px 0}
+}

@@ -77,7 +77,7 @@ const familyView=(()=>{
   })
  }
  function resetUI(){
-  const {id,pair,three}=state,n=ids.indexOf(id);
+  const {id,pair,three}=state,n=ids.indexOf(id);tour.watch(id);
   group.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));pairs.forEach((b,i)=>b.setAttribute('aria-pressed',i===pair));
   $('pairGroup').hidden=n!==0;$('fInspect').hidden=n===3;
   put('fInspect',n===2?'Compare figure eight in 02 ↗':n===1?'Check cylinder in 02 ↗':'Inspect oval in 02 ↗');

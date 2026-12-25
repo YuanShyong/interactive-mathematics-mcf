@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "project": "mcf",
   "fixed": [
     {
@@ -166,6 +166,66 @@
       "id": "model-oval-law",
       "type": "Equation",
       "text": "\\cos y=e^t\\cosh x,\\quad |y|<\\pi/2,\\quad t<0"
+    },
+    {
+      "id": "tour-motion",
+      "type": "Heading",
+      "text": "How does a surface know where to move?"
+    },
+    {
+      "id": "tour-rule",
+      "type": "Text",
+      "text": "Mean curvature flow moves each point in the normal direction according to how the surface bends there. The two principal curvatures add to give its signed mean curvature $H$."
+    },
+    {
+      "id": "tour-try",
+      "type": "Text",
+      "text": "Press Play. Watch the dents fill in as the bumps flatten. Some points move outward even as the total area falls."
+    },
+    {
+      "id": "tour-singular",
+      "type": "Heading",
+      "text": "What happens when curvature blows up?"
+    },
+    {
+      "id": "tour-singularLead",
+      "type": "Text",
+      "text": "Start with radius one. As the radius falls, the surface moves faster. At a finite time $T$, the radius reaches zero and the smooth surface breaks down."
+    },
+    {
+      "id": "tour-zoom",
+      "type": "Text",
+      "text": "Play both views together. The right view divides distances by the current radius. This simple blow-up reveals a shape that persists as the surface collapses."
+    },
+    {
+      "id": "tour-special",
+      "type": "Heading",
+      "text": "Which motions preserve shape?"
+    },
+    {
+      "id": "tour-shrink",
+      "type": "Text",
+      "text": "A shrinker changes size. Play the flow and watch the right view undo the shrinking. The circle is a cross-section of an infinite cylinder."
+    },
+    {
+      "id": "tour-translate",
+      "type": "Text",
+      "text": "A translator moves without changing shape. The grim reaper curve sweeps out a cylinder along a straight line. Follow it at the same speed on the right."
+    },
+    {
+      "id": "tour-expand",
+      "type": "Text",
+      "text": "An expander grows from a corner in this cross-section. Dividing by $\\sqrt{t}$ freezes the profile. This example runs forward from a singular shape."
+    },
+    {
+      "id": "tour-oval",
+      "type": "Text",
+      "text": "An ancient flow extends indefinitely into the past. Here the Angenent oval times a line changes proportions even when we fix its height. It is not a soliton."
+    },
+    {
+      "id": "tour-news",
+      "type": "Heading",
+      "text": "What can we say about singularities?"
     }
   ],
   "pages": [
@@ -770,6 +830,119 @@
           "type": "Reference",
           "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.",
           "url": "https://arxiv.org/abs/2105.10485"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "bubble",
+      "title": "A closer look at a crossing",
+      "blocks": [
+        {
+          "id": "bubble-0",
+          "type": "Caption",
+          "text": "17 Dec 2026 · arXiv preprint"
+        },
+        {
+          "id": "bubble-1",
+          "type": "Title",
+          "text": "What can a first zoom miss?"
+        },
+        {
+          "id": "bubble-2",
+          "type": "Text",
+          "text": "For immersed surfaces, a first magnification can miss curvature concentrated at smaller scales. Buzano and Nguyen show that when such concentration occurs at a point of spatial density two in $\\mathbb R^3$, the minimal surfaces seen at finer scales are catenoids."
+        },
+        {
+          "id": "bubble-3",
+          "type": "Heading",
+          "text": "Why it matters"
+        },
+        {
+          "id": "bubble-4",
+          "type": "Text",
+          "text": "A catenoid looks like two flaring ends joined by a narrow waist. This conclusion requires curvature concentration. An ordinary crossing alone does not imply a catenoid."
+        },
+        {
+          "id": "bubble-5",
+          "type": "Reference",
+          "text": "Reto Buzano & Huy The Nguyen ↗\nSingularities in Mean Curvature Flow of Immersed Surfaces",
+          "url": "https://arxiv.org/abs/2612.28756"
+        }
+      ]
+    },
+    {
+      "id": "finite",
+      "title": "Counting singularities",
+      "blocks": [
+        {
+          "id": "finite-0",
+          "type": "Caption",
+          "text": "08 Oct 2026 · arXiv preprint"
+        },
+        {
+          "id": "finite-1",
+          "type": "Title",
+          "text": "Can the flow have infinitely many singular events?"
+        },
+        {
+          "id": "finite-2",
+          "type": "Text",
+          "text": "For a generic smooth closed embedded starting surface in $\\mathbb R^3$, the authors prove that the flow encounters only finitely many singular points in space and time."
+        },
+        {
+          "id": "finite-3",
+          "type": "Heading",
+          "text": "Why it matters"
+        },
+        {
+          "id": "finite-4",
+          "type": "Text",
+          "text": "A shrinking sphere or a pinching neck describes what happens locally. This result also controls how many events occur over the whole flow. The genericity assumption matters. Special starting shapes can behave differently."
+        },
+        {
+          "id": "finite-5",
+          "type": "Reference",
+          "text": "J. M. Daniels-Holgate, Or Hershkovits & Gábor Székelyhidi ↗\nGeneric mean curvature flow has finitely many singularities",
+          "url": "https://arxiv.org/abs/2610.12763"
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "title": "Counting sheets",
+      "blocks": [
+        {
+          "id": "one-0",
+          "type": "Caption",
+          "text": "04 Dec 2023 · arXiv milestone"
+        },
+        {
+          "id": "one-1",
+          "type": "Title",
+          "text": "Can several sheets merge into one in a blow-up?"
+        },
+        {
+          "id": "one-2",
+          "type": "Text",
+          "text": "For mean curvature flow starting from a smooth closed embedded surface in $\\mathbb R^3$, Bamler and Kleiner prove that blow-up limits have multiplicity one."
+        },
+        {
+          "id": "one-3",
+          "type": "Heading",
+          "text": "Why it matters"
+        },
+        {
+          "id": "one-4",
+          "type": "Text",
+          "text": "Two sheets approaching the same surface can look like one in a picture. Multiplicity keeps track of how many sheets are present. The starting surface here has no self-intersections."
+        },
+        {
+          "id": "one-5",
+          "type": "Reference",
+          "text": "Richard H. Bamler & Bruce Kleiner ↗\nOn the Multiplicity One Conjecture for Mean Curvature Flows of surfaces",
+          "url": "https://arxiv.org/abs/2312.02106"
         }
       ]
     }

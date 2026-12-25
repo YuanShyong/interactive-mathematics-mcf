@@ -1,11 +1,22 @@
 const lectureAdapter={
  corePages:8,
- // Look up the sibling default v2 draft only when this exact v3 starter is open.
- priorDraft(base){
-  const v2=JSON.parse(JSON.stringify(base));
-  v2.schemaVersion=2;v2.pages.splice(7,1);return v2
+ results:{
+  paint:tour.updateNews,index:tour.story,visible:()=>tour.guided()&&tour.index()===3,
+  show:j=>tour.go(3,j),
+  create(uid){
+   const rows=[['Caption','Date · Preprint or publication'],['Title','What question does the paper answer?'],
+    ['Text','State the result and the assumptions in plain language.'],['Heading','Why it matters'],
+    ['Text','What can we now explain about the flow?'],['Reference','Authors ↗\nPaper title']];
+   return {id:uid(),title:'New result',blocks:rows.map(([type,text])=>({id:uid(),type,text}))}
+  }
  },
- viewName(v){if(v.kind==='family')return familyView.name()},
+ priorDraft(base){
+  const v3=JSON.parse(JSON.stringify(base));
+  v3.schemaVersion=3;delete v3.results;v3.fixed=v3.fixed.filter(b=>!b.id.startsWith('tour-'));
+  const v2=JSON.parse(JSON.stringify(v3));
+  v2.schemaVersion=2;v2.pages.splice(7,1);return [v3,v2]
+ },
+ viewName(v){if(v.kind==='tour')return ['Motion','Singularities','Special solutions','Results'][v.step];if(v.kind==='family')return familyView.name()},
  upgrade(data,base){
   if(data?.project!=='mcf'||!Array.isArray(data.fixed)||!Array.isArray(data.pages))return;
   if(data.schemaVersion===1&&data.pages.length>=6){
@@ -17,23 +28,37 @@ const lectureAdapter={
    data.pages.splice(7,0,JSON.parse(JSON.stringify(base.pages[7])));
    data.schemaVersion=3
   }
+  if(data.schemaVersion===3){
+   data.fixed.push(...base.fixed.filter(b=>b.id.startsWith('tour-')).map(b=>({...b})));
+   data.results=JSON.parse(JSON.stringify(base.results));
+   data.schemaVersion=4
+  }
  },
- pause(){familyView.stop();stop();pauseLecture()},
+ pause(){tour.pause();familyView.stop();stop();pauseLecture()},
  groups:[
-  {title:'Closed surfaces',ids:['title','surface','velocity','speed-law','speed-tip','area','area-law','caption']},
+  {title:'Motion & introduction',ids:['title','tour-motion','tour-rule','tour-try','surface','velocity','speed-law','speed-tip','area','area-law','caption']},
   {title:'Blow-up analysis',ids:['profile','entropy','comparison','q-rot','q-eight','q-multi','q-torus','q-circle','q-oval','q-custom']},
-  {title:'Solitons & ancient flow',ids:["model-limits-title", "model-limits-caption", "model-limits-law", "model-shrink-title", "model-shrink-caption", "model-shrink-law", "model-translate-title", "model-translate-caption", "model-translate-law", "model-expand-title", "model-expand-caption", "model-expand-law", "model-oval-title", "model-oval-caption", "model-oval-law"]}
+  {title:'Solitons & ancient flow',ids:['tour-special','tour-shrink','tour-translate','tour-expand','tour-oval',"model-limits-title", "model-limits-caption", "model-limits-law", "model-shrink-title", "model-shrink-caption", "model-shrink-law", "model-translate-title", "model-translate-caption", "model-translate-law", "model-expand-title", "model-expand-caption", "model-expand-law", "model-oval-title", "model-oval-caption", "model-oval-law"]},
+  {title:"Singularities",ids:["tour-singular","tour-singularLead","tour-zoom"]},
+  {title:"Results heading",ids:["tour-news"]}
  ],
- active(){return familyView.visible()?2:Number(researchActive)},
- refresh(){familyView.render();if(m)window.showPrompt(m.id);refreshIntro()},
- show(i){if(i<2){if(this.active()!==i)switchDemo(!!i)}else if(i===2)familyView.show();else openNotes(i-3)},
+ active(){if(tour.inTalk())return [0,3,2,4][tour.index()];return familyView.visible()?2:Number(researchActive)},
+ refresh(){tour.refresh();familyView.render();if(m)window.showPrompt(m.id);refreshIntro()},
+ show(i){
+  if(i>=this.groups.length){openNotes(i-this.groups.length);return}
+  if(i===1){tour.leave();switchDemo(true);return}
+  if(i>=3||tour.guided()){tour.go([0,0,2,1,3][i]);return}
+  if(i===0)switchDemo(false);else familyView.show()
+ },
  capture(){
-  if(familyView.visible())return familyView.capture();
-  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',idx,selection,yaw,pitch,wire}}
+  if(tour.inTalk()&&tour.index()!==2)return tour.capture();
+  if(familyView.visible())return {...familyView.capture(),guided:tour.guided()};
+  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',guided:tour.guided(),idx,selection,yaw,pitch,wire}}
   if(!a||!$('busy').hidden)throw Error('Wait until the flow is ready.');
   return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open,ref:$('reference').value,laws:$('lawPanel').open,rates:$('ratePanel').open}
  },
  validate(v){
+  if(v.kind==='tour')return [1,3].includes(v.step)&&Number.isInteger(v.clock)&&v.clock>=0&&v.clock<=1000&&typeof v.tube==='boolean'&&typeof v.story==='string';
   if(v.kind==='family')return familyView.valid(v);
   let finite=(...args)=>args.every(x=>Number.isFinite(x)&&Math.abs(x)<1e12);
   let between=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
@@ -46,7 +71,11 @@ const lectureAdapter={
   return true
  },
  restore(v){
-  this.pause();
+  this.pause();cancelSolve();
+  if(v.kind==='tour'){tour.restore(v);return}
+  if(v.guided&&v.kind==='family'&&v.model!=='limits')tour.go(2);
+  else if(v.guided&&v.kind==='mesh')tour.go(0);
+  else tour.leave();
   if(v.kind==='family'){familyView.show(v);return}
   familyView.hide();
   if(v.kind==='mesh'){

@@ -326,14 +326,155 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
  .lawGrid,.rateGrid{grid-template-columns:minmax(0,1fr)}
  .lawGrid section+section,.rateGrid section+section{border:0;border-top:1px solid var(--line)}
 }
+#tourNav,#motionText,#modelLead,#highlights,#pinch{display:none}
+body.guided{background:#f6f8f6}
+.guided .steps,.guided #intro .insight,.guided #intro .endnote,.guided #families #fInspect,.guided #families #fDetails .mathDisp,.guided #families #fDetails,.guided #families .fbar:has(#fInspect),.guided #familyPick [data-f=limits]{display:none}
+.guided #tourNav{display:flex;gap:clamp(12px,3.5vw,62px);border-bottom:1px solid #cddfd9}
+#tourNav button{background:none;border:0;padding:16px 0 13px;border-bottom:3px solid transparent;border-radius:0;color:#526e73;font-size:16px}
+#tourNav button span{font:13px var(--mono);padding-right:6px}
+#tourNav button[aria-pressed=true]{color:#006e65;border-bottom-color:#008574}
+#tourNav button:hover{color:#008574}
+.guided #intro .lecture,.tourSpread{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.55fr);gap:clamp(22px,4vw,72px);align-items:center}
+.guided #motionText,.guided #pinch,.guided #highlights{display:block}
+.guided #intro,.guided #pinch,.guided #highlights{padding-top:clamp(22px,4vh,54px)}
+.guided #intro .stage,#collapse{height:clamp(280px,47vh,645px);min-height:260px}
+.kicker{font-size:12px;letter-spacing:1.7px;color:#00746b;font-weight:650;text-transform:uppercase;margin-bottom:13px}
+.tourText h2,.tourHeading h2,#story h3{font:500 clamp(32px,3.35vw,53px)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.tourText p,.tourHeading p,#story p{font-size:clamp(16px,1.35vw,21px);line-height:1.58;color:#304d55;margin:18px 0;text-wrap:pretty}
+.tourText p.observe{font-size:clamp(15px,1.18vw,18px);border-left:3px solid #309c89;padding-left:14px}
+.equationLine{font-size:clamp(17px,1.5vw,24px);color:#00675d;overflow-x:auto}
+.equationLine .katex-display{margin:4px 0;text-align:left}
+.equationLine .katex-display>.katex{text-align:left}
+.areaStat{border-top:1px solid #cddfd9;display:flex;align-items:baseline;gap:10px;padding:13px 0 5px;flex-wrap:wrap;color:#43616a}
+.areaStat strong{font:600 20px var(--mono);color:#103c48}
+.areaStat output{color:#00766b;font-weight:600}
+.tourNext{color:white;background:#00695f;border:none;min-height:45px;font-size:15px;padding:12px 18px;margin-top:22px}
+.tourNext:hover{background:#005348}
+.specimen{background:radial-gradient(ellipse at 50% 45%,#1d4654,#0d2934);color:white;padding:16px 18px}
+.specimen button{background:transparent;color:#d6eee9;border-color:#51707b}
+.specimen button[aria-pressed=true]{background:#f3fffc;color:#0a423e}
+.pairLabels{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:15px;color:#c0e7e4}
+.tourFoot{margin-top:14px;font-size:14px;color:#536d73;line-height:1.6}
+.guided #modelLead,.tourHeading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:23px 0 8px}
+.tourHeading h2{font-size:clamp(29px,2.7vw,45px)}
+.tourHeading .kicker{margin-bottom:7px}
+.tourHeading p{margin:0;width:100%;font-size:clamp(16px,1.28vw,20px)}
+.tourHeading .tourNext{margin:0}
+.guided #highlights .tourHeading{margin-top:0}
+.storyGrid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.3fr);gap:30px;margin-top:29px}
+#papers{max-height:64vh;overflow-y:auto}
+#papers button{text-align:left;font-size:17px;line-height:1.4;width:100%;background:transparent;border:0;border-bottom:1px solid #dce7e3;border-radius:0;padding:17px 16px}
+#papers button[aria-pressed=true]{background:#e0f1eb;color:#006257;border-left:3px solid #00746b}
+#papers button:hover{background:#edf5f2}
+#papers small{display:block;margin-bottom:5px;letter-spacing:.5px;font-size:12px}
+#story{padding:clamp(20px,3.1vw,46px);overflow-wrap:anywhere}
+#story h3{font-size:clamp(27px,2.5vw,41px)}
+#story h4{font-size:14px;color:#00746b;margin:26px 0 6px}
+#story h4+p{margin-top:0}
+#story p:last-child{margin-bottom:0}
+#story a{color:#006f65;text-underline-offset:4px}
+#story .cite{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:15px}
+#story .mathDisp{font-size:19px}
+#story .prompt{color:#006e65}
+#newResult{color:#00695f}
+#resultList button{overflow-wrap:anywhere}
+.guided .meshDark .legend3{font-size:13px}
+@media(max-width:930px){
+ .guided #intro .lecture,.tourSpread{grid-template-columns:minmax(0,1fr)}
+ .tourText{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;align-items:center}
+ .tourText .kicker,.tourText h2{grid-column:1/-1;margin:0}
+ .tourText p,.tourText .tourNext,.tourText .areaStat{margin:0}
+ .storyGrid{gap:14px}
+ #tourNav button{font-size:14px}
+}
+@media(max-width:660px){
+ #tourNav button{font-size:12px;line-height:1.25;flex:1;padding:9px 0}
+ #tourNav button span{display:none}
+ .guided #tourNav{gap:6px}
+ .tourText,.storyGrid{display:block}
+ .tourText p,.tourText .tourNext,.tourText .areaStat{margin:12px 0}
+ .tourText .kicker{margin-bottom:8px}
+ .guided .tourNext{padding:8px 11px;min-height:35px;font-size:14px}
+ .guided #intro .stage,#collapse{height:290px}
+ #papers{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+ #papers button{min-width:170px;font-size:14px;padding:9px}
+ .guided .actions{flex-wrap:wrap}
+ .storyGrid{margin-top:12px}
+}
+#tourHint{margin-left:auto;align-self:center;color:#526e73}
+@media(max-width:1060px){#tourHint{display:none}}
+#story .kicker{font-size:13px;margin:0 0 15px;color:#00746b}
+@media(min-width:931px) and (max-height:850px){
+ #collapse{height:41vh}
+ #story{padding:23px 30px}
+ .storyGrid{margin-top:18px}
+ #story p,.tourText p{line-height:1.45;margin:14px 0}
+ #story h4{margin-top:16px}
+ #story .cite{margin-top:15px;padding-top:11px}
+ #tourNav button{padding:11px 0}
+}
 </style></head>
-<body>
+<body class="guided">
 <header><div class="shell"><div class="row between head">
 <div class="brand"><svg width="44" height="42" viewBox="0 0 44 42" fill="none" stroke="#007b6b" stroke-width="1.7" aria-hidden="true"><g transform="translate(22 21) rotate(-25)"><ellipse rx="20" ry="11"/><ellipse rx="15" ry="9"/><ellipse rx="10" ry="7"/><ellipse rx="5" ry="5"/></g></svg><h1 data-slot="title"></h1></div>
-<div class="row actions"><button class="plain" id="help">Methods &amp; limits</button>
+<div class="row actions"><button class="plain" id="labSwitch">Analysis ↗</button><button class="plain" id="help">Methods &amp; limits</button>
 <select hidden id="marks" aria-label="Saved views"><option>Saved views</option></select><button id="editTalk" class="soft">Edit talk</button></div>
 </div></div></header>
 <div class="shell">
+<nav id="tourNav" aria-label="Introduction">
+ <button aria-pressed="true" data-step="0"><span>01</span> Motion</button>
+ <button data-step="1"><span>02</span> Singularities</button>
+ <button data-step="2"><span>03</span> Special solutions</button>
+ <button data-step="3"><span>04</span> Results</button>
+ <small id="tourHint">Page Up / Page Down</small>
+</nav>
+<section id="motionText" class="tourText">
+ <div class="kicker">01　/　The local rule</div>
+ <h2 data-slot="tour-motion"></h2>
+ <p data-slot="tour-rule"></p>
+ <div class="equationLine" data-slot="speed-law"></div>
+ <p class="observe" data-slot="tour-try"></p>
+ <div class="areaStat"><span>Surface area</span> <strong id="tourArea">—</strong><output id="tourDrop"></output></div>
+ <div class="small" id="tourPoint"></div>
+ <button class="tourNext" data-step="1">When does smooth motion end?　→</button>
+</section>
+<main id="pinch" hidden>
+ <div class="tourSpread">
+  <section class="tourText">
+   <div class="kicker">02　/　A finite time singularity</div>
+   <h2 data-slot="tour-singular"></h2>
+   <p data-slot="tour-singularLead"></p>
+   <div id="radiusEq" class="equationLine"></div>
+   <p class="observe" data-slot="tour-zoom"></p>
+   <div class="areaStat"><span>Radius</span><strong id="radius"></strong><span>Speed |H|</span><strong id="magnitude"></strong></div>
+   <button class="tourNext" data-step="2">Which shapes keep their form?　→</button>
+  </section>
+  <section class="panel">
+   <div class="specimen">
+    <div class="row between"><h3>Two views of the same flow</h3><div class="row mini"><button id="ball">Sphere</button><button id="tube">Cylinder</button></div></div>
+    <canvas id="collapse" role="img" aria-label="A shrinking surface on the left and its fixed rescaled shape on the right"></canvas>
+    <div class="pairLabels"><span>Fixed scale</span><span id="mag"></span></div>
+   </div>
+   <div class="time"><div class="row between"><div class="row"><button class="solid" id="runExact">▶ Play</button><button id="resetExact">↺ Restart</button></div><output id="exactTime"></output></div>
+   <input id="clock" type="range" min="0" max="1000" step="1" value="0" aria-label="Approach the singular time">
+   <div class="axis"><span>Start</span><span>Approaching T · slowed near extinction</span></div></div>
+  </section>
+ </div>
+ <p class="tourFoot" id="shapeNote"></p>
+</main>
+<section id="modelLead" class="tourHeading" hidden>
+ <div><div class="kicker">03　/　Special solutions</div><h2 data-slot="tour-special"></h2></div>
+ <button class="tourNext" data-step="3">What have we learned?　→</button>
+ <p id="watch"><span hidden data-which="shrink" data-slot="tour-shrink"></span><span hidden data-which="translate" data-slot="tour-translate"></span><span hidden data-which="expand" data-slot="tour-expand"></span><span hidden data-which="oval" data-slot="tour-oval"></span></p>
+</section>
+<main id="highlights" hidden>
+ <div class="tourHeading"><div><div class="kicker">04　/　Selected results</div><h2 data-slot="tour-news"></h2></div>
+ <button class="tourNext" data-step="0">↺　Back to motion</button></div>
+ <div class="storyGrid"><aside id="papers" aria-label="Select a result"></aside>
+ <article id="story" class="panel"></article></div>
+ <div class="row between tourFoot"><span>Curated reading · Dates refer to the cited version or first posting.</span><button class="plain" id="editStory">Edit result</button></div>
+</main>
+
 <nav class="steps"><button id="introNav" aria-pressed="true">01　Closed surfaces</button><button id="researchNav" aria-pressed="false">02　Blow-up analysis</button><button id="familyNav" aria-pressed="false">03　Solitons &amp; ancient flow</button></nav>
 <main id="families" hidden>
  <div class="row between fbar">
@@ -532,6 +673,7 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 <button id="saveData">Save JSON</button><button id="saveHTML">Export HTML</button><button class="solid" id="presentNow">Present →</button></div>
 <div class="desk">
 <aside class="outline"><div class="eyebrow">Simulations</div><div id="fixedList"></div>
+<div class="eyebrow">Selected results</div><button id="newResult">＋ New result</button><div id="resultList"></div>
 <div class="eyebrow">Lecture notes</div><div id="chapters"></div><button id="newPage">＋ New page</button>
 <div class="eyebrow">Saved views</div><div id="shots"></div><button id="newShot">＋ Save current view</button>
 </aside>
@@ -547,7 +689,7 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 <p><small>Drafts stay in this browser when available. Export HTML for a portable, editable copy. Save JSON before upgrading.</small></p>
 </aside></div></div></dialog>
 <dialog id="draft"><h2>Resume your local draft?</h2><p id="draftInfo"></p><div class="row"><button id="skipDraft">Open embedded version</button><button class="solid" id="takeDraft">Restore draft</button></div></dialog>
-<script id="documentData" type="application/json">{"schemaVersion": 3, "project": "mcf", "fixed": [{"id": "title", "type": "Heading", "text": "what is mean curvature flow?"}, {"id": "surface", "type": "Heading", "text": "An irregular closed surface"}, {"id": "velocity", "type": "Heading", "text": "How does a point move?"}, {"id": "area", "type": "Heading", "text": "How does area change?"}, {"id": "profile", "type": "Heading", "text": "Original profile"}, {"id": "entropy", "type": "Heading", "text": "Entropy & density"}, {"id": "comparison", "type": "Heading", "text": "Do the rescaled profiles agree at the same time s?"}, {"id": "speed-law", "type": "Equation", "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"}, {"id": "area-law", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t} H^2\\,d\\mu_t"}, {"id": "speed-tip", "type": "Caption", "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."}, {"id": "caption", "type": "Caption", "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."}, {"id": "q-rot", "type": "Caption", "text": "Immersed surface of revolution · Does the azimuthal curvature fraction decay? Compare the same tip with the grim reaper cylinder at several times."}, {"id": "q-eight", "type": "Caption", "text": "Figure eight × ℝ · Compare the right tip with the grim reaper, then check how the crossing affects global entropy."}, {"id": "q-multi", "type": "Caption", "text": "Multiple crossings · Inspect the branches at the earliest time. The peak curvature can switch branches and increase the profile distance."}, {"id": "q-torus", "type": "Caption", "text": "Embedded torus · Does the profile become circular as entropy approaches the cylinder value? The curvature maximum can switch sides."}, {"id": "q-circle", "type": "Caption", "text": "Cylinder check · The exact radius is √(1−2t). All scales should agree with the dashed circle and λ should stay near √(2π/e) ≈ 1.52035."}, {"id": "q-oval", "type": "Caption", "text": "Exact ancient solution × ℝ · At s = −1, switch between the first and last basepoints. Which tip looks more like a translator?"}, {"id": "q-custom", "type": "Caption", "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."}, {"id": "model-limits-title", "type": "Heading", "text": "One ancient flow, two different limits"}, {"id": "model-limits-caption", "type": "Caption", "text": "Start with Same, then choose Far apart. The past tip approaches a translator. Near extinction the oval becomes round. Only the right column uses base times approaching the finite singularity."}, {"id": "model-limits-law", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\big(M_{t_i+s/Q_i^2}-p_i\\big)"}, {"id": "model-shrink-title", "type": "Heading", "text": "Shrinkers preserve shape under dilation"}, {"id": "model-shrink-caption", "type": "Caption", "text": "The round cylinder collapses onto its axis at time zero. Rescale about the axis by the inverse square root of the time remaining. Its radius stays fixed in the right panel."}, {"id": "model-shrink-law", "type": "Equation", "text": "R(t)=\\sqrt{-2t},\\quad \\vec H_{-1}=-\\tfrac12 X^\\perp"}, {"id": "model-translate-title", "type": "Heading", "text": "A translator moves without changing shape"}, {"id": "model-translate-caption", "type": "Caption", "text": "The grim reaper cylinder travels left at unit speed for all time. Follow its tip to see the fixed profile. Compare it with the numerical figure-eight tip in 02."}, {"id": "model-translate-law", "type": "Equation", "text": "x=\\log\\cos y-t,\\qquad |y|\u003c\\pi/2"}, {"id": "model-expand-title", "type": "Heading", "text": "An expander smooths a wedge"}, {"id": "model-expand-caption", "type": "Caption", "text": "The two rays in cross-section meet at a corner at time zero. A smooth profile emerges for positive time. This is a forward model from a cone, distinct from a pre-singularity blow-up."}, {"id": "model-expand-law", "type": "Equation", "text": "y=\\sqrt t\\,f(x/\\sqrt t),\\quad \\vec H_{1}=\\tfrac12 X^\\perp"}, {"id": "model-oval-title", "type": "Heading", "text": "An ancient solution can change shape"}, {"id": "model-oval-caption", "type": "Caption", "text": "The long-to-short semiaxis ratio is unchanged by dilations and rigid motions. Watch it decrease toward one. The right profile keeps its half-height fixed, yet its width changes."}, {"id": "model-oval-law", "type": "Equation", "text": "\\cos y=e^t\\cosh x,\\quad |y|\u003c\\pi/2,\\quad t\u003c0"}], "pages": [{"id": "page-flow", "title": "The flow", "blocks": [{"id": "flow-1", "type": "Title", "text": "Which way does a surface move?"}, {"id": "flow-2", "type": "Text", "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."}, {"id": "flow-3", "type": "Equation", "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X=-H\\nu."}, {"id": "flow-4", "type": "Text", "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H\u003c0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."}, {"id": "flow-5", "type": "Heading", "text": "A sphere of radius $R$"}, {"id": "flow-6", "type": "Text", "text": "Both principal curvatures equal $1/R$, so the solution remains spherical."}, {"id": "flow-7", "type": "Equation", "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{R_0^2-4t},\\qquad T=\\frac{R_0^2}{4}."}, {"id": "flow-8", "type": "Prompt", "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"}]}, {"id": "page-area", "title": "Area", "blocks": [{"id": "area-1", "type": "Title", "text": "How can the surface move outward and still lose area?"}, {"id": "area-2", "type": "Text", "text": "For a compact surface without boundary and velocity field $V$, the first variation of area gives"}, {"id": "area-3", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."}, {"id": "area-4", "type": "Text", "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"}, {"id": "area-5", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t}|\\vec H|^2\\,d\\mu_t=-\\int_{M_t}H^2\\,d\\mu_t\\leq 0."}, {"id": "area-6", "type": "Text", "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."}, {"id": "area-7", "type": "Heading", "text": "Check on the round sphere"}, {"id": "area-8", "type": "Equation", "text": "|M_t|=4\\pi(R_0^2-4t),\\qquad -\\int_{M_t} H^2\\,d\\mu_t=-16\\pi."}, {"id": "area-9", "type": "Prompt", "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."}]}, {"id": "page-limits", "title": "Singularities", "blocks": [{"id": "limits-1", "type": "Title", "text": "What survives a curvature blow-up?"}, {"id": "limits-2", "type": "Text", "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t\u003cT}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."}, {"id": "limits-3", "type": "Text", "text": "Choose a high-curvature point $p_i\\in M_{t_i}$ and let $Q_i=\\vert A\\vert (p_i,t_i)$. Parabolic rescaling preserves MCF and normalizes the curvature norm to one at the basepoint."}, {"id": "limits-4", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\bigl(M_{t_i+s/Q_i^2}-p_i\\bigr),\\qquad -Q_i^2(t_i-t_0)\\le s\\le 0."}, {"id": "limits-5", "type": "Text", "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."}, {"id": "limits-6", "type": "Heading", "text": "Blow-down and the order of limits"}, {"id": "limits-7", "type": "Equation", "text": "\\frac{1}{R}\\widetilde M^{\\,i}_{-R^2}=\\frac{Q_i}{R}\\left(M_{t_i-R^2/Q_i^2}-p_i\\right)."}, {"id": "limits-8", "type": "Text", "text": "Blow-down fixes $i$ and compares $R,R/2,R/4$ for $R=\\sqrt{-s}$. To examine an ancient limit at minus infinity, first increase $i$ for fixed $R$, then study $R\\to\\infty$. The earliest recorded slices can still reflect the initial shape."}, {"id": "limits-9", "type": "Prompt", "text": "Compare $s=-1$ and $s=-4$. If two shapes agree at one instant, must their motions also agree?"}]}, {"id": "page-density", "title": "Entropy", "blocks": [{"id": "density-1", "type": "Title", "text": "Global entropy and a fixed Gaussian center"}, {"id": "density-2", "type": "Text", "text": "For a surface $M\\subset\\mathbb R^3$, the Gaussian area at center $c$ and length scale $\\sqrt{\\tau}$ is"}, {"id": "density-3", "type": "Equation", "text": "F_{c,\\tau}(M)=\\frac{1}{4\\pi\\tau}\\int_M e^{-\\frac{|x-c|^2}{4\\tau}}\\,d\\mu."}, {"id": "density-4", "type": "Equation", "text": "\\lambda(M)=\\sup_{c\\in\\mathbb R^3,\\ \\tau>0}F_{c,\\tau}(M)."}, {"id": "density-5", "type": "Text", "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."}, {"id": "density-6", "type": "Heading", "text": "Hold a spacetime point fixed"}, {"id": "density-7", "type": "Equation", "text": "\\Theta_i(s)=F_{p_i,-s/Q_i^2}\\left(M_{t_i+s/Q_i^2}\\right)=F_{0,-s}(\\widetilde M_s^{\\,i}),\\quad s\u003c0."}, {"id": "density-8", "type": "Text", "text": "In rescaled coordinates, let $y$ denote position. For smooth closed surfaces, Huisken’s monotonicity formula reads"}, {"id": "density-9", "type": "Equation", "text": "\\frac{d}{ds}\\Theta_i(s)=-\\int_{\\widetilde M_s^{\\,i}} \\left|\\vec H+\\frac{y^\\perp}{2(-s)}\\right|^2\\frac{e^{-|y|^2/(4(-s))}}{4\\pi(-s)}\\,d\\mu_s."}, {"id": "density-10", "type": "Text", "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."}, {"id": "density-11", "type": "Text", "text": "Huisken monotonicity makes $\\Theta_i$ nonincreasing as $s$ increases. At a regular single-sheet point it tends to one as $s\\uparrow0$. Entropy is also nonincreasing along a smooth closed flow. Check the mesh and the search if a numerical curve rises."}, {"id": "density-12", "type": "Equation", "text": "\\lambda(\\mathbb R^2)=1,\\qquad\\lambda(S^2)=\\frac4e,\\qquad\\lambda(S^1\\times\\mathbb R)=\\sqrt{\\frac{2\\pi}{e}}."}, {"id": "density-13", "type": "Prompt", "text": "The green cross marks the estimated Gaussian center and its dashed circle has radius $2\\sqrt\\tau$. The orange basepoint has a circle of radius $4/Q_i$. When do the two centers separate?"}]}, {"id": "page-numerics", "title": "Numerics", "blocks": [{"id": "numerics-1", "type": "Title", "text": "Numerical methods and limits"}, {"id": "numerics-2", "type": "Heading", "text": "Closed surface"}, {"id": "numerics-3", "type": "Text", "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."}, {"id": "numerics-4", "type": "Equation", "text": "(M^k+\\Delta t\\,S^k)X^{k+1}=M^k X^k,\\qquad\\Delta t=10^{-3}."}, {"id": "numerics-5", "type": "Text", "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."}, {"id": "numerics-6", "type": "Text", "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."}, {"id": "numerics-7", "type": "Heading", "text": "Rotational and product surfaces"}, {"id": "numerics-8", "type": "Text", "text": "Evolve the generating curve $\\gamma=(z,r)$ with $n=(-r_u,z_u)/\\vert \\gamma_u\\vert $ and $\\kappa=\\langle\\gamma_{uu},n\\rangle/\\vert \\gamma_u\\vert ^2$. The signed speed along $n$ is given below. For a product, omit the second term."}, {"id": "numerics-9", "type": "Equation", "text": "\\langle\\partial_t\\gamma,n\\rangle=\\kappa-\\frac{n_r}{r},\\qquad |A|^2=\\kappa^2+\\frac{n_r^2}{r^2}."}, {"id": "numerics-10", "type": "Text", "text": "The solver uses fourth-order centered differences, explicit midpoint steps, periodic six-point arclength resampling and linear time interpolation. Symmetric figure eights preserve the prescribed reflections. Crossings remain separate. A quadratic peak fit and cubic coordinate interpolation locate the basepoint. We stop at 128 times the initial peak, $Qh$ near 0.22, approach to the axis, or a step limit. Refinement matches nearby $Q_i$ at $2N$ and compares the same $s$ using each run’s own basepoint."}, {"id": "numerics-11", "type": "Heading", "text": "Profile comparisons and reference solutions"}, {"id": "numerics-12", "type": "Text", "text": "The overlay uses the earliest available, middle and selected scales. $D_4$ compares adjacent profiles in both directions, using the largest distance from vertices and edge midpoints in the radius-four ball to the other full polyline. It ignores multiplicity and derivatives. Peaks can switch branches. $E_G$ uses the maximum distance to the profile from 81 points on the following translator for $\\vert Y\\vert \\le1.2$, with no further fitting."}, {"id": "numerics-13", "type": "Equation", "text": "X=\\log(\\cos Y)-s,\\qquad |Y|\u003c\\pi/2."}, {"id": "numerics-14", "type": "Text", "text": "The reference cylinder has $(X+1)^2+Y^2=1-2s$. The Angenent oval $\\cos y=e^t\\cosh x$ for $t\u003c0$ is multiplied by a line. This exact ancient solution is displayed back to $t=-32$. Clipping in 3D affects only the view."}, {"id": "numerics-15", "type": "Heading", "text": "Entropy search"}, {"id": "numerics-16", "type": "Text", "text": "Angular integration for surfaces of revolution allows off-axis centers $(z_0,\\rho_0)$. For a product we integrate out the straight factor. Arclength quadrature uses 13 logarithmic scales for $\\sqrt\\tau$ from 1.25 times the largest mesh spacing to the bounding-box diagonal, multiple centers and up to four local searches. The plot joins samples and omits unresolved density scales. Finite search may miss extrema and quadrature introduces error."}]}, {"id": "page-sources", "title": "References", "blocks": [{"id": "sources-1", "type": "Title", "text": "Further reading"}, {"id": "sources-2", "type": "Heading", "text": "From the equation to singularities"}, {"id": "sources-3", "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."}, {"id": "sources-4", "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf", "type": "Reference", "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."}, {"id": "sources-5", "url": "https://annals.math.princeton.edu/2012/175-2/p07", "type": "Reference", "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."}, {"id": "sources-6", "type": "Heading", "text": "From blow-ups to ancient solutions"}, {"id": "sources-7", "url": "https://arxiv.org/abs/2106.09213", "type": "Reference", "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."}, {"id": "sources-8", "url": "https://arxiv.org/abs/0806.1757", "type": "Reference", "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."}, {"id": "sources-9", "url": "https://arxiv.org/abs/1308.4095", "type": "Reference", "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."}]}, {"id": "page-solitons", "title": "Solitons", "blocks": [{"id": "soliton-note-1", "type": "Title", "text": "Which motions preserve shape?"}, {"id": "soliton-note-2", "type": "Text", "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."}, {"id": "soliton-note-3", "type": "Text", "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."}, {"id": "soliton-note-4", "type": "Heading", "text": "Three ways to freeze the motion"}, {"id": "soliton-note-5", "type": "Equation", "text": "M_t=\\sqrt{-t}\\,M_{-1},\\qquad M_t=M_0+tV,\\qquad M_t=\\sqrt t\\,M_1."}, {"id": "soliton-note-6", "type": "Equation", "text": "\\vec H_{-1}=-X^\\perp/2,\\quad \\vec H_0=V^\\perp,\\quad \\vec H_1=X^\\perp/2."}, {"id": "soliton-note-7", "type": "Text", "text": "The three columns represent a shrinker, a translator and an expander, respectively. For the grim reaper $V=-e_1$. The expanding profile is an even graph solving the equation below for $\\xi=x/\\sqrt t$."}, {"id": "soliton-note-8", "type": "Equation", "text": "\\frac{f^{\\prime\\prime}}{1+(f^\\prime)^2}=\\frac{f-\\xi f^\\prime}{2},\\quad f(0)=1,\\quad f^\\prime(0)=0."}, {"id": "soliton-note-9", "type": "Text", "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."}, {"id": "soliton-note-10", "type": "Heading", "text": "A non-soliton ancient solution"}, {"id": "soliton-note-11", "type": "Text", "text": "The Angenent oval has half-length $a(t)=\\operatorname{arcosh}(e^{-t})$ and half-height $b(t)=\\arccos(e^t)$. Its aspect ratio $a/b$ goes from infinity to one. The product with a line is a noncompact ancient surface, distinct from a compact ancient oval in three dimensions."}, {"id": "soliton-note-12", "type": "Equation", "text": "p_i=(a(t_i),0,0),\\quad Q_i=|A|(p_i,t_i)=\\frac{1}{\\sqrt{1-e^{2t_i}}}."}, {"id": "soliton-note-13", "type": "Text", "text": "Keep each basepoint fixed as $s$ varies. For $t=t_i+s/Q_i^2$, use $X=Q_i(x-a(t_i))$ and $Y=Q_i y$. The exact rescaled equation is"}, {"id": "soliton-note-14", "type": "Equation", "text": "\\cos(Y/Q_i)=e^{s/Q_i^2}\\left(\\cosh(X/Q_i)+Q_i^{-1}\\sinh(X/Q_i)\\right)."}, {"id": "soliton-note-15", "type": "Heading", "text": "Past tip and extinction limit"}, {"id": "soliton-note-16", "type": "Text", "text": "As $t_i\\to-\\infty$, $Q_i\\to1$. The equation becomes $\\cos Y=e^{s+X}$. This is a translated past tip limit. The curvature scale stays bounded, so this example does not give a finite-time Type II singularity."}, {"id": "soliton-note-17", "type": "Text", "text": "As $t_i\\uparrow0$, $Q_i\\to\\infty$. Expand both sides through order $Q_i^{-2}$ to obtain the shrinking cylinder in tip coordinates. Its center is at $X=-1$ and its rescaled extinction time is $s=1/2$. The original extinction is Type I since $(-t)Q(t)^2\\to 1/2$."}, {"id": "soliton-note-18", "type": "Equation", "text": "X=\\log\\cos Y-s,\\qquad (X+1)^2+Y^2=1-2s."}, {"id": "soliton-note-19", "type": "Text", "text": "The solid curves use the exact oval equation sampled at 601 points. Dashed lines show the two limiting models. The ring marks the origin of each fixed tip frame. The slider runs from $s=-3$ to $0$. The displayed $\\Delta X$ is the largest absolute horizontal difference on the right branches at 101 heights $0\\le Y\\le0.9$. It measures a local graph error only. Inspect in 02 selects the left base time and the same $s$."}, {"id": "soliton-note-20", "type": "Prompt", "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"}, {"id": "soliton-note-21", "type": "Reference", "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.", "url": "https://arxiv.org/abs/0806.1757"}, {"id": "soliton-note-22", "type": "Reference", "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.", "url": "https://arxiv.org/abs/math/0702698"}, {"id": "soliton-note-23", "type": "Reference", "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.", "url": "https://arxiv.org/abs/2106.09213"}]}, {"id": "page-tests", "title": "Growth & solitons", "blocks": [{"id": "tests-1", "type": "Title", "text": "How fast does curvature grow?"}, {"id": "tests-2", "type": "Text", "text": "Write $Q(t)=\\max_{M_t}|A|$. Suppose the first singular time is $T\u003c\\infty$. Type I means that $\\mathcal R$ remains bounded near $T$. In Type II its limsup is infinite."}, {"id": "tests-3", "type": "Equation", "text": "\\mathcal R(t)=(T-t)Q(t)^2,\\qquad B_i=\\frac{t_i-t_{i-1}}{Q_{i-1}^{-2}-Q_i^{-2}}."}, {"id": "tests-4", "type": "Text", "text": "If $Q(t)^2=C/(T-t)$, then both quantities equal $C$. The secant $B_i$ uses no estimate of $T$. It becomes sensitive to noise when successive curvatures are close. The round cylinder and round sphere both give $C=1/2$ despite their different shapes."}, {"id": "tests-5", "type": "Prompt", "text": "Try the shrinking cylinder at $s=-1$. Play scales. Do the profiles agree? Does the normalized curvature change? Switch to the immersed example and compare the last three values of $B_i$."}, {"id": "tests-6", "type": "Heading", "text": "A conditional extrapolation"}, {"id": "tests-7", "type": "Text", "text": "The preset unit cylinder has $T=1/2$. The exact oval has $T=0$. In other runs the final snapshot is a stopping point. A least-squares line fitted to $Q^{-2}$ versus $t$ gives a candidate zero $\\widehat T$. The default fit uses the final curvature range from approximately $Q_{\\rm end}/2$ to $Q_{\\rm end}$. The band varies the lower endpoint to $Q_{\\rm end}/3$ and $2Q_{\\rm end}/3$ at fixed physical times."}, {"id": "tests-8", "type": "Remark", "text": "This estimator assumes nearly linear decay of $Q^{-2}$, so it can mask faster growth. The band measures sensitivity to the fitting window only. We omit the estimate for weak growth, low resolution or unstable fits. Neither the fit nor a finite graph establishes a singularity type."}, {"id": "tests-9", "type": "Heading", "text": "One section and two tests"}, {"id": "tests-10", "type": "Text", "text": "Fix a normal axis $e$ pointing away from the bending direction of the base profile. The dashed section passes through the origin at $s=0$ with $|A|=1$. In coordinates along $e$ and its in-plane perpendicular, the cylinder and sphere sections satisfy"}, {"id": "tests-11", "type": "Equation", "text": "(X+a)^2+Y^2=a^2(1-2s),\\qquad a=1\\ \\text{or}\\ \\sqrt 2."}, {"id": "tests-12", "type": "Text", "text": "Their centers are $c=-ae$ and the two models vanish at $s=1/2$. For the grim reaper cylinder $X=-s+\\log\\cos Y$. For the bowl use the unit-speed radial graph $U$ with slope $p$."}, {"id": "tests-13", "type": "Equation", "text": "p'=(1+p^2)(1-p/r),\\qquad U'=p,\\quad U(0)=p(0)=0."}, {"id": "tests-14", "type": "Equation", "text": "X=-\\sqrt2\\,s-\\frac{U(\\sqrt2\\,|Y|)}{\\sqrt2}."}, {"id": "tests-15", "type": "Text", "text": "The two tip curvatures of the unit-speed bowl have magnitude $1/2$. Multiplying lengths by $1/\\sqrt2$ makes $|A|=1$ and the speed $\\sqrt2$. The graph is integrated by fourth-order Runge–Kutta from its regular Taylor expansion, with step $1/128$ up to radius 32. The display stops at $s=-64$ in the past."}, {"id": "tests-16", "type": "Heading", "text": "Equation defects on the surface"}, {"id": "tests-17", "type": "Text", "text": "Let $S=\\widetilde M_s^{\\,i}\\cap B_4(0)$. For shrinkers and translators respectively, take the root mean square of the following fields on $S$, with surface area as the weight."}, {"id": "tests-18", "type": "Equation", "text": "\\vec H+\\frac{(Y-c)^\\perp}{1-2s},\\qquad \\vec H-V^\\perp."}, {"id": "tests-19", "type": "Text", "text": "The reference velocity is $-e$ for the grim reaper and $-\\sqrt2\\,e$ for the bowl. The separate best translation minimizes the second defect over constant vectors on one slice. Product surfaces use the length of each straight segment in the ball. Rotational surfaces use midpoint quadrature over the visible arcs in the ball, counting every sheet."}, {"id": "tests-20", "type": "Prompt", "text": "A small section gap can miss an extra sheet. A small equation defect can hold for different solutions. Does the same velocity still work at $s=-4,-1,0$ after refining the mesh?"}, {"id": "tests-21", "type": "Reference", "text": "J. Clutterbuck, O. C. Schnürer & F. Schulze · Stability of translating solutions to mean curvature flow\nSection 2 derives the radial ODE.", "url": "https://arxiv.org/abs/math/0509372"}, {"id": "tests-22", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.", "url": "https://arxiv.org/abs/2105.10485"}]}], "views": []}</script><script>/*The MIT License (MIT)
+<script id="documentData" type="application/json">{"schemaVersion": 4, "project": "mcf", "fixed": [{"id": "title", "type": "Heading", "text": "what is mean curvature flow?"}, {"id": "surface", "type": "Heading", "text": "An irregular closed surface"}, {"id": "velocity", "type": "Heading", "text": "How does a point move?"}, {"id": "area", "type": "Heading", "text": "How does area change?"}, {"id": "profile", "type": "Heading", "text": "Original profile"}, {"id": "entropy", "type": "Heading", "text": "Entropy & density"}, {"id": "comparison", "type": "Heading", "text": "Do the rescaled profiles agree at the same time s?"}, {"id": "speed-law", "type": "Equation", "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"}, {"id": "area-law", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t} H^2\\,d\\mu_t"}, {"id": "speed-tip", "type": "Caption", "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."}, {"id": "caption", "type": "Caption", "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."}, {"id": "q-rot", "type": "Caption", "text": "Immersed surface of revolution · Does the azimuthal curvature fraction decay? Compare the same tip with the grim reaper cylinder at several times."}, {"id": "q-eight", "type": "Caption", "text": "Figure eight × ℝ · Compare the right tip with the grim reaper, then check how the crossing affects global entropy."}, {"id": "q-multi", "type": "Caption", "text": "Multiple crossings · Inspect the branches at the earliest time. The peak curvature can switch branches and increase the profile distance."}, {"id": "q-torus", "type": "Caption", "text": "Embedded torus · Does the profile become circular as entropy approaches the cylinder value? The curvature maximum can switch sides."}, {"id": "q-circle", "type": "Caption", "text": "Cylinder check · The exact radius is √(1−2t). All scales should agree with the dashed circle and λ should stay near √(2π/e) ≈ 1.52035."}, {"id": "q-oval", "type": "Caption", "text": "Exact ancient solution × ℝ · At s = −1, switch between the first and last basepoints. Which tip looks more like a translator?"}, {"id": "q-custom", "type": "Caption", "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."}, {"id": "model-limits-title", "type": "Heading", "text": "One ancient flow, two different limits"}, {"id": "model-limits-caption", "type": "Caption", "text": "Start with Same, then choose Far apart. The past tip approaches a translator. Near extinction the oval becomes round. Only the right column uses base times approaching the finite singularity."}, {"id": "model-limits-law", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\big(M_{t_i+s/Q_i^2}-p_i\\big)"}, {"id": "model-shrink-title", "type": "Heading", "text": "Shrinkers preserve shape under dilation"}, {"id": "model-shrink-caption", "type": "Caption", "text": "The round cylinder collapses onto its axis at time zero. Rescale about the axis by the inverse square root of the time remaining. Its radius stays fixed in the right panel."}, {"id": "model-shrink-law", "type": "Equation", "text": "R(t)=\\sqrt{-2t},\\quad \\vec H_{-1}=-\\tfrac12 X^\\perp"}, {"id": "model-translate-title", "type": "Heading", "text": "A translator moves without changing shape"}, {"id": "model-translate-caption", "type": "Caption", "text": "The grim reaper cylinder travels left at unit speed for all time. Follow its tip to see the fixed profile. Compare it with the numerical figure-eight tip in 02."}, {"id": "model-translate-law", "type": "Equation", "text": "x=\\log\\cos y-t,\\qquad |y|\u003c\\pi/2"}, {"id": "model-expand-title", "type": "Heading", "text": "An expander smooths a wedge"}, {"id": "model-expand-caption", "type": "Caption", "text": "The two rays in cross-section meet at a corner at time zero. A smooth profile emerges for positive time. This is a forward model from a cone, distinct from a pre-singularity blow-up."}, {"id": "model-expand-law", "type": "Equation", "text": "y=\\sqrt t\\,f(x/\\sqrt t),\\quad \\vec H_{1}=\\tfrac12 X^\\perp"}, {"id": "model-oval-title", "type": "Heading", "text": "An ancient solution can change shape"}, {"id": "model-oval-caption", "type": "Caption", "text": "The long-to-short semiaxis ratio is unchanged by dilations and rigid motions. Watch it decrease toward one. The right profile keeps its half-height fixed, yet its width changes."}, {"id": "model-oval-law", "type": "Equation", "text": "\\cos y=e^t\\cosh x,\\quad |y|\u003c\\pi/2,\\quad t\u003c0"}, {"id": "tour-motion", "type": "Heading", "text": "How does a surface know where to move?"}, {"id": "tour-rule", "type": "Text", "text": "Mean curvature flow moves each point in the normal direction according to how the surface bends there. The two principal curvatures add to give its signed mean curvature $H$."}, {"id": "tour-try", "type": "Text", "text": "Press Play. Watch the dents fill in as the bumps flatten. Some points move outward even as the total area falls."}, {"id": "tour-singular", "type": "Heading", "text": "What happens when curvature blows up?"}, {"id": "tour-singularLead", "type": "Text", "text": "Start with radius one. As the radius falls, the surface moves faster. At a finite time $T$, the radius reaches zero and the smooth surface breaks down."}, {"id": "tour-zoom", "type": "Text", "text": "Play both views together. The right view divides distances by the current radius. This simple blow-up reveals a shape that persists as the surface collapses."}, {"id": "tour-special", "type": "Heading", "text": "Which motions preserve shape?"}, {"id": "tour-shrink", "type": "Text", "text": "A shrinker changes size. Play the flow and watch the right view undo the shrinking. The circle is a cross-section of an infinite cylinder."}, {"id": "tour-translate", "type": "Text", "text": "A translator moves without changing shape. The grim reaper curve sweeps out a cylinder along a straight line. Follow it at the same speed on the right."}, {"id": "tour-expand", "type": "Text", "text": "An expander grows from a corner in this cross-section. Dividing by $\\sqrt{t}$ freezes the profile. This example runs forward from a singular shape."}, {"id": "tour-oval", "type": "Text", "text": "An ancient flow extends indefinitely into the past. Here the Angenent oval times a line changes proportions even when we fix its height. It is not a soliton."}, {"id": "tour-news", "type": "Heading", "text": "What can we say about singularities?"}], "pages": [{"id": "page-flow", "title": "The flow", "blocks": [{"id": "flow-1", "type": "Title", "text": "Which way does a surface move?"}, {"id": "flow-2", "type": "Text", "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."}, {"id": "flow-3", "type": "Equation", "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X=-H\\nu."}, {"id": "flow-4", "type": "Text", "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H\u003c0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."}, {"id": "flow-5", "type": "Heading", "text": "A sphere of radius $R$"}, {"id": "flow-6", "type": "Text", "text": "Both principal curvatures equal $1/R$, so the solution remains spherical."}, {"id": "flow-7", "type": "Equation", "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{R_0^2-4t},\\qquad T=\\frac{R_0^2}{4}."}, {"id": "flow-8", "type": "Prompt", "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"}]}, {"id": "page-area", "title": "Area", "blocks": [{"id": "area-1", "type": "Title", "text": "How can the surface move outward and still lose area?"}, {"id": "area-2", "type": "Text", "text": "For a compact surface without boundary and velocity field $V$, the first variation of area gives"}, {"id": "area-3", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."}, {"id": "area-4", "type": "Text", "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"}, {"id": "area-5", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t}|\\vec H|^2\\,d\\mu_t=-\\int_{M_t}H^2\\,d\\mu_t\\leq 0."}, {"id": "area-6", "type": "Text", "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."}, {"id": "area-7", "type": "Heading", "text": "Check on the round sphere"}, {"id": "area-8", "type": "Equation", "text": "|M_t|=4\\pi(R_0^2-4t),\\qquad -\\int_{M_t} H^2\\,d\\mu_t=-16\\pi."}, {"id": "area-9", "type": "Prompt", "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."}]}, {"id": "page-limits", "title": "Singularities", "blocks": [{"id": "limits-1", "type": "Title", "text": "What survives a curvature blow-up?"}, {"id": "limits-2", "type": "Text", "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t\u003cT}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."}, {"id": "limits-3", "type": "Text", "text": "Choose a high-curvature point $p_i\\in M_{t_i}$ and let $Q_i=\\vert A\\vert (p_i,t_i)$. Parabolic rescaling preserves MCF and normalizes the curvature norm to one at the basepoint."}, {"id": "limits-4", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\bigl(M_{t_i+s/Q_i^2}-p_i\\bigr),\\qquad -Q_i^2(t_i-t_0)\\le s\\le 0."}, {"id": "limits-5", "type": "Text", "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."}, {"id": "limits-6", "type": "Heading", "text": "Blow-down and the order of limits"}, {"id": "limits-7", "type": "Equation", "text": "\\frac{1}{R}\\widetilde M^{\\,i}_{-R^2}=\\frac{Q_i}{R}\\left(M_{t_i-R^2/Q_i^2}-p_i\\right)."}, {"id": "limits-8", "type": "Text", "text": "Blow-down fixes $i$ and compares $R,R/2,R/4$ for $R=\\sqrt{-s}$. To examine an ancient limit at minus infinity, first increase $i$ for fixed $R$, then study $R\\to\\infty$. The earliest recorded slices can still reflect the initial shape."}, {"id": "limits-9", "type": "Prompt", "text": "Compare $s=-1$ and $s=-4$. If two shapes agree at one instant, must their motions also agree?"}]}, {"id": "page-density", "title": "Entropy", "blocks": [{"id": "density-1", "type": "Title", "text": "Global entropy and a fixed Gaussian center"}, {"id": "density-2", "type": "Text", "text": "For a surface $M\\subset\\mathbb R^3$, the Gaussian area at center $c$ and length scale $\\sqrt{\\tau}$ is"}, {"id": "density-3", "type": "Equation", "text": "F_{c,\\tau}(M)=\\frac{1}{4\\pi\\tau}\\int_M e^{-\\frac{|x-c|^2}{4\\tau}}\\,d\\mu."}, {"id": "density-4", "type": "Equation", "text": "\\lambda(M)=\\sup_{c\\in\\mathbb R^3,\\ \\tau>0}F_{c,\\tau}(M)."}, {"id": "density-5", "type": "Text", "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."}, {"id": "density-6", "type": "Heading", "text": "Hold a spacetime point fixed"}, {"id": "density-7", "type": "Equation", "text": "\\Theta_i(s)=F_{p_i,-s/Q_i^2}\\left(M_{t_i+s/Q_i^2}\\right)=F_{0,-s}(\\widetilde M_s^{\\,i}),\\quad s\u003c0."}, {"id": "density-8", "type": "Text", "text": "In rescaled coordinates, let $y$ denote position. For smooth closed surfaces, Huisken’s monotonicity formula reads"}, {"id": "density-9", "type": "Equation", "text": "\\frac{d}{ds}\\Theta_i(s)=-\\int_{\\widetilde M_s^{\\,i}} \\left|\\vec H+\\frac{y^\\perp}{2(-s)}\\right|^2\\frac{e^{-|y|^2/(4(-s))}}{4\\pi(-s)}\\,d\\mu_s."}, {"id": "density-10", "type": "Text", "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."}, {"id": "density-11", "type": "Text", "text": "Huisken monotonicity makes $\\Theta_i$ nonincreasing as $s$ increases. At a regular single-sheet point it tends to one as $s\\uparrow0$. Entropy is also nonincreasing along a smooth closed flow. Check the mesh and the search if a numerical curve rises."}, {"id": "density-12", "type": "Equation", "text": "\\lambda(\\mathbb R^2)=1,\\qquad\\lambda(S^2)=\\frac4e,\\qquad\\lambda(S^1\\times\\mathbb R)=\\sqrt{\\frac{2\\pi}{e}}."}, {"id": "density-13", "type": "Prompt", "text": "The green cross marks the estimated Gaussian center and its dashed circle has radius $2\\sqrt\\tau$. The orange basepoint has a circle of radius $4/Q_i$. When do the two centers separate?"}]}, {"id": "page-numerics", "title": "Numerics", "blocks": [{"id": "numerics-1", "type": "Title", "text": "Numerical methods and limits"}, {"id": "numerics-2", "type": "Heading", "text": "Closed surface"}, {"id": "numerics-3", "type": "Text", "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."}, {"id": "numerics-4", "type": "Equation", "text": "(M^k+\\Delta t\\,S^k)X^{k+1}=M^k X^k,\\qquad\\Delta t=10^{-3}."}, {"id": "numerics-5", "type": "Text", "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."}, {"id": "numerics-6", "type": "Text", "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."}, {"id": "numerics-7", "type": "Heading", "text": "Rotational and product surfaces"}, {"id": "numerics-8", "type": "Text", "text": "Evolve the generating curve $\\gamma=(z,r)$ with $n=(-r_u,z_u)/\\vert \\gamma_u\\vert $ and $\\kappa=\\langle\\gamma_{uu},n\\rangle/\\vert \\gamma_u\\vert ^2$. The signed speed along $n$ is given below. For a product, omit the second term."}, {"id": "numerics-9", "type": "Equation", "text": "\\langle\\partial_t\\gamma,n\\rangle=\\kappa-\\frac{n_r}{r},\\qquad |A|^2=\\kappa^2+\\frac{n_r^2}{r^2}."}, {"id": "numerics-10", "type": "Text", "text": "The solver uses fourth-order centered differences, explicit midpoint steps, periodic six-point arclength resampling and linear time interpolation. Symmetric figure eights preserve the prescribed reflections. Crossings remain separate. A quadratic peak fit and cubic coordinate interpolation locate the basepoint. We stop at 128 times the initial peak, $Qh$ near 0.22, approach to the axis, or a step limit. Refinement matches nearby $Q_i$ at $2N$ and compares the same $s$ using each run’s own basepoint."}, {"id": "numerics-11", "type": "Heading", "text": "Profile comparisons and reference solutions"}, {"id": "numerics-12", "type": "Text", "text": "The overlay uses the earliest available, middle and selected scales. $D_4$ compares adjacent profiles in both directions, using the largest distance from vertices and edge midpoints in the radius-four ball to the other full polyline. It ignores multiplicity and derivatives. Peaks can switch branches. $E_G$ uses the maximum distance to the profile from 81 points on the following translator for $\\vert Y\\vert \\le1.2$, with no further fitting."}, {"id": "numerics-13", "type": "Equation", "text": "X=\\log(\\cos Y)-s,\\qquad |Y|\u003c\\pi/2."}, {"id": "numerics-14", "type": "Text", "text": "The reference cylinder has $(X+1)^2+Y^2=1-2s$. The Angenent oval $\\cos y=e^t\\cosh x$ for $t\u003c0$ is multiplied by a line. This exact ancient solution is displayed back to $t=-32$. Clipping in 3D affects only the view."}, {"id": "numerics-15", "type": "Heading", "text": "Entropy search"}, {"id": "numerics-16", "type": "Text", "text": "Angular integration for surfaces of revolution allows off-axis centers $(z_0,\\rho_0)$. For a product we integrate out the straight factor. Arclength quadrature uses 13 logarithmic scales for $\\sqrt\\tau$ from 1.25 times the largest mesh spacing to the bounding-box diagonal, multiple centers and up to four local searches. The plot joins samples and omits unresolved density scales. Finite search may miss extrema and quadrature introduces error."}]}, {"id": "page-sources", "title": "References", "blocks": [{"id": "sources-1", "type": "Title", "text": "Further reading"}, {"id": "sources-2", "type": "Heading", "text": "From the equation to singularities"}, {"id": "sources-3", "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."}, {"id": "sources-4", "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf", "type": "Reference", "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."}, {"id": "sources-5", "url": "https://annals.math.princeton.edu/2012/175-2/p07", "type": "Reference", "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."}, {"id": "sources-6", "type": "Heading", "text": "From blow-ups to ancient solutions"}, {"id": "sources-7", "url": "https://arxiv.org/abs/2106.09213", "type": "Reference", "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."}, {"id": "sources-8", "url": "https://arxiv.org/abs/0806.1757", "type": "Reference", "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."}, {"id": "sources-9", "url": "https://arxiv.org/abs/1308.4095", "type": "Reference", "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."}]}, {"id": "page-solitons", "title": "Solitons", "blocks": [{"id": "soliton-note-1", "type": "Title", "text": "Which motions preserve shape?"}, {"id": "soliton-note-2", "type": "Text", "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."}, {"id": "soliton-note-3", "type": "Text", "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."}, {"id": "soliton-note-4", "type": "Heading", "text": "Three ways to freeze the motion"}, {"id": "soliton-note-5", "type": "Equation", "text": "M_t=\\sqrt{-t}\\,M_{-1},\\qquad M_t=M_0+tV,\\qquad M_t=\\sqrt t\\,M_1."}, {"id": "soliton-note-6", "type": "Equation", "text": "\\vec H_{-1}=-X^\\perp/2,\\quad \\vec H_0=V^\\perp,\\quad \\vec H_1=X^\\perp/2."}, {"id": "soliton-note-7", "type": "Text", "text": "The three columns represent a shrinker, a translator and an expander, respectively. For the grim reaper $V=-e_1$. The expanding profile is an even graph solving the equation below for $\\xi=x/\\sqrt t$."}, {"id": "soliton-note-8", "type": "Equation", "text": "\\frac{f^{\\prime\\prime}}{1+(f^\\prime)^2}=\\frac{f-\\xi f^\\prime}{2},\\quad f(0)=1,\\quad f^\\prime(0)=0."}, {"id": "soliton-note-9", "type": "Text", "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."}, {"id": "soliton-note-10", "type": "Heading", "text": "A non-soliton ancient solution"}, {"id": "soliton-note-11", "type": "Text", "text": "The Angenent oval has half-length $a(t)=\\operatorname{arcosh}(e^{-t})$ and half-height $b(t)=\\arccos(e^t)$. Its aspect ratio $a/b$ goes from infinity to one. The product with a line is a noncompact ancient surface, distinct from a compact ancient oval in three dimensions."}, {"id": "soliton-note-12", "type": "Equation", "text": "p_i=(a(t_i),0,0),\\quad Q_i=|A|(p_i,t_i)=\\frac{1}{\\sqrt{1-e^{2t_i}}}."}, {"id": "soliton-note-13", "type": "Text", "text": "Keep each basepoint fixed as $s$ varies. For $t=t_i+s/Q_i^2$, use $X=Q_i(x-a(t_i))$ and $Y=Q_i y$. The exact rescaled equation is"}, {"id": "soliton-note-14", "type": "Equation", "text": "\\cos(Y/Q_i)=e^{s/Q_i^2}\\left(\\cosh(X/Q_i)+Q_i^{-1}\\sinh(X/Q_i)\\right)."}, {"id": "soliton-note-15", "type": "Heading", "text": "Past tip and extinction limit"}, {"id": "soliton-note-16", "type": "Text", "text": "As $t_i\\to-\\infty$, $Q_i\\to1$. The equation becomes $\\cos Y=e^{s+X}$. This is a translated past tip limit. The curvature scale stays bounded, so this example does not give a finite-time Type II singularity."}, {"id": "soliton-note-17", "type": "Text", "text": "As $t_i\\uparrow0$, $Q_i\\to\\infty$. Expand both sides through order $Q_i^{-2}$ to obtain the shrinking cylinder in tip coordinates. Its center is at $X=-1$ and its rescaled extinction time is $s=1/2$. The original extinction is Type I since $(-t)Q(t)^2\\to 1/2$."}, {"id": "soliton-note-18", "type": "Equation", "text": "X=\\log\\cos Y-s,\\qquad (X+1)^2+Y^2=1-2s."}, {"id": "soliton-note-19", "type": "Text", "text": "The solid curves use the exact oval equation sampled at 601 points. Dashed lines show the two limiting models. The ring marks the origin of each fixed tip frame. The slider runs from $s=-3$ to $0$. The displayed $\\Delta X$ is the largest absolute horizontal difference on the right branches at 101 heights $0\\le Y\\le0.9$. It measures a local graph error only. Inspect in 02 selects the left base time and the same $s$."}, {"id": "soliton-note-20", "type": "Prompt", "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"}, {"id": "soliton-note-21", "type": "Reference", "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.", "url": "https://arxiv.org/abs/0806.1757"}, {"id": "soliton-note-22", "type": "Reference", "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.", "url": "https://arxiv.org/abs/math/0702698"}, {"id": "soliton-note-23", "type": "Reference", "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.", "url": "https://arxiv.org/abs/2106.09213"}]}, {"id": "page-tests", "title": "Growth & solitons", "blocks": [{"id": "tests-1", "type": "Title", "text": "How fast does curvature grow?"}, {"id": "tests-2", "type": "Text", "text": "Write $Q(t)=\\max_{M_t}|A|$. Suppose the first singular time is $T\u003c\\infty$. Type I means that $\\mathcal R$ remains bounded near $T$. In Type II its limsup is infinite."}, {"id": "tests-3", "type": "Equation", "text": "\\mathcal R(t)=(T-t)Q(t)^2,\\qquad B_i=\\frac{t_i-t_{i-1}}{Q_{i-1}^{-2}-Q_i^{-2}}."}, {"id": "tests-4", "type": "Text", "text": "If $Q(t)^2=C/(T-t)$, then both quantities equal $C$. The secant $B_i$ uses no estimate of $T$. It becomes sensitive to noise when successive curvatures are close. The round cylinder and round sphere both give $C=1/2$ despite their different shapes."}, {"id": "tests-5", "type": "Prompt", "text": "Try the shrinking cylinder at $s=-1$. Play scales. Do the profiles agree? Does the normalized curvature change? Switch to the immersed example and compare the last three values of $B_i$."}, {"id": "tests-6", "type": "Heading", "text": "A conditional extrapolation"}, {"id": "tests-7", "type": "Text", "text": "The preset unit cylinder has $T=1/2$. The exact oval has $T=0$. In other runs the final snapshot is a stopping point. A least-squares line fitted to $Q^{-2}$ versus $t$ gives a candidate zero $\\widehat T$. The default fit uses the final curvature range from approximately $Q_{\\rm end}/2$ to $Q_{\\rm end}$. The band varies the lower endpoint to $Q_{\\rm end}/3$ and $2Q_{\\rm end}/3$ at fixed physical times."}, {"id": "tests-8", "type": "Remark", "text": "This estimator assumes nearly linear decay of $Q^{-2}$, so it can mask faster growth. The band measures sensitivity to the fitting window only. We omit the estimate for weak growth, low resolution or unstable fits. Neither the fit nor a finite graph establishes a singularity type."}, {"id": "tests-9", "type": "Heading", "text": "One section and two tests"}, {"id": "tests-10", "type": "Text", "text": "Fix a normal axis $e$ pointing away from the bending direction of the base profile. The dashed section passes through the origin at $s=0$ with $|A|=1$. In coordinates along $e$ and its in-plane perpendicular, the cylinder and sphere sections satisfy"}, {"id": "tests-11", "type": "Equation", "text": "(X+a)^2+Y^2=a^2(1-2s),\\qquad a=1\\ \\text{or}\\ \\sqrt 2."}, {"id": "tests-12", "type": "Text", "text": "Their centers are $c=-ae$ and the two models vanish at $s=1/2$. For the grim reaper cylinder $X=-s+\\log\\cos Y$. For the bowl use the unit-speed radial graph $U$ with slope $p$."}, {"id": "tests-13", "type": "Equation", "text": "p'=(1+p^2)(1-p/r),\\qquad U'=p,\\quad U(0)=p(0)=0."}, {"id": "tests-14", "type": "Equation", "text": "X=-\\sqrt2\\,s-\\frac{U(\\sqrt2\\,|Y|)}{\\sqrt2}."}, {"id": "tests-15", "type": "Text", "text": "The two tip curvatures of the unit-speed bowl have magnitude $1/2$. Multiplying lengths by $1/\\sqrt2$ makes $|A|=1$ and the speed $\\sqrt2$. The graph is integrated by fourth-order Runge–Kutta from its regular Taylor expansion, with step $1/128$ up to radius 32. The display stops at $s=-64$ in the past."}, {"id": "tests-16", "type": "Heading", "text": "Equation defects on the surface"}, {"id": "tests-17", "type": "Text", "text": "Let $S=\\widetilde M_s^{\\,i}\\cap B_4(0)$. For shrinkers and translators respectively, take the root mean square of the following fields on $S$, with surface area as the weight."}, {"id": "tests-18", "type": "Equation", "text": "\\vec H+\\frac{(Y-c)^\\perp}{1-2s},\\qquad \\vec H-V^\\perp."}, {"id": "tests-19", "type": "Text", "text": "The reference velocity is $-e$ for the grim reaper and $-\\sqrt2\\,e$ for the bowl. The separate best translation minimizes the second defect over constant vectors on one slice. Product surfaces use the length of each straight segment in the ball. Rotational surfaces use midpoint quadrature over the visible arcs in the ball, counting every sheet."}, {"id": "tests-20", "type": "Prompt", "text": "A small section gap can miss an extra sheet. A small equation defect can hold for different solutions. Does the same velocity still work at $s=-4,-1,0$ after refining the mesh?"}, {"id": "tests-21", "type": "Reference", "text": "J. Clutterbuck, O. C. Schnürer & F. Schulze · Stability of translating solutions to mean curvature flow\nSection 2 derives the radial ODE.", "url": "https://arxiv.org/abs/math/0509372"}, {"id": "tests-22", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.", "url": "https://arxiv.org/abs/2105.10485"}]}], "results": [{"id": "bubble", "title": "A closer look at a crossing", "blocks": [{"id": "bubble-0", "type": "Caption", "text": "17 Dec 2026 · arXiv preprint"}, {"id": "bubble-1", "type": "Title", "text": "What can a first zoom miss?"}, {"id": "bubble-2", "type": "Text", "text": "For immersed surfaces, a first magnification can miss curvature concentrated at smaller scales. Buzano and Nguyen show that when such concentration occurs at a point of spatial density two in $\\mathbb R^3$, the minimal surfaces seen at finer scales are catenoids."}, {"id": "bubble-3", "type": "Heading", "text": "Why it matters"}, {"id": "bubble-4", "type": "Text", "text": "A catenoid looks like two flaring ends joined by a narrow waist. This conclusion requires curvature concentration. An ordinary crossing alone does not imply a catenoid."}, {"id": "bubble-5", "type": "Reference", "text": "Reto Buzano & Huy The Nguyen ↗\nSingularities in Mean Curvature Flow of Immersed Surfaces", "url": "https://arxiv.org/abs/2612.28756"}]}, {"id": "finite", "title": "Counting singularities", "blocks": [{"id": "finite-0", "type": "Caption", "text": "08 Oct 2026 · arXiv preprint"}, {"id": "finite-1", "type": "Title", "text": "Can the flow have infinitely many singular events?"}, {"id": "finite-2", "type": "Text", "text": "For a generic smooth closed embedded starting surface in $\\mathbb R^3$, the authors prove that the flow encounters only finitely many singular points in space and time."}, {"id": "finite-3", "type": "Heading", "text": "Why it matters"}, {"id": "finite-4", "type": "Text", "text": "A shrinking sphere or a pinching neck describes what happens locally. This result also controls how many events occur over the whole flow. The genericity assumption matters. Special starting shapes can behave differently."}, {"id": "finite-5", "type": "Reference", "text": "J. M. Daniels-Holgate, Or Hershkovits & Gábor Székelyhidi ↗\nGeneric mean curvature flow has finitely many singularities", "url": "https://arxiv.org/abs/2610.12763"}]}, {"id": "one", "title": "Counting sheets", "blocks": [{"id": "one-0", "type": "Caption", "text": "04 Dec 2023 · arXiv milestone"}, {"id": "one-1", "type": "Title", "text": "Can several sheets merge into one in a blow-up?"}, {"id": "one-2", "type": "Text", "text": "For mean curvature flow starting from a smooth closed embedded surface in $\\mathbb R^3$, Bamler and Kleiner prove that blow-up limits have multiplicity one."}, {"id": "one-3", "type": "Heading", "text": "Why it matters"}, {"id": "one-4", "type": "Text", "text": "Two sheets approaching the same surface can look like one in a picture. Multiplicity keeps track of how many sheets are present. The starting surface here has no self-intersections."}, {"id": "one-5", "type": "Reference", "text": "Richard H. Bamler & Bruce Kleiner ↗\nOn the Multiplicity One Conjecture for Mean Curvature Flows of surfaces", "url": "https://arxiv.org/abs/2312.02106"}]}], "views": []}</script><script>/*The MIT License (MIT)
 
 Copyright (c) 2013-2020 Khan Academy and other contributors
 
@@ -1690,7 +1832,15 @@ function compareFine(){
  put('refineResult','N = '+fine.n+tr(" mesh check · Q′ = ")+short(b.q)+'　D₄ = '+fmt(D,5)+'　|Δλ̂| = '+fmt(Math.abs(now.e.f-P.e.f),6));
  now.fine={q:b.q,t:b.t,d:D,e:P.e.f,delta:Math.abs(now.e.f-P.e.f)};
 }
+let solverRequest=0;
+function cancelSolve(){
+ solverRequest++;
+ if(worker){worker.terminate();worker=null}
+ $('busy').hidden=true;
+}
 function load(model,n,verify=false,onReady){
+ cancelSolve();
+ const request=solverRequest;
  stop();$('error').hidden=true;$('busy').hidden=false;$('abort').hidden=!m;
  put('progress',(verify?tr("Refine mesh"):tr("Solving MCF"))+' · N = '+n);
  function finish(res){
@@ -1706,16 +1856,17 @@ function load(model,n,verify=false,onReady){
   choose(m.exact?0:list.length-1,true);onReady?.();
  }
  if(model.exact){finish({n,frames:[]});return;}
- function fallback(){setTimeout(()=>{let r;try{r=simulate(model,n);}catch(e){r={error:e.message};}finish(r);},40);}
+ function fallback(){setTimeout(()=>{if(request!==solverRequest)return;let r;try{r=simulate(model,n);}catch(e){r={error:e.message};}finish(r);},40);}
  try{
    const src=$('kernel').textContent+'\nonmessage=function(e){try{postMessage(simulate(e.data.model,e.data.n,(steps,q)=>postMessage({steps,q,progress:true})));}catch(err){postMessage({error:err.message});}}';
    let url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
    worker=new Worker(url);URL.revokeObjectURL(url);
    worker.onmessage=({data})=>{
+    if(request!==solverRequest)return;
     if(data.progress)put('progress','N = '+n+'　·　'+data.steps+tr(" steps · Q / Q₀ ≈ ")+short(data.q));
     else finish(data);
    };
-   worker.onerror=e=>{e.preventDefault();worker.terminate();worker=null;fallback();};
+   worker.onerror=e=>{e.preventDefault();if(request!==solverRequest)return;worker.terminate();worker=null;fallback();};
    worker.postMessage({model,n});
  }catch(e){fallback();}
 }
@@ -1753,12 +1904,12 @@ $('scope').onpointermove=e=>{if(space&&drag){ang=drag[2]+.012*(e.clientX-drag[0]
 $('scope').onlostpointercapture=()=>drag=null;
 $('scope').onpointerup=()=>drag=null;
 $('refine').onclick=()=>load(m,run.n*2,true);
-$('abort').onclick=()=>{if(worker){worker.terminate();worker=null;}$('busy').hidden=true;$('model').value=m.id;};
+$('abort').onclick=()=>{cancelSolve();$('model').value=m.id;};
 function init(id){load({...models[id],id},id==='multi'?640:id==='oval'?768:id==='custom'?512:256);}
 for(let id of ['rot','eight','multi','torus','circle','oval'])$('model').add(new Option(modelName(id),id));
 $('model').onchange=()=>init($('model').value);
-function modal(id){familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
-$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:0);$('def').onclick=()=>openNotes(3);
+function modal(id){tour.pause();familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
+$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:tour.guided()&&tour.index()===1?0:tour.guided()&&tour.index()===3?5:0);$('def').onclick=()=>openNotes(3);
 
 for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close();
 $('edit').onclick=()=>{
@@ -1861,6 +2012,7 @@ function drawMesh(){
  c.restore();
  let r=H[selection],col=r>0?'#ab4e26':'#006e65';
  put('pointH',(-r).toFixed(3));
+ put('tourPoint','Selected point · '+(Math.abs(r)<.0005?'nearly stationary':r>0?'moving outward':'moving inward')+(front?'':' · hidden'));
  put('pointDirection',(Math.abs(r)<.0005?'Nearly stationary':r>0?'Outward':'Inward')+(front?'':' · hidden'));
  $('pointDirection').style.color=col;
 }
@@ -1883,6 +2035,7 @@ function refreshIntro(){
  put('meshT','t = '+F.t.toFixed(3));put('areaNow',F.area.toFixed(3));
  put('areaDiff',(100*(F.area/result.area0-1)).toFixed(1)+'%');
  put('goMesh',playId!==null?'Ⅱ Pause':idx===200?'▶ Replay':'▶ Play');
+ put('tourArea',F.area.toFixed(2));put('tourDrop',(100*(F.area/result.area0-1)).toFixed(1)+'%');
  drawMesh();plotArea();
 }
 function pauseLecture(){
@@ -1959,6 +2112,10 @@ document.addEventListener('keydown',e=>{
   return;
  }
  if($('editor').open||!$('busy').hidden||e.target.tagName==='SELECT')return;
+ if(tour.inTalk()&&!familyView.visible()){
+  if(tour.index()===1&&e.code==='Space'&&!e.target.matches('button,input')){e.preventDefault();if(!e.repeat)tour.play()}
+  return
+ }
  if(familyView.visible()){familyView.key(e);return}
  if(e.code==='Space'){
    if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&!['goMesh','play'].includes(e.target.id))return;
@@ -2115,7 +2272,7 @@ const familyView=(()=>{
   })
  }
  function resetUI(){
-  const {id,pair,three}=state,n=ids.indexOf(id);
+  const {id,pair,three}=state,n=ids.indexOf(id);tour.watch(id);
   group.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));pairs.forEach((b,i)=>b.setAttribute('aria-pressed',i===pair));
   $('pairGroup').hidden=n!==0;$('fInspect').hidden=n===3;
   put('fInspect',n===2?'Compare figure eight in 02 ↗':n===1?'Check cylinder in 02 ↗':'Inspect oval in 02 ↗');
@@ -2173,14 +2330,165 @@ const familyView=(()=>{
  }
 })();
 
+// The short talk shares the numerical mesh and the soliton viewer with Analysis.
+const tour=(()=>{
+ let step=0,tube=false,frame=null,news=[],renderBlock,current=0;
+ const guided=()=>document.body.classList.contains('guided');
+ const inTalk=()=>guided()&&step!==0;
+ document.querySelector('#intro .lecture').prepend($('motionText'));
+ $('families').prepend($('modelLead'));
+ function pause(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;
+  put('runExact',+$('clock').value===1000?'▶ Replay':'▶ Play')
+ }
+ function draw(){
+  if($('pinch').hidden)return;
+  const t0=tube ? .5 : .25;
+  const fraction=1-10**(-4*Number($('clock').value)/1000),r=Math.sqrt(1-fraction);
+  put('radius',r.toFixed(3));put('magnitude',short((tube?1:2)/r));
+  put('exactTime','t = '+(t0*fraction).toFixed(6)+'   /   T = '+t0);
+  put('mag','Magnified × '+short(1/r));
+  const g=canvas('collapse');if(!g)return;
+  const {c,w,h}=g,unit=Math.min(w*.193,h*.30),mid=h*.50;
+  line(c,w/2,12,w/2,h-12,'#41606d',1,[3,5]);
+  const ang=.29,sa=Math.sin(ang),ca=Math.cos(ang);
+  function drawSurface(cx,R){
+   // Orthographic view of latitude rings tipped toward the viewer.
+   const cells=[],N=48,M=32;
+   function point(i,j){
+    const u=2*Math.PI*i/N,v=(j/M-.5)*Math.PI;
+    const rr=tube?R:R*Math.cos(v),z=tube?2.55*unit*(j/M-.5):R*Math.sin(v);
+    const x=rr*Math.cos(u),y=rr*Math.sin(u);
+    return [cx+x,mid-z*ca+y*sa,y*ca+z*sa]
+   }
+   for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+    const p=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)];
+    const u=2*Math.PI*(i+.5)/N,v=tube?0:((j+.5)/M-.5)*Math.PI;
+    const brightness=Math.max(0,Math.cos(v)*(-.48*Math.cos(u)+.56*Math.sin(u))+.67*Math.sin(v));
+    cells.push({p,i,j,z:p.reduce((a,v)=>a+v[2],0),brightness})
+   }
+   for(const {p,i,j,brightness:f} of cells.sort((a,b)=>a.z-b.z)){
+    c.beginPath();for(const q of p)c.lineTo(q[0],q[1]);c.closePath();
+    c.fillStyle=c.strokeStyle='rgb('+[21+67*f,106+118*f,114+95*f].map(Math.round).join(',')+')';
+    c.lineWidth=.85;c.fill();c.stroke();
+    if(R>20){
+     if(i%4===0)line(c,...p[0].slice(0,2),...p[3].slice(0,2),'#103d4c88',.9);
+     if(j%4===0)line(c,...p[0].slice(0,2),...p[1].slice(0,2),'#103d4c7a',.9)
+    }
+   }
+  }
+  if(tube){
+   for(const sign of [-1,1])line(c,w/4+sign*unit,mid-1.275*unit*ca,w/4+sign*unit,mid+1.275*unit*ca,'#a1c4cd',1,[4,5]);
+  }else{c.setLineDash([4,5]);dot(c,w/4,mid,unit,null,'#8cb1be');c.setLineDash([])}
+  drawSurface(w/4,unit*r);drawSurface(3*w/4,unit);
+ }
+ function shape(isTube){
+  pause();tube=isTube;
+  $('ball').setAttribute('aria-pressed',!tube);$('tube').setAttribute('aria-pressed',tube);
+  katex.render(tube?'r(t)=\\sqrt{1-2t}':'r(t)=\\sqrt{1-4t}',$('radiusEq'),{displayMode:true});
+  put('shapeNote',tube?'An infinite round cylinder collapses toward its axis. Only a strip is shown. This is an exact solution and a model for neck pinches.':'A unit sphere shrinks toward a single point. The dashed outline marks its initial size. Both views stop just before extinction.');
+  draw();
+ }
+ function play(){
+  if(frame!==null){pause();return}
+  if(+$('clock').value===1000)$('clock').value=0;
+  const from=+$('clock').value,start=performance.now();
+  function tick(t){
+   $('clock').value=Math.min(1000,Math.round(from+(t-start)/11));draw();
+   if(+$('clock').value===1000)pause();else frame=requestAnimationFrame(tick)
+  }
+  frame=requestAnimationFrame(tick);put('runExact','Ⅱ Pause')
+ }
+ $('runExact').onclick=play;
+ $('clock').oninput=()=>{pause();draw()};
+ $('resetExact').onclick=()=>{$('clock').value=0;pause();draw()};
+ $('ball').onclick=()=>shape(false);$('tube').onclick=()=>shape(true);
+ new ResizeObserver(draw).observe($('collapse'));
+ function updateNews(items,render){
+  news=items;renderBlock=render;showNews(current)
+ }
+ function showNews(index){
+  current=Math.max(0,Math.min(index,news.length-1));
+  const panel=$('story');panel.replaceChildren();$('papers').replaceChildren();
+  news.forEach((item,k)=>{
+   const btn=document.createElement('button'),tag=document.createElement('small');
+   tag.textContent=item.blocks.find(b=>b.type==='Caption')?.text||'Result '+(k+1);
+   btn.append(tag,document.createTextNode(item.title));
+   btn.setAttribute('aria-pressed',k===current);
+   btn.onclick=()=>{showNews(k);$('papers').children[k].focus({preventScroll:true})};
+   $('papers').append(btn)
+  });
+  if(!news.length){panel.textContent='Choose Edit talk → New result to add a paper.';return}
+  for(const block of news[current].blocks){
+   const child=renderBlock(block);
+   if(block.type==='Caption')child.classList.add('kicker');
+   if(block.type==='Reference')child.classList.add('cite');
+   panel.append(child)
+  }
+ }
+ function leave(){
+  pause();document.body.classList.remove('guided');
+  $('pinch').hidden=$('highlights').hidden=$('modelLead').hidden=true;
+  put('labSwitch','← Introduction')
+ }
+ function go(i,story=current){
+  pause();stop();pauseLecture();familyView.stop();
+  const old=step,was=guided();
+  step=i;document.body.classList.add('guided');put('labSwitch','Analysis ↗');
+  $('pinch').hidden=i!==1;$('highlights').hidden=i!==3;$('modelLead').hidden=i!==2;
+  for(const b of $('tourNav').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.step===i);
+  if(i===0)switchDemo(false);
+  else if(i===2){
+   if(!was||old!==2)familyView.show({model:'shrink',frame:0,three:false,pair:1,yaw:-.46,pitch:.31});
+   else familyView.show();
+  }else{
+   familyView.hide();researchActive=false;$('intro').hidden=$('research').hidden=true;
+   if(i===1)shape(tube);else showNews(story)
+  }
+  document.documentElement.scrollTop=0;document.body.scrollTop=0
+ }
+ function watch(id){
+  if(!guided())return;
+  for(const el of $('watch').children)el.hidden=el.dataset.which!==id
+ }
+ $('labSwitch').onclick=()=>{
+  if(!guided()){go(step);return}
+  leave();switchDemo(true)
+ };
+ for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>go(+b.dataset.step);
+ document.addEventListener('keydown',e=>{
+  if(!guided()||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches('input,textarea,select'))return;
+  if(['PageDown','PageUp'].includes(e.key)){
+   e.preventDefault();go(clamp(step+(e.key==='PageDown'?1:-1),0,3))
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ return {go,guided,leave,watch,updateNews,pause,inTalk,play,index:()=>step,story:()=>current,
+  refresh(){if(guided()&&step===1)draw()},
+  capture(){return {kind:'tour',step,clock:+$('clock').value,tube,story:news[current]?.id||''}},
+  restore(v){$('clock').value=v.clock;tube=v.tube;go(v.step,news.findIndex(n=>n.id===v.story))}}
+})();
+
 const lectureAdapter={
  corePages:8,
- // Look up the sibling default v2 draft only when this exact v3 starter is open.
- priorDraft(base){
-  const v2=JSON.parse(JSON.stringify(base));
-  v2.schemaVersion=2;v2.pages.splice(7,1);return v2
+ results:{
+  paint:tour.updateNews,index:tour.story,visible:()=>tour.guided()&&tour.index()===3,
+  show:j=>tour.go(3,j),
+  create(uid){
+   const rows=[['Caption','Date · Preprint or publication'],['Title','What question does the paper answer?'],
+    ['Text','State the result and the assumptions in plain language.'],['Heading','Why it matters'],
+    ['Text','What can we now explain about the flow?'],['Reference','Authors ↗\nPaper title']];
+   return {id:uid(),title:'New result',blocks:rows.map(([type,text])=>({id:uid(),type,text}))}
+  }
  },
- viewName(v){if(v.kind==='family')return familyView.name()},
+ priorDraft(base){
+  const v3=JSON.parse(JSON.stringify(base));
+  v3.schemaVersion=3;delete v3.results;v3.fixed=v3.fixed.filter(b=>!b.id.startsWith('tour-'));
+  const v2=JSON.parse(JSON.stringify(v3));
+  v2.schemaVersion=2;v2.pages.splice(7,1);return [v3,v2]
+ },
+ viewName(v){if(v.kind==='tour')return ['Motion','Singularities','Special solutions','Results'][v.step];if(v.kind==='family')return familyView.name()},
  upgrade(data,base){
   if(data?.project!=='mcf'||!Array.isArray(data.fixed)||!Array.isArray(data.pages))return;
   if(data.schemaVersion===1&&data.pages.length>=6){
@@ -2192,23 +2500,37 @@ const lectureAdapter={
    data.pages.splice(7,0,JSON.parse(JSON.stringify(base.pages[7])));
    data.schemaVersion=3
   }
+  if(data.schemaVersion===3){
+   data.fixed.push(...base.fixed.filter(b=>b.id.startsWith('tour-')).map(b=>({...b})));
+   data.results=JSON.parse(JSON.stringify(base.results));
+   data.schemaVersion=4
+  }
  },
- pause(){familyView.stop();stop();pauseLecture()},
+ pause(){tour.pause();familyView.stop();stop();pauseLecture()},
  groups:[
-  {title:'Closed surfaces',ids:['title','surface','velocity','speed-law','speed-tip','area','area-law','caption']},
+  {title:'Motion & introduction',ids:['title','tour-motion','tour-rule','tour-try','surface','velocity','speed-law','speed-tip','area','area-law','caption']},
   {title:'Blow-up analysis',ids:['profile','entropy','comparison','q-rot','q-eight','q-multi','q-torus','q-circle','q-oval','q-custom']},
-  {title:'Solitons & ancient flow',ids:["model-limits-title", "model-limits-caption", "model-limits-law", "model-shrink-title", "model-shrink-caption", "model-shrink-law", "model-translate-title", "model-translate-caption", "model-translate-law", "model-expand-title", "model-expand-caption", "model-expand-law", "model-oval-title", "model-oval-caption", "model-oval-law"]}
+  {title:'Solitons & ancient flow',ids:['tour-special','tour-shrink','tour-translate','tour-expand','tour-oval',"model-limits-title", "model-limits-caption", "model-limits-law", "model-shrink-title", "model-shrink-caption", "model-shrink-law", "model-translate-title", "model-translate-caption", "model-translate-law", "model-expand-title", "model-expand-caption", "model-expand-law", "model-oval-title", "model-oval-caption", "model-oval-law"]},
+  {title:"Singularities",ids:["tour-singular","tour-singularLead","tour-zoom"]},
+  {title:"Results heading",ids:["tour-news"]}
  ],
- active(){return familyView.visible()?2:Number(researchActive)},
- refresh(){familyView.render();if(m)window.showPrompt(m.id);refreshIntro()},
- show(i){if(i<2){if(this.active()!==i)switchDemo(!!i)}else if(i===2)familyView.show();else openNotes(i-3)},
+ active(){if(tour.inTalk())return [0,3,2,4][tour.index()];return familyView.visible()?2:Number(researchActive)},
+ refresh(){tour.refresh();familyView.render();if(m)window.showPrompt(m.id);refreshIntro()},
+ show(i){
+  if(i>=this.groups.length){openNotes(i-this.groups.length);return}
+  if(i===1){tour.leave();switchDemo(true);return}
+  if(i>=3||tour.guided()){tour.go([0,0,2,1,3][i]);return}
+  if(i===0)switchDemo(false);else familyView.show()
+ },
  capture(){
-  if(familyView.visible())return familyView.capture();
-  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',idx,selection,yaw,pitch,wire}}
+  if(tour.inTalk()&&tour.index()!==2)return tour.capture();
+  if(familyView.visible())return {...familyView.capture(),guided:tour.guided()};
+  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',guided:tour.guided(),idx,selection,yaw,pitch,wire}}
   if(!a||!$('busy').hidden)throw Error('Wait until the flow is ready.');
   return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open,ref:$('reference').value,laws:$('lawPanel').open,rates:$('ratePanel').open}
  },
  validate(v){
+  if(v.kind==='tour')return [1,3].includes(v.step)&&Number.isInteger(v.clock)&&v.clock>=0&&v.clock<=1000&&typeof v.tube==='boolean'&&typeof v.story==='string';
   if(v.kind==='family')return familyView.valid(v);
   let finite=(...args)=>args.every(x=>Number.isFinite(x)&&Math.abs(x)<1e12);
   let between=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
@@ -2221,7 +2543,11 @@ const lectureAdapter={
   return true
  },
  restore(v){
-  this.pause();
+  this.pause();cancelSolve();
+  if(v.kind==='tour'){tour.restore(v);return}
+  if(v.guided&&v.kind==='family'&&v.model!=='limits')tour.go(2);
+  else if(v.guided&&v.kind==='mesh')tour.go(0);
+  else tour.leave();
   if(v.kind==='family'){familyView.show(v);return}
   familyView.hide();
   if(v.kind==='mesh'){
@@ -2245,7 +2571,8 @@ const types=['Text','Equation','Title','Heading','Definition','Theorem','Proof',
 const studio=el('studio'),paper=el('paper'),src=el('sourceText'),err=el('editErr'),buttons=el('marks');
 const base=JSON.parse(el('documentData').textContent);
 let doc=clone(base),section=0,pos=0,undo=[],redo=[],lastKey='',lastAt=0,dragged=-1;
-const count=host.groups.length,isFixed=()=>section<count,chapter=()=>doc.pages[section-count];
+const count=host.groups.length,isFixed=()=>section<count,chapter=()=>[...doc.pages,...(doc.results||[])][section-count];
+const resultStart=()=>count+doc.pages.length,isResult=()=>section>=resultStart();
 function blocks(){return isFixed()?host.groups[section].ids.map(id=>doc.fixed.find(b=>b.id===id)):chapter().blocks}
 function check(d){
  const reject=()=>{throw Error('Incompatible project or missing data. The current talk is unchanged.')};
@@ -2254,7 +2581,8 @@ function check(d){
  function id(b){if(!str(b.id,100)||!b.id||seen.has(b.id))reject();seen.add(b.id)}
  function test(b){id(b);if(!str(b.text)||!types.includes(b.type)||(b.url!=null&&!str(b.url,4096)))reject()}
  d.fixed.forEach(test);for(let b of base.fixed)if(d.fixed.find(v=>v.id===b.id)?.type!==b.type)reject();
- d.pages.forEach((p,i)=>{id(p);if(!str(p.title,60)||!Array.isArray(p.blocks)||p.blocks.length>500||i<host.corePages&&base.pages[i].id!==p.id)reject();p.blocks.forEach(test)});
+ if(host.results&&(!Array.isArray(d.results)||d.results.length>150))reject();
+ [...d.pages,...(d.results||[])].forEach((p,i)=>{id(p);if(!str(p.title,60)||!Array.isArray(p.blocks)||p.blocks.length>500||i<host.corePages&&base.pages[i].id!==p.id)reject();p.blocks.forEach(test)});
  for(let v of d.views){id(v);if(!str(v.name,100)||!host.validate(v))reject()}
 }
 function tex(code,display){
@@ -2298,6 +2626,7 @@ function paint(){
   let button=E('button',p.title||'Untitled'),article=E('article');button.onclick=()=>selectPage(i);
   tabs.append(button);article.hidden=true;for(let b of p.blocks)article.append(render(b));pages.append(article)
  });
+ host.results?.paint(doc.results,render);
  buttons.replaceChildren(new Option('Saved views',''));buttons.hidden=!doc.views.length;
  doc.views.forEach((v,i)=>buttons.add(new Option(v.name,i)));
  host.refresh()
@@ -2333,10 +2662,10 @@ studio.addEventListener('keydown',e=>{
 });
 function go(i,j=0){section=i;pos=j;draw();paper.parentElement.scrollTop=0}
 function nav(){
- for(let id of ['fixedList','chapters','shots'])el(id).replaceChildren();
- [...host.groups,...doc.pages].forEach((v,i)=>{
+ for(let id of ['fixedList','chapters','shots','resultList'])el(id).replaceChildren();
+ [...host.groups,...doc.pages,...(doc.results||[])].forEach((v,i)=>{
   let b=E('button',v.title||'Untitled');b.setAttribute('aria-current',section===i);b.onclick=()=>go(i);
-  el(i<count?'fixedList':'chapters').append(b)
+  el(i<count?'fixedList':i<resultStart()?'chapters':'resultList').append(b)
  });
  doc.views.forEach((v,i)=>{
   let r=E('div'),b=E('button',v.name),x=E('button','×');r.className='shot';x.title='Remove view';
@@ -2395,13 +2724,28 @@ el('copyBlock').onclick=()=>insert(blocks()[pos]);
 el('upBlock').onclick=()=>move(pos,pos-1);el('downBlock').onclick=()=>move(pos,pos+1);
 el('delBlock').onclick=()=>edit(()=>blocks().splice(pos,1));
 el('newPage').onclick=()=>{edit(()=>{doc.pages.push({id:uid(),title:'New page',blocks:[{id:uid(),type:'Title',text:'Untitled'}]});section=count+doc.pages.length-1;pos=0});el('tabTitle').select()};
-el('delPage').onclick=()=>edit(()=>{doc.pages.splice(section-count,1);section--;pos=0});
+el('newResult').hidden=!host.results;
+el('newResult').onclick=()=>{
+ if(doc.results.length>=150){err.textContent='The results list is full.';return}
+ edit(()=>{doc.results.unshift(host.results.create(uid));section=resultStart();pos=0});
+ el('tabTitle').select()
+};
+el('delPage').onclick=()=>edit(()=>{
+ if(isResult()){doc.results.splice(section-resultStart(),1);section=doc.results.length?resultStart():host.active()}
+ else {doc.pages.splice(section-count,1);section--}
+ pos=0
+});
 el('newShot').onclick=()=>{
  try{let data=host.capture(),name=prompt('Name this simulation view',host.viewName?.(data)??(data.kind==='mesh'?'Surface · t = '+(data.idx/1000).toFixed(3):data.model+' · s = '+data.s.toFixed(3)));
  if(name?.trim())edit(()=>doc.views.push({...data,name:name.trim().slice(0,100),id:uid()}))}catch(e){err.textContent=e.message}
 };
 function start(i,j=0){host.pause();if(el('methods').open)el('methods').close();studio.showModal();go(i,j)}
-el('editTalk').onclick=()=>start(host.active());
+function openResult(j=0){start(resultStart()+host.results.index(),j)}
+if(host.results){
+ el('editStory').onclick=()=>{if(doc.results.length)openResult();else{start(host.active());el('newResult').click()}};
+ el('story').ondblclick=e=>{if(!e.target.closest('a')&&doc.results.length)openResult([...el('story').children].findIndex(n=>n.contains(e.target)))}
+}
+el('editTalk').onclick=()=>{if(host.results?.visible()&&doc.results.length)openResult();else start(host.active())};
 el('editPage').onclick=()=>start(count+page);
 el('pages').ondblclick=e=>{if(e.target.closest('a'))return;let a=e.target.closest('article');if(a)start(count+page,[...a.children].findIndex(n=>n.contains(e.target)))};
 for(let node of [...document.querySelectorAll('[data-slot]'),el('question')])node.ondblclick=()=>{
@@ -2409,11 +2753,11 @@ for(let node of [...document.querySelectorAll('[data-slot]'),el('question')])nod
 };
 function valid(){
  try{check(doc)}catch(e){err.textContent=e.message;return false}
- for(let [i,list] of [...host.groups.map(g=>g.ids.map(id=>doc.fixed.find(b=>b.id===id))),...doc.pages.map(p=>p.blocks)].entries()){
+ for(let [i,list] of [...host.groups.map(g=>g.ids.map(id=>doc.fixed.find(b=>b.id===id))),...[...doc.pages,...(doc.results||[])].map(p=>p.blocks)].entries()){
   let j=list.findIndex(b=>render(b).dataset.error);if(j>=0){go(i,j);paper.children[j].scrollIntoView({block:'center'});return false}
  }return true
 }
-el('presentNow').onclick=()=>{if(valid()){paint();studio.close();host.show(section)}};
+el('presentNow').onclick=()=>{if(valid()){paint();studio.close();if(isResult())host.results.show(section-resultStart());else host.show(section)}};
 studio.oncancel=e=>{e.preventDefault();if(valid()){paint();studio.close()}};
 function download(name,body,type){
  let url=URL.createObjectURL(new Blob([body],{type})),a=E('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
@@ -2435,7 +2779,10 @@ paint();
 try{
  let old=JSON.parse(localStorage.getItem(key));
  if(!old&&host.priorDraft){
-  old=JSON.parse(localStorage.getItem(draftKey(host.priorDraft(base))));
+  for(const earlier of [host.priorDraft(base)].flat()){
+   old=JSON.parse(localStorage.getItem(draftKey(earlier)));
+   if(old)break
+  }
   if(old?.doc)host.upgrade?.(old.doc,base)
  }
  if(old&&JSON.stringify(old.doc)!==JSON.stringify(base)){

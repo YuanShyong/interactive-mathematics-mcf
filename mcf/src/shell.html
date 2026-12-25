@@ -182,13 +182,14 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 @media(max-height:770px) and (min-width:911px){.head{min-height:58px}.steps button{padding:9px 3px}main{padding:13px 0}.meshDark{padding:11px 17px}.meshTime{padding:9px 17px}.stage{min-height:295px}.insight section{padding:11px 17px}.heroMath{padding:10px 3px;margin:6px 0 9px;font-size:21px}.insight p{font-size:14px}#areaPlot{min-height:108px;height:112px}.readout{padding-top:7px;margin-top:7px}.endnote{margin-top:7px}}
 </style>
 @@style@@</head>
-<body>
+<body class="guided">
 <header><div class="shell"><div class="row between head">
 <div class="brand"><svg width="44" height="42" viewBox="0 0 44 42" fill="none" stroke="#007b6b" stroke-width="1.7" aria-hidden="true"><g transform="translate(22 21) rotate(-25)"><ellipse rx="20" ry="11"/><ellipse rx="15" ry="9"/><ellipse rx="10" ry="7"/><ellipse rx="5" ry="5"/></g></svg><h1 data-slot="title"></h1></div>
-<div class="row actions"><button class="plain" id="help">Methods &amp; limits</button>
+<div class="row actions"><button class="plain" id="labSwitch">Analysis ↗</button><button class="plain" id="help">Methods &amp; limits</button>
 <select hidden id="marks" aria-label="Saved views"><option>Saved views</option></select><button id="editTalk" class="soft">Edit talk</button></div>
 </div></div></header>
 <div class="shell">
+@@tour@@
 <nav class="steps"><button id="introNav" aria-pressed="true">01　Closed surfaces</button><button id="researchNav" aria-pressed="false">02　Blow-up analysis</button><button id="familyNav" aria-pressed="false">03　Solitons &amp; ancient flow</button></nav>
 @@models@@
 <main id="intro">

@@ -1,0 +1,53 @@
+<nav id="tourNav" aria-label="Introduction">
+ <button aria-pressed="true" data-step="0"><span>01</span> Motion</button>
+ <button data-step="1"><span>02</span> Singularities</button>
+ <button data-step="2"><span>03</span> Special solutions</button>
+ <button data-step="3"><span>04</span> Results</button>
+ <small id="tourHint">Page Up / Page Down</small>
+</nav>
+<section id="motionText" class="tourText">
+ <div class="kicker">01　/　The local rule</div>
+ <h2 data-slot="tour-motion"></h2>
+ <p data-slot="tour-rule"></p>
+ <div class="equationLine" data-slot="speed-law"></div>
+ <p class="observe" data-slot="tour-try"></p>
+ <div class="areaStat"><span>Surface area</span> <strong id="tourArea">—</strong><output id="tourDrop"></output></div>
+ <div class="small" id="tourPoint"></div>
+ <button class="tourNext" data-step="1">When does smooth motion end?　→</button>
+</section>
+<main id="pinch" hidden>
+ <div class="tourSpread">
+  <section class="tourText">
+   <div class="kicker">02　/　A finite time singularity</div>
+   <h2 data-slot="tour-singular"></h2>
+   <p data-slot="tour-singularLead"></p>
+   <div id="radiusEq" class="equationLine"></div>
+   <p class="observe" data-slot="tour-zoom"></p>
+   <div class="areaStat"><span>Radius</span><strong id="radius"></strong><span>Speed |H|</span><strong id="magnitude"></strong></div>
+   <button class="tourNext" data-step="2">Which shapes keep their form?　→</button>
+  </section>
+  <section class="panel">
+   <div class="specimen">
+    <div class="row between"><h3>Two views of the same flow</h3><div class="row mini"><button id="ball">Sphere</button><button id="tube">Cylinder</button></div></div>
+    <canvas id="collapse" role="img" aria-label="A shrinking surface on the left and its fixed rescaled shape on the right"></canvas>
+    <div class="pairLabels"><span>Fixed scale</span><span id="mag"></span></div>
+   </div>
+   <div class="time"><div class="row between"><div class="row"><button class="solid" id="runExact">▶ Play</button><button id="resetExact">↺ Restart</button></div><output id="exactTime"></output></div>
+   <input id="clock" type="range" min="0" max="1000" step="1" value="0" aria-label="Approach the singular time">
+   <div class="axis"><span>Start</span><span>Approaching T · slowed near extinction</span></div></div>
+  </section>
+ </div>
+ <p class="tourFoot" id="shapeNote"></p>
+</main>
+<section id="modelLead" class="tourHeading" hidden>
+ <div><div class="kicker">03　/　Special solutions</div><h2 data-slot="tour-special"></h2></div>
+ <button class="tourNext" data-step="3">What have we learned?　→</button>
+ <p id="watch"><span hidden data-which="shrink" data-slot="tour-shrink"></span><span hidden data-which="translate" data-slot="tour-translate"></span><span hidden data-which="expand" data-slot="tour-expand"></span><span hidden data-which="oval" data-slot="tour-oval"></span></p>
+</section>
+<main id="highlights" hidden>
+ <div class="tourHeading"><div><div class="kicker">04　/　Selected results</div><h2 data-slot="tour-news"></h2></div>
+ <button class="tourNext" data-step="0">↺　Back to motion</button></div>
+ <div class="storyGrid"><aside id="papers" aria-label="Select a result"></aside>
+ <article id="story" class="panel"></article></div>
+ <div class="row between tourFoot"><span>Curated reading · Dates refer to the cited version or first posting.</span><button class="plain" id="editStory">Edit result</button></div>
+</main>

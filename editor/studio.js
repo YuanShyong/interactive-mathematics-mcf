@@ -5,7 +5,8 @@ const types=['Text','Equation','Title','Heading','Definition','Theorem','Proof',
 const studio=el('studio'),paper=el('paper'),src=el('sourceText'),err=el('editErr'),buttons=el('marks');
 const base=JSON.parse(el('documentData').textContent);
 let doc=clone(base),section=0,pos=0,undo=[],redo=[],lastKey='',lastAt=0,dragged=-1;
-const count=host.groups.length,isFixed=()=>section<count,chapter=()=>doc.pages[section-count];
+const count=host.groups.length,isFixed=()=>section<count,chapter=()=>[...doc.pages,...(doc.results||[])][section-count];
+const resultStart=()=>count+doc.pages.length,isResult=()=>section>=resultStart();
 function blocks(){return isFixed()?host.groups[section].ids.map(id=>doc.fixed.find(b=>b.id===id)):chapter().blocks}
 function check(d){
  const reject=()=>{throw Error('Incompatible project or missing data. The current talk is unchanged.')};
@@ -14,7 +15,8 @@ function check(d){
  function id(b){if(!str(b.id,100)||!b.id||seen.has(b.id))reject();seen.add(b.id)}
  function test(b){id(b);if(!str(b.text)||!types.includes(b.type)||(b.url!=null&&!str(b.url,4096)))reject()}
  d.fixed.forEach(test);for(let b of base.fixed)if(d.fixed.find(v=>v.id===b.id)?.type!==b.type)reject();
- d.pages.forEach((p,i)=>{id(p);if(!str(p.title,60)||!Array.isArray(p.blocks)||p.blocks.length>500||i<host.corePages&&base.pages[i].id!==p.id)reject();p.blocks.forEach(test)});
+ if(host.results&&(!Array.isArray(d.results)||d.results.length>150))reject();
+ [...d.pages,...(d.results||[])].forEach((p,i)=>{id(p);if(!str(p.title,60)||!Array.isArray(p.blocks)||p.blocks.length>500||i<host.corePages&&base.pages[i].id!==p.id)reject();p.blocks.forEach(test)});
  for(let v of d.views){id(v);if(!str(v.name,100)||!host.validate(v))reject()}
 }
 function tex(code,display){
@@ -58,6 +60,7 @@ function paint(){
   let button=E('button',p.title||'Untitled'),article=E('article');button.onclick=()=>selectPage(i);
   tabs.append(button);article.hidden=true;for(let b of p.blocks)article.append(render(b));pages.append(article)
  });
+ host.results?.paint(doc.results,render);
  buttons.replaceChildren(new Option('Saved views',''));buttons.hidden=!doc.views.length;
  doc.views.forEach((v,i)=>buttons.add(new Option(v.name,i)));
  host.refresh()
@@ -93,10 +96,10 @@ studio.addEventListener('keydown',e=>{
 });
 function go(i,j=0){section=i;pos=j;draw();paper.parentElement.scrollTop=0}
 function nav(){
- for(let id of ['fixedList','chapters','shots'])el(id).replaceChildren();
- [...host.groups,...doc.pages].forEach((v,i)=>{
+ for(let id of ['fixedList','chapters','shots','resultList'])el(id).replaceChildren();
+ [...host.groups,...doc.pages,...(doc.results||[])].forEach((v,i)=>{
   let b=E('button',v.title||'Untitled');b.setAttribute('aria-current',section===i);b.onclick=()=>go(i);
-  el(i<count?'fixedList':'chapters').append(b)
+  el(i<count?'fixedList':i<resultStart()?'chapters':'resultList').append(b)
  });
  doc.views.forEach((v,i)=>{
   let r=E('div'),b=E('button',v.name),x=E('button','×');r.className='shot';x.title='Remove view';
@@ -155,13 +158,28 @@ el('copyBlock').onclick=()=>insert(blocks()[pos]);
 el('upBlock').onclick=()=>move(pos,pos-1);el('downBlock').onclick=()=>move(pos,pos+1);
 el('delBlock').onclick=()=>edit(()=>blocks().splice(pos,1));
 el('newPage').onclick=()=>{edit(()=>{doc.pages.push({id:uid(),title:'New page',blocks:[{id:uid(),type:'Title',text:'Untitled'}]});section=count+doc.pages.length-1;pos=0});el('tabTitle').select()};
-el('delPage').onclick=()=>edit(()=>{doc.pages.splice(section-count,1);section--;pos=0});
+el('newResult').hidden=!host.results;
+el('newResult').onclick=()=>{
+ if(doc.results.length>=150){err.textContent='The results list is full.';return}
+ edit(()=>{doc.results.unshift(host.results.create(uid));section=resultStart();pos=0});
+ el('tabTitle').select()
+};
+el('delPage').onclick=()=>edit(()=>{
+ if(isResult()){doc.results.splice(section-resultStart(),1);section=doc.results.length?resultStart():host.active()}
+ else {doc.pages.splice(section-count,1);section--}
+ pos=0
+});
 el('newShot').onclick=()=>{
  try{let data=host.capture(),name=prompt('Name this simulation view',host.viewName?.(data)??(data.kind==='mesh'?'Surface · t = '+(data.idx/1000).toFixed(3):data.model+' · s = '+data.s.toFixed(3)));
  if(name?.trim())edit(()=>doc.views.push({...data,name:name.trim().slice(0,100),id:uid()}))}catch(e){err.textContent=e.message}
 };
 function start(i,j=0){host.pause();if(el('methods').open)el('methods').close();studio.showModal();go(i,j)}
-el('editTalk').onclick=()=>start(host.active());
+function openResult(j=0){start(resultStart()+host.results.index(),j)}
+if(host.results){
+ el('editStory').onclick=()=>{if(doc.results.length)openResult();else{start(host.active());el('newResult').click()}};
+ el('story').ondblclick=e=>{if(!e.target.closest('a')&&doc.results.length)openResult([...el('story').children].findIndex(n=>n.contains(e.target)))}
+}
+el('editTalk').onclick=()=>{if(host.results?.visible()&&doc.results.length)openResult();else start(host.active())};
 el('editPage').onclick=()=>start(count+page);
 el('pages').ondblclick=e=>{if(e.target.closest('a'))return;let a=e.target.closest('article');if(a)start(count+page,[...a.children].findIndex(n=>n.contains(e.target)))};
 for(let node of [...document.querySelectorAll('[data-slot]'),el('question')])node.ondblclick=()=>{
@@ -169,11 +187,11 @@ for(let node of [...document.querySelectorAll('[data-slot]'),el('question')])nod
 };
 function valid(){
  try{check(doc)}catch(e){err.textContent=e.message;return false}
- for(let [i,list] of [...host.groups.map(g=>g.ids.map(id=>doc.fixed.find(b=>b.id===id))),...doc.pages.map(p=>p.blocks)].entries()){
+ for(let [i,list] of [...host.groups.map(g=>g.ids.map(id=>doc.fixed.find(b=>b.id===id))),...[...doc.pages,...(doc.results||[])].map(p=>p.blocks)].entries()){
   let j=list.findIndex(b=>render(b).dataset.error);if(j>=0){go(i,j);paper.children[j].scrollIntoView({block:'center'});return false}
  }return true
 }
-el('presentNow').onclick=()=>{if(valid()){paint();studio.close();host.show(section)}};
+el('presentNow').onclick=()=>{if(valid()){paint();studio.close();if(isResult())host.results.show(section-resultStart());else host.show(section)}};
 studio.oncancel=e=>{e.preventDefault();if(valid()){paint();studio.close()}};
 function download(name,body,type){
  let url=URL.createObjectURL(new Blob([body],{type})),a=E('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
@@ -195,7 +213,10 @@ paint();
 try{
  let old=JSON.parse(localStorage.getItem(key));
  if(!old&&host.priorDraft){
-  old=JSON.parse(localStorage.getItem(draftKey(host.priorDraft(base))));
+  for(const earlier of [host.priorDraft(base)].flat()){
+   old=JSON.parse(localStorage.getItem(draftKey(earlier)));
+   if(old)break
+  }
   if(old?.doc)host.upgrade?.(old.doc,base)
  }
  if(old&&JSON.stringify(old.doc)!==JSON.stringify(base)){

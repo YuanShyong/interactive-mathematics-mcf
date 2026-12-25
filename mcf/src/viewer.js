@@ -281,7 +281,15 @@ function compareFine(){
  put('refineResult','N = '+fine.n+tr(" mesh check · Q′ = ")+short(b.q)+'　D₄ = '+fmt(D,5)+'　|Δλ̂| = '+fmt(Math.abs(now.e.f-P.e.f),6));
  now.fine={q:b.q,t:b.t,d:D,e:P.e.f,delta:Math.abs(now.e.f-P.e.f)};
 }
+let solverRequest=0;
+function cancelSolve(){
+ solverRequest++;
+ if(worker){worker.terminate();worker=null}
+ $('busy').hidden=true;
+}
 function load(model,n,verify=false,onReady){
+ cancelSolve();
+ const request=solverRequest;
  stop();$('error').hidden=true;$('busy').hidden=false;$('abort').hidden=!m;
  put('progress',(verify?tr("Refine mesh"):tr("Solving MCF"))+' · N = '+n);
  function finish(res){
@@ -297,16 +305,17 @@ function load(model,n,verify=false,onReady){
   choose(m.exact?0:list.length-1,true);onReady?.();
  }
  if(model.exact){finish({n,frames:[]});return;}
- function fallback(){setTimeout(()=>{let r;try{r=simulate(model,n);}catch(e){r={error:e.message};}finish(r);},40);}
+ function fallback(){setTimeout(()=>{if(request!==solverRequest)return;let r;try{r=simulate(model,n);}catch(e){r={error:e.message};}finish(r);},40);}
  try{
    const src=$('kernel').textContent+'\nonmessage=function(e){try{postMessage(simulate(e.data.model,e.data.n,(steps,q)=>postMessage({steps,q,progress:true})));}catch(err){postMessage({error:err.message});}}';
    let url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
    worker=new Worker(url);URL.revokeObjectURL(url);
    worker.onmessage=({data})=>{
+    if(request!==solverRequest)return;
     if(data.progress)put('progress','N = '+n+'　·　'+data.steps+tr(" steps · Q / Q₀ ≈ ")+short(data.q));
     else finish(data);
    };
-   worker.onerror=e=>{e.preventDefault();worker.terminate();worker=null;fallback();};
+   worker.onerror=e=>{e.preventDefault();if(request!==solverRequest)return;worker.terminate();worker=null;fallback();};
    worker.postMessage({model,n});
  }catch(e){fallback();}
 }
@@ -344,12 +353,12 @@ $('scope').onpointermove=e=>{if(space&&drag){ang=drag[2]+.012*(e.clientX-drag[0]
 $('scope').onlostpointercapture=()=>drag=null;
 $('scope').onpointerup=()=>drag=null;
 $('refine').onclick=()=>load(m,run.n*2,true);
-$('abort').onclick=()=>{if(worker){worker.terminate();worker=null;}$('busy').hidden=true;$('model').value=m.id;};
+$('abort').onclick=()=>{cancelSolve();$('model').value=m.id;};
 function init(id){load({...models[id],id},id==='multi'?640:id==='oval'?768:id==='custom'?512:256);}
 for(let id of ['rot','eight','multi','torus','circle','oval'])$('model').add(new Option(modelName(id),id));
 $('model').onchange=()=>init($('model').value);
-function modal(id){familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
-$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:0);$('def').onclick=()=>openNotes(3);
+function modal(id){tour.pause();familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
+$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:tour.guided()&&tour.index()===1?0:tour.guided()&&tour.index()===3?5:0);$('def').onclick=()=>openNotes(3);
 
 for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close();
 $('edit').onclick=()=>{
@@ -452,6 +461,7 @@ function drawMesh(){
  c.restore();
  let r=H[selection],col=r>0?'#ab4e26':'#006e65';
  put('pointH',(-r).toFixed(3));
+ put('tourPoint','Selected point · '+(Math.abs(r)<.0005?'nearly stationary':r>0?'moving outward':'moving inward')+(front?'':' · hidden'));
  put('pointDirection',(Math.abs(r)<.0005?'Nearly stationary':r>0?'Outward':'Inward')+(front?'':' · hidden'));
  $('pointDirection').style.color=col;
 }
@@ -474,6 +484,7 @@ function refreshIntro(){
  put('meshT','t = '+F.t.toFixed(3));put('areaNow',F.area.toFixed(3));
  put('areaDiff',(100*(F.area/result.area0-1)).toFixed(1)+'%');
  put('goMesh',playId!==null?'Ⅱ Pause':idx===200?'▶ Replay':'▶ Play');
+ put('tourArea',F.area.toFixed(2));put('tourDrop',(100*(F.area/result.area0-1)).toFixed(1)+'%');
  drawMesh();plotArea();
 }
 function pauseLecture(){
@@ -550,6 +561,10 @@ document.addEventListener('keydown',e=>{
   return;
  }
  if($('editor').open||!$('busy').hidden||e.target.tagName==='SELECT')return;
+ if(tour.inTalk()&&!familyView.visible()){
+  if(tour.index()===1&&e.code==='Space'&&!e.target.matches('button,input')){e.preventDefault();if(!e.repeat)tour.play()}
+  return
+ }
  if(familyView.visible()){familyView.key(e);return}
  if(e.code==='Space'){
    if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&!['goMesh','play'].includes(e.target.id))return;
