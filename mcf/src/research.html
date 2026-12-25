@@ -1,0 +1,70 @@
+<main id="research" hidden>
+ <div class="toolbar">
+  <div class="picker"><label class="stepTag" for="model">1</label><select id="model" aria-label="Surface experiment"></select><button id="edit" aria-label="Edit initial curve">ƒ Initial curve</button></div>
+  <div class="row chooser"><div class="row groupLabel"><span class="stepTag">2</span><strong id="scaleName">Base scale Qᵢ</strong><button class="infoBtn" data-info="Q">i</button></div><div id="scales" role="group" aria-label="Curvature at the chosen basepoint"></div></div>
+  <button id="howto" class="soft" data-info="guide">How to read</button>
+ </div>
+ <div id="error" hidden role="alert"></div>
+ <div class="board">
+  <section class="panel side original">
+   <div class="row between"><h2 data-slot="profile"></h2><span><span class="mono small" id="physical"></span> <button class="infoBtn" data-info="slice">i</button></span></div>
+   <div id="equation" aria-label="Initial equation"></div>
+   <div class="worldWrap"><canvas id="world" role="img" aria-label="Whole profile, fixed basepoint and Gaussian center"></canvas></div>
+   <div class="row between small worldKey"><span><i class="dot" style="background:#b6542f"></i>Base at tᵢ · pᵢ <button class="infoBtn" data-info="point">i</button></span><span class="teal">⊕ Gaussian center <button class="infoBtn" data-info="center">i</button></span><span id="crossings"></span></div>
+  </section>
+  <section class="panel dark">
+   <div class="row between"><div class="row"><h2 id="plotTitle">Parabolic blow-up</h2><button class="infoBtn" id="modeInfo" data-info="profiles">i</button></div>
+    <div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div>
+   </div>
+   <div class="small mono" id="anchorRead"></div>
+   <div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
+   <div id="legend"></div>
+  </section>
+ </div>
+ <section class="panel time">
+  <div class="row between">
+   <div class="row"><span class="stepTag">3</span><button id="play" class="solid">▶ Play time</button><button id="cycle" class="soft">▶ Play scales</button><button class="infoBtn" data-info="playback">i</button><output id="stamp">s = −1</output><button class="infoBtn" data-info="playtime">i</button></div>
+   <span class="small" id="lock" role="status"></span>
+   <div class="row pills"><button id="earliest">Earliest</button><button data-s="-64">−64</button><button data-s="-4">−4</button><button data-s="-1">−1</button><button data-s="0">0</button></div>
+  </div>
+  <input id="time" type="range" min="0" max="2400" step="1" value="2200" aria-label="Rescaled time s">
+  <div class="axis"><span id="begin"></span><span>Rescaled time s · log scale</span><span>0　Basepoint</span></div>
+ </section>
+ <div class="focusRow">
+  <p id="question"></p>
+  <div class="quick"><span>Scale Qᵢ <button class="infoBtn" data-info="Q">i</button><b id="baseQ"></b></span><span>Past Lᵢ <button class="infoBtn" data-info="past">i</button><b id="basePast"></b></span><span>Gap D₄ <button class="infoBtn" data-info="gap">i</button><b id="baseGap"></b></span></div>
+ </div>
+ <details class="panel fold" id="analysisPanel">
+  <summary>Research diagnostics <span class="small">Entropy · Convergence · Mesh check</span></summary>
+  <div class="checks">
+   <section class="side">
+    <div class="row between"><h2 data-slot="entropy"></h2><button id="def" class="plain">Reading the plot ↗</button></div>
+    <div class="numbers">
+     <span class="key teal"><i class="sw"></i> Global λ̂ <b id="lambda"></b><button class="infoBtn" data-info="lambda">i</button></span>
+     <span class="key orange"><i class="sw" style="border-top-style:dashed"></i> Fixed Θᵢ <b id="theta"></b><button class="infoBtn" data-info="theta">i</button></span>
+    </div>
+    <canvas id="entropy" role="img" aria-label="Estimated global entropy and fixed-basepoint Huisken ratio. Click to select a time."></canvas>
+    <div id="maxcenter" class="mono small"></div><div id="hint" class="note"></div>
+   </section>
+   <section class="side">
+    <div class="row between"><h2>Numerical reliability <button class="infoBtn" data-info="mesh">i</button></h2><button id="refine" class="soft">Refine mesh</button></div>
+    <div id="checkline"><span id="runInfo" role="status"></span><span id="refineResult"></span></div>
+    <p class="note">Compare at the same s and a similar curvature. Look for small changes in the profile and entropy after doubling the mesh. Check that the peak stays on the same branch.</p>
+    <button id="numNote" class="plain">Numerical methods ↗</button>
+   </section>
+  </div>
+  <section class="results">
+   <div class="row between"><h2 data-slot="comparison"></h2><span class="small" id="readS"></span></div>
+   <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+   <p class="note" id="tableNote"></p>
+  </section>
+ </details>
+ <footer>Each base time is regular. A longer recorded past alone cannot establish Type II behavior or the existence of an ancient limit.</footer>
+</main>
+<dialog id="quantity" aria-labelledby="qTitle">
+ <div class="row between"><h2 id="qTitle"></h2><button aria-label="Close explanation" class="plain close">×</button></div>
+ <div id="qLaw"></div>
+ <h3>Definition</h3><p id="qMeaning"></p>
+ <h3>How to read it</h3><p id="qRead"></p>
+ <h3>Limitations</h3><p id="qCaution"></p>
+</dialog>

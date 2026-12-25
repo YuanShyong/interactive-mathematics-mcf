@@ -53,6 +53,7 @@ function drawWorld(){
     label(c,'⊕ ρ₀ = '+short(e.b)+' ↓',w-6,h-9,'#00796d','right');
    }
  }
+ if(s<0)curve(c,a,X,Y,'#bd633386',1.35,[4,4]);
  curve(c,f,X,Y,'#173e4b',2.1);
  let U=X(a.px),V=Y(a.py);
  c.setLineDash([3,3]);c.strokeStyle='#c575513f';c.beginPath();c.arc(U,V,4/a.q*k,0,pi*2);c.stroke();c.setLineDash([]);
@@ -88,7 +89,7 @@ function drawScope(){
  }else for(let j of ids){
   let row=available[j],active=row.a===a,col=active?'#5ce7ce':j===0?'#eaa76f':'#aaa9f9';
   for(let f of row.C)curve(c,f,X,Y,col,active?2.8:1.9);
-  legend.push(sw('Q '+short(row.a.q),col));
+  legend.push(sw(m.exact?'tᵢ '+short(row.a.t):'Q '+short(row.a.q),col));
  }
  if(!backward&&(m.grim||m.cyl)){
    c.beginPath();
@@ -175,9 +176,15 @@ function drawChart(){
  if(now.e)dot(c,u,Y(now.e.f),3.9,'#007c6e','white');if(now.theta!=null)dot(c,u,Y(now.theta),3.9,'#bc5e34','white');
 }
 
-function stop(){playing=false;cancelAnimationFrame(animId);put('play',tr("▶ Play"));}
-function choose(k,first=false){
- stop();a=list[k];s=first?Math.max(-1,-a.past):Math.max(-a.past,s);
+function stop(){
+ playing=false;cancelAnimationFrame(animId);clearTimeout(cycleId);cycleId=null;
+ put('play','▶ Play time');
+ if(a&&rows[a.i])refreshControls();
+}
+function choose(k,first=false,cycling=false){
+ if(!cycling)stop();
+ const previousTime=s;
+ a=list[k];s=first?Math.max(-1,-a.past):Math.max(-a.past,s);
  $('scales').replaceChildren();
  for(let v of list){
    let b=document.createElement('button');b.textContent=m.exact?qlabel(v.t):short(v.q);
@@ -188,6 +195,7 @@ function choose(k,first=false){
  for(let b of document.querySelectorAll('[data-s]'))b.disabled=+b.dataset.s< -a.past;
  series=Array(33).fill(null);
  update();historyForAnchor();
+ if(!first&&!cycling&&previousTime<s)put('lock','Moved to earliest available s');
 }
 function historyForAnchor(){
  const token=++calcToken;
@@ -222,6 +230,7 @@ function comparison(){
  if(!m.rot)head.splice(4,1);
  if(m.grim)head.push('Eɢ');
  if(m.cyl)head.push(tr("Radius error"));
+ let keys=['Q','base','past','mesh',...(m.rot?['az']:[]),'slice','theta','gap',...(m.grim?['grim']:[]),...(m.cyl?['radius']:[])];
  let tbody='';
  rows=[];let prev=null;
  for(let ai of list){
@@ -237,7 +246,7 @@ function comparison(){
    tbody+='<tr data-row="'+ai.i+'" class="'+(ai===a?'pick':'')+'"><td><button aria-pressed="'+(ai===a)+'">'+val.shift()+'</button></td>'+val.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
    rows.push({a:ai,F,C,S,D,err,theta});prev=S;
  }
- $('thead').innerHTML='<tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ $('thead').innerHTML='<tr>'+head.map((v,i)=>'<th>'+v+' <button class="infoBtn" data-info="'+keys[i]+'" aria-label="Explain '+v+'">i</button></th>').join('')+'</tr>';
  $('tbody').innerHTML=tbody;
  put('readS','s = '+short(s)+tr(" · Select a row to change basepoint"));
 }
@@ -253,7 +262,7 @@ function update(){
  put('crossings',now.c.length+(now.c.length===1?(m.rot?" crossing circle":" crossing line"):m.rot?tr(" crossing circles"):tr(" crossing lines")));
  put('lambda',fmt(now.e.f,5));put('theta',fmt(now.theta,5));
  put('maxcenter','c ≈ ('+short(now.e.a)+', '+short(now.e.b)+')　√τ ≈ '+short(now.e.r));
- hints();drawScope();drawWorld();drawChart();compareFine();
+ hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();
 }
 function compareFine(){
  if(!fine){put('refineResult','');return;}
@@ -307,6 +316,7 @@ for(let b of document.querySelectorAll('[data-s]'))b.onclick=()=>setTime(+b.data
 $('earliest').onclick=()=>setTime(-a.past);
 $('play').onclick=()=>{
  if(playing){stop();return;}
+ stop();
  if(s>=-.001)s=-Math.min(4,a.past);
  playing=true;put('play',tr("Ⅱ Pause"));
  let pos=fraction(s),last=performance.now();
@@ -322,7 +332,10 @@ $('play').onclick=()=>{
 };
 $('entropy').onclick=e=>setTime(untime(clamp((e.offsetX-35)/($('entropy').clientWidth-48),0,1)));
 $('tbody').onclick=e=>{let tr=e.target.closest('tr');if(tr)choose(+tr.dataset.row);};
-function mode(v,b=false){space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
+function mode(v,b=false){
+ $('modeInfo').dataset.info=b?'down':v?'local':'profiles';
+ $('modeInfo').setAttribute('aria-label','Explain '+guide[$('modeInfo').dataset.info][0]);
+ space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=v?'Local 3D':b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
 $('back').onclick=()=>{if(s===0)setTime(-1);mode(false,true);};$('sec').onclick=()=>mode(false);$('space').onclick=()=>mode(true);
 $('scope').onpointerdown=e=>{if(space){drag=[e.clientX,e.clientY,ang,tilt];$('scope').setPointerCapture(e.pointerId);}};
 $('scope').onpointermove=e=>{if(space&&drag){ang=drag[2]+.012*(e.clientX-drag[0]);tilt=clamp(drag[3]-.012*(e.clientY-drag[1]),-1.55,1.55);drawScope();}};
@@ -528,7 +541,7 @@ document.querySelectorAll('.notebar button').forEach((b,i)=>b.onclick=()=>select
 $('prevNote').onclick=()=>selectPage(page-1);$('nextNote').onclick=()=>selectPage(page+1);
 $('velNotes').onclick=()=>openNotes(0);$('areaNotes').onclick=()=>openNotes(1);
 document.addEventListener('keydown',e=>{
- if($('studio').open||$('draft').open)return;
+ if($('quantity').open||$('studio').open||$('draft').open)return;
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if($('methods').open){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPage(page+(e.key==='ArrowRight'?1:-1));}
@@ -545,4 +558,5 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){familyView.stop();stop();pauseLecture();}});
+setupResearch();
 computeMesh();

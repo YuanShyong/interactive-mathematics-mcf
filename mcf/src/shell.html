@@ -223,59 +223,8 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 </div>
 <div class="row between endnote"><span data-slot="caption"></span><span class="small">Space to play or pause　← → step</span></div>
 </main>
-<main id="research" hidden>
-<div class="toolbar">
-<div class="picker"><select id="model" aria-label="Surface experiment"></select><button id="edit" aria-label="Edit initial curve"><i>ƒ</i> <span>Initial curve</span></button></div>
-<div class="row chooser"><strong id="scaleName">Base scale Qᵢ</strong><div id="scales" role="group" aria-label="Curvature at the chosen basepoint"></div></div>
-<button id="refine" class="soft">Refine mesh</button>
-</div>
-<div id="error" hidden role="alert"></div>
-<div class="board">
-<section class="panel lab">
-<div class="dark">
-<div class="row between"><h2 id="plotTitle">Blow-up</h2>
-<div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div></div>
-<div id="anchorRead" class="small mono" style="margin-top:6px"></div>
-<div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
-<div id="legend"></div>
-</div>
-<div class="time">
-<div class="row between">
-<div class="row"><button id="play" class="solid">▶ Play</button><output id="stamp">s = −1</output></div>
-<div class="row pills"><button id="earliest">Earliest</button><button data-s="-64">−64</button><button data-s="-4">−4</button><button data-s="-1">−1</button><button data-s="0">0</button></div>
-</div>
-<input id="time" type="range" min="0" max="2400" step="1" value="2200" aria-label="Rescaled time s">
-<div class="axis"><span id="begin"></span><span>Rescaled time s · log scale</span><span>0  Basepoint</span></div>
-</div>
-</section>
-<div class="right">
-<section class="panel side">
-<div class="row between"><h2 data-slot="profile"></h2><span id="physical" class="mono small"></span></div>
-<div id="equation" aria-label="Initial equation"></div>
-<canvas id="world" role="img" aria-label="Whole profile, fixed basepoint and Gaussian center"></canvas>
-<div class="row between small"><span><i class="dot" style="background:#b6542f"></i>Basepoint pᵢ</span><span style="color:#006e65">⊕ Gaussian center</span><span id="crossings"></span></div>
-</section>
-<section class="panel side">
-<div class="row between"><h2 data-slot="entropy"></h2><button id="def" class="plain" style="min-height:23px;padding:1px 3px;font-size:12px">Reading the plot ↗</button></div>
-<div class="numbers">
-<span class="key teal"><i class="sw"></i> λ̂ <b id="lambda"></b></span>
-<span class="key orange"><i class="sw" style="border-top-style:dashed"></i> Θᵢ <b id="theta"></b></span>
-</div>
-<canvas id="entropy" role="img" aria-label="Estimated global entropy and fixed-basepoint Huisken ratio. Click to select a time."></canvas>
-<div id="maxcenter" class="mono small"></div>
-<div id="hint" class="note"></div>
-</section>
-</div>
-</div>
-<div id="checkline"><span id="runInfo" role="status"></span><span id="refineResult"></span></div>
-<section class="panel results">
-<div class="row between"><h2 data-slot="comparison"></h2><span class="small" id="readS"></span></div>
-<p id="question"></p>
-<div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
-<p class="note" id="tableNote"></p>
-</section>
-<footer>This experiment covers finite time windows with regular base times. Longer histories alone neither establish Type II behavior nor prove the existence of an ancient limit.</footer>
-</main>
+@@research@@
+
 </div>
 <div id="busy" hidden><div class="row"><span class="spin"></span><span id="progress" role="status">Solving MCF…</span><button id="abort" hidden>Cancel</button></div></div>
 <dialog id="editor"><div class="row between"><h2>Initial generating curve</h2><button class="plain close" aria-label="Close">×</button></div>

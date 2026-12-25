@@ -46,3 +46,9 @@ Open **03 → Two limits**. At a fixed rescaled time, move from **Same** to **Se
 The past tip limit has bounded curvature scale. The finite-time extinction is Type I. The expander illustrates a forward evolution from a wedge. Use **Ancient oval** to see a changing aspect ratio and **Why these limits?** for derivations and references. Switch to **3D surface** to rotate both product surfaces together.
 
 Version 2 imports version 1 project JSON by inserting the Solitons page after the six previous core pages. Export a JSON backup from the earlier HTML before switching versions. Browser-only drafts do not move between files.
+
+### Working with chapter 02
+
+Choose **Shrinking cylinder**, set s to −1 and select **Play scales**. This uses only basepoints with enough history and keeps s fixed. **Play time** instead holds one basepoint fixed. The left plot automatically fits the original slice, including a physical scale bar and a dashed outline at the base time. The cyan curve on the right is the selected rescaling. **Blow-down** needs negative time and **Local 3D** supports dragging.
+
+Select an information button for definitions and limitations. **Research diagnostics** opens the entropy history, mesh comparison and table of basepoints. Adjacent-scale gaps and coarse–fine gaps measure different changes. Save a view to retain the open panel and the selected rescaling.

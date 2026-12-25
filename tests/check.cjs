@@ -44,6 +44,11 @@ function load(s,prior){
  w.eval("switchDemo(false);init('oval');switchDemo(true);mode(true);setTime(-4)");
  fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');assert.equal(fresh.$('marks').options.length,3);
  fresh.click('introNav');fresh.$('marks').value='1';fresh.$('marks').onchange();assert.equal(fresh.$('space').getAttribute('aria-pressed'),'true');assert.equal(fresh.$('time').getAttribute('aria-valuetext'),'-4');
+ w.eval("mode(false);setTime(-1)");
+ fresh.click('cycle');assert.equal(w.eval('a.i'),0);assert.equal(w.eval('s'),-1);
+ fresh.click('play');assert.equal(w.eval('cycleId'),null);assert.equal(w.eval('playing'),true);fresh.click('play');
+ fresh.click('earliest');assert.ok(fresh.$('cycle').disabled||w.eval('scaleIndices(list,s).length')>=2);
+ w.eval('Object.keys(guide).forEach(key=>{explain(key);document.getElementById("quantity").close()})');
  fresh.click('familyNav');fresh.click('dimSwitch');fresh.$('pairBtns').lastElementChild.click();
  fresh.write(400,'fTime');assert.ok(fresh.$('fE0').textContent.includes('e-8'));
  fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');

@@ -244,6 +244,68 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 #studio .shot button:last-child{width:auto;color:#964636}
 @media(max-width:1050px){.desk{grid-template-columns:160px minmax(0,1fr) 262px}.sheet{padding:0 10px 15px}.paper{padding:8px}.chunk{padding:6px}.inspector{padding:12px!important}.bar{padding:9px}}
 @media(max-width:780px){.desk{display:flex;flex-direction:column;overflow:auto}.desk>aside,.sheet{flex:none;overflow:visible}.outline{max-height:126px;overflow:auto!important}.sheet{max-height:41vh;overflow:auto!important}.bar{gap:3px}#studio .bar button{font-size:11px;padding:4px}.bar strong{display:none}#studio textarea{height:135px}.actions{flex-wrap:wrap}}
+#research{padding-top:16px}
+#research .toolbar{justify-content:flex-start;gap:10px 22px}
+#research .picker,#research .chooser,#research .groupLabel{gap:8px}
+#howto{margin-left:auto}
+.stepTag{display:inline-grid;place-items:center;border-radius:50%;background:#d8ebe7;color:#11685f;font-size:12px;font-weight:700;width:23px;height:23px;flex:none}
+#research .board{display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.48fr);gap:14px}
+#research .original{display:flex;flex-direction:column}
+.worldWrap,#research .plot{position:relative;flex:1;min-height:clamp(224px,32vh,480px);margin:6px 0}
+#research #world{position:absolute;inset:0;height:100%;margin:0}
+#research #equation{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#research .worldKey{gap:7px 11px;min-height:32px}
+#research .dark{border:0}
+#anchorRead{margin-top:7px}
+#research .time{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-top:12px}
+#play,#cycle{min-width:109px;font-size:13px;padding:7px 11px}
+#cycle[aria-pressed=true]{background:#006e65;color:#fff}
+#research #time{margin-top:9px}
+#lock{color:#486c70}
+#research .infoBtn{display:inline-grid;place-items:center;width:17px;height:17px;min-height:17px;padding:0;border:1px solid currentColor;border-radius:50%;font:italic 600 12px/1 Georgia,serif;color:#5b797c;background:none;vertical-align:middle}
+#research .infoBtn:hover{color:#006e65;background:#d9eeeb}
+#research .dark .infoBtn{color:#bed8de}
+#research .dark .infoBtn:hover{color:white;background:#294b54}
+#qLaw{margin-top:10px;color:var(--teal);background:#edf6f3;font-size:18px;padding:10px 12px;overflow-x:auto;border-radius:8px}
+#qLaw .katex-display{margin:.35em 0}
+#quantity h3{margin-top:14px}
+#quantity p{margin:4px 0;color:#38555e}
+.focusRow,.quick{display:flex;align-items:center;gap:14px}
+.focusRow{padding:14px 4px;justify-content:space-between}
+#research #question{margin:0;max-width:780px;color:#375860;font-size:14px}
+.quick{flex-shrink:0;font-size:12px;color:var(--muted);gap:0}
+.quick span{padding:0 15px;border-left:1px solid #cedbd8}
+.quick b{display:block;font:600 16px var(--mono);color:var(--ink);margin-top:2px}
+.fold{margin-bottom:10px}
+.fold summary{padding:13px 18px;cursor:pointer;font-weight:650;color:#12454a}
+.fold summary:hover{background:#edf7f5}
+.fold summary span{margin-left:10px;font-weight:400}
+.checks{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.checks>section{border-top:1px solid var(--line);min-width:0}
+.checks>section+section{border-left:1px solid var(--line)}
+#research .results{border-top:1px solid var(--line);margin-top:0}
+#research .scroll{margin-top:12px}
+#research .plain{padding:3px 4px;min-height:25px;font-size:13px;color:var(--teal)}
+#research #checkline{font-size:14px;line-height:1.8;display:grid;gap:6px}
+#research .note{font-size:13px}
+#numNote{margin-top:12px}
+@media(max-width:1000px){
+ .focusRow{flex-wrap:wrap}.quick span:first-child{padding-left:0;border:0}
+ #research .chooser{order:3;width:100%}#research .board{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+ #lock{order:3;width:100%}
+}
+@media(max-width:720px){
+ #research .board,.checks{grid-template-columns:minmax(0,1fr);gap:10px}
+ .worldWrap{min-height:138px}#research .plot{min-height:248px}
+ #research .time{padding:12px}#research .time .stepTag{display:none}
+ #research .toolbar{gap:9px}#howto{margin:0}
+ #research .picker{max-width:100%;flex-wrap:wrap}
+ .fold summary span{display:block;margin-left:16px}
+ #research .dark .seg{flex-wrap:wrap}#play,#cycle{min-width:auto;padding:6px 7px}
+ #research .time .row{gap:6px}
+ #research #stamp{font-size:15px}
+ .quick{flex-wrap:wrap;gap:8px 0}.quick span{padding:0 9px}
+}
 </style></head>
 <body>
 <header><div class="shell"><div class="row between head">
@@ -322,58 +384,77 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 <div class="row between endnote"><span data-slot="caption"></span><span class="small">Space to play or pause　← → step</span></div>
 </main>
 <main id="research" hidden>
-<div class="toolbar">
-<div class="picker"><select id="model" aria-label="Surface experiment"></select><button id="edit" aria-label="Edit initial curve"><i>ƒ</i> <span>Initial curve</span></button></div>
-<div class="row chooser"><strong id="scaleName">Base scale Qᵢ</strong><div id="scales" role="group" aria-label="Curvature at the chosen basepoint"></div></div>
-<button id="refine" class="soft">Refine mesh</button>
-</div>
-<div id="error" hidden role="alert"></div>
-<div class="board">
-<section class="panel lab">
-<div class="dark">
-<div class="row between"><h2 id="plotTitle">Blow-up</h2>
-<div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div></div>
-<div id="anchorRead" class="small mono" style="margin-top:6px"></div>
-<div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
-<div id="legend"></div>
-</div>
-<div class="time">
-<div class="row between">
-<div class="row"><button id="play" class="solid">▶ Play</button><output id="stamp">s = −1</output></div>
-<div class="row pills"><button id="earliest">Earliest</button><button data-s="-64">−64</button><button data-s="-4">−4</button><button data-s="-1">−1</button><button data-s="0">0</button></div>
-</div>
-<input id="time" type="range" min="0" max="2400" step="1" value="2200" aria-label="Rescaled time s">
-<div class="axis"><span id="begin"></span><span>Rescaled time s · log scale</span><span>0  Basepoint</span></div>
-</div>
-</section>
-<div class="right">
-<section class="panel side">
-<div class="row between"><h2 data-slot="profile"></h2><span id="physical" class="mono small"></span></div>
-<div id="equation" aria-label="Initial equation"></div>
-<canvas id="world" role="img" aria-label="Whole profile, fixed basepoint and Gaussian center"></canvas>
-<div class="row between small"><span><i class="dot" style="background:#b6542f"></i>Basepoint pᵢ</span><span style="color:#006e65">⊕ Gaussian center</span><span id="crossings"></span></div>
-</section>
-<section class="panel side">
-<div class="row between"><h2 data-slot="entropy"></h2><button id="def" class="plain" style="min-height:23px;padding:1px 3px;font-size:12px">Reading the plot ↗</button></div>
-<div class="numbers">
-<span class="key teal"><i class="sw"></i> λ̂ <b id="lambda"></b></span>
-<span class="key orange"><i class="sw" style="border-top-style:dashed"></i> Θᵢ <b id="theta"></b></span>
-</div>
-<canvas id="entropy" role="img" aria-label="Estimated global entropy and fixed-basepoint Huisken ratio. Click to select a time."></canvas>
-<div id="maxcenter" class="mono small"></div>
-<div id="hint" class="note"></div>
-</section>
-</div>
-</div>
-<div id="checkline"><span id="runInfo" role="status"></span><span id="refineResult"></span></div>
-<section class="panel results">
-<div class="row between"><h2 data-slot="comparison"></h2><span class="small" id="readS"></span></div>
-<p id="question"></p>
-<div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
-<p class="note" id="tableNote"></p>
-</section>
-<footer>This experiment covers finite time windows with regular base times. Longer histories alone neither establish Type II behavior nor prove the existence of an ancient limit.</footer>
+ <div class="toolbar">
+  <div class="picker"><label class="stepTag" for="model">1</label><select id="model" aria-label="Surface experiment"></select><button id="edit" aria-label="Edit initial curve">ƒ Initial curve</button></div>
+  <div class="row chooser"><div class="row groupLabel"><span class="stepTag">2</span><strong id="scaleName">Base scale Qᵢ</strong><button class="infoBtn" data-info="Q">i</button></div><div id="scales" role="group" aria-label="Curvature at the chosen basepoint"></div></div>
+  <button id="howto" class="soft" data-info="guide">How to read</button>
+ </div>
+ <div id="error" hidden role="alert"></div>
+ <div class="board">
+  <section class="panel side original">
+   <div class="row between"><h2 data-slot="profile"></h2><span><span class="mono small" id="physical"></span> <button class="infoBtn" data-info="slice">i</button></span></div>
+   <div id="equation" aria-label="Initial equation"></div>
+   <div class="worldWrap"><canvas id="world" role="img" aria-label="Whole profile, fixed basepoint and Gaussian center"></canvas></div>
+   <div class="row between small worldKey"><span><i class="dot" style="background:#b6542f"></i>Base at tᵢ · pᵢ <button class="infoBtn" data-info="point">i</button></span><span class="teal">⊕ Gaussian center <button class="infoBtn" data-info="center">i</button></span><span id="crossings"></span></div>
+  </section>
+  <section class="panel dark">
+   <div class="row between"><div class="row"><h2 id="plotTitle">Parabolic blow-up</h2><button class="infoBtn" id="modeInfo" data-info="profiles">i</button></div>
+    <div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div>
+   </div>
+   <div class="small mono" id="anchorRead"></div>
+   <div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
+   <div id="legend"></div>
+  </section>
+ </div>
+ <section class="panel time">
+  <div class="row between">
+   <div class="row"><span class="stepTag">3</span><button id="play" class="solid">▶ Play time</button><button id="cycle" class="soft">▶ Play scales</button><button class="infoBtn" data-info="playback">i</button><output id="stamp">s = −1</output><button class="infoBtn" data-info="playtime">i</button></div>
+   <span class="small" id="lock" role="status"></span>
+   <div class="row pills"><button id="earliest">Earliest</button><button data-s="-64">−64</button><button data-s="-4">−4</button><button data-s="-1">−1</button><button data-s="0">0</button></div>
+  </div>
+  <input id="time" type="range" min="0" max="2400" step="1" value="2200" aria-label="Rescaled time s">
+  <div class="axis"><span id="begin"></span><span>Rescaled time s · log scale</span><span>0　Basepoint</span></div>
+ </section>
+ <div class="focusRow">
+  <p id="question"></p>
+  <div class="quick"><span>Scale Qᵢ <button class="infoBtn" data-info="Q">i</button><b id="baseQ"></b></span><span>Past Lᵢ <button class="infoBtn" data-info="past">i</button><b id="basePast"></b></span><span>Gap D₄ <button class="infoBtn" data-info="gap">i</button><b id="baseGap"></b></span></div>
+ </div>
+ <details class="panel fold" id="analysisPanel">
+  <summary>Research diagnostics <span class="small">Entropy · Convergence · Mesh check</span></summary>
+  <div class="checks">
+   <section class="side">
+    <div class="row between"><h2 data-slot="entropy"></h2><button id="def" class="plain">Reading the plot ↗</button></div>
+    <div class="numbers">
+     <span class="key teal"><i class="sw"></i> Global λ̂ <b id="lambda"></b><button class="infoBtn" data-info="lambda">i</button></span>
+     <span class="key orange"><i class="sw" style="border-top-style:dashed"></i> Fixed Θᵢ <b id="theta"></b><button class="infoBtn" data-info="theta">i</button></span>
+    </div>
+    <canvas id="entropy" role="img" aria-label="Estimated global entropy and fixed-basepoint Huisken ratio. Click to select a time."></canvas>
+    <div id="maxcenter" class="mono small"></div><div id="hint" class="note"></div>
+   </section>
+   <section class="side">
+    <div class="row between"><h2>Numerical reliability <button class="infoBtn" data-info="mesh">i</button></h2><button id="refine" class="soft">Refine mesh</button></div>
+    <div id="checkline"><span id="runInfo" role="status"></span><span id="refineResult"></span></div>
+    <p class="note">Compare at the same s and a similar curvature. Look for small changes in the profile and entropy after doubling the mesh. Check that the peak stays on the same branch.</p>
+    <button id="numNote" class="plain">Numerical methods ↗</button>
+   </section>
+  </div>
+  <section class="results">
+   <div class="row between"><h2 data-slot="comparison"></h2><span class="small" id="readS"></span></div>
+   <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+   <p class="note" id="tableNote"></p>
+  </section>
+ </details>
+ <footer>Each base time is regular. A longer recorded past alone cannot establish Type II behavior or the existence of an ancient limit.</footer>
 </main>
+<dialog id="quantity" aria-labelledby="qTitle">
+ <div class="row between"><h2 id="qTitle"></h2><button aria-label="Close explanation" class="plain close">×</button></div>
+ <div id="qLaw"></div>
+ <h3>Definition</h3><p id="qMeaning"></p>
+ <h3>How to read it</h3><p id="qRead"></p>
+ <h3>Limitations</h3><p id="qCaution"></p>
+</dialog>
+
+
 </div>
 <div id="busy" hidden><div class="row"><span class="spin"></span><span id="progress" role="status">Solving MCF…</span><button id="abort" hidden>Cancel</button></div></div>
 <dialog id="editor"><div class="row between"><h2>Initial generating curve</h2><button class="plain close" aria-label="Close">×</button></div>
@@ -877,6 +958,82 @@ function meshFlow(level=4,sphere=false,steps=200,dt=.001,progress=null){
 </script>
 <script id="viewer">'use strict';
 const shellCopy=document.documentElement.cloneNode(true);
+// Explanations live outside the editable document so every reading keeps its units.
+const texLaw=String.raw;
+const guide={
+ guide:['Reading a curvature blow-up',texLaw`\widetilde M_s^{\,i}=Q_i(M_{t_i+s/Q_i^2}-p_i)`,
+ '1 · Choose a flow. The orange point stays fixed in the original coordinates and becomes the origin of the rescaled plot.',
+ '2 · Select a base scale. 3 · Play scales at s = −1 to compare the shapes. Play time to follow just one of them. Start with the shrinking cylinder and check that its profiles coincide.',
+ 'The physical time changes when you switch scales. The largest displayed curvature is a regular sample. It does not identify the singular time.'],
+ Q:['Curvature scale',texLaw`Q_i=|A|(p_i,t_i),\qquad |\widetilde A|(0,0)=1`,
+ 'Each button picks a recorded time and a point of peak curvature. Lengths are multiplied by Qᵢ. The oval buttons show base times because its past tip curvature changes very little.',
+ 'Compare the cyan profiles at a common s. Each step selects a new spacetime point. Look at the orange point on the left to check which tip you follow.',
+ 'Equal peaks may switch branches. A larger Qᵢ need not mean a better resolved surface.'],
+ point:['Basepoint and base time',texLaw`p_i\in M_{t_i},\qquad t(0)=t_i`,
+ 'The orange dot marks the selected high-curvature point at the base time. Its circle has radius 4/Qᵢ. The dashed orange profile marks the base slice while the dark curve moves.',
+ 'At s = 0 the dot lies on the surface. Rewind time and the earlier profile can move away from it.',
+ 'Each base time is regular. The point stays fixed for a whole movie and may be away from the singular set.'],
+ base:['Base time',texLaw`t_i=t(0)`,'The original time of the selected curvature peak.','Select a row to change the anchor of the movie.','This is a regular time, distinct from a singular time T.'],
+ playtime:['Rescaled time',texLaw`s=Q_i^2(t-t_i)\le 0`,'One rescaled time unit represents 1/Qᵢ² units of physical time.','Rewind to −4, then play toward s = 0. The slider uses log(1−s).','Playback speed varies in s. Do not measure physical velocity by the animation speed.'],
+ playback:['Two ways to play',texLaw`i\ \mathrm{fixed}:\ s\nearrow 0\quad\big|\quad s\ \mathrm{fixed}:\ i=1,2,\ldots`,
+ 'Play time holds the basepoint and scale fixed. Play scales holds s fixed and steps through the available basepoints in chronological order.',
+ 'Try Play scales at −1. Compare the selected profile with the previous ones. Then use Play time on one scale. Starting at zero replays the last four rescaled units when available.',
+ 'A scale with insufficient past is skipped. Selecting it manually moves s to its earliest available slice. The two movies cannot run together.'],
+ slice:['Physical time',texLaw`t(s)=t_i+s/Q_i^2`,'The time shown in the original profile. Both panels use this same slice.','Compare rows with different t(s) and a common s.','Intermediate slices use time interpolation in the numerical runs.'],
+ past:['Recorded past',texLaw`L_i=Q_i^2(t_i-t_{\rm start})`,'The available rescaled interval is [−Lᵢ, 0].','Larger Lᵢ permits longer comparisons. Use Earliest to see the first available slice.','The oval display starts at −32. A growing window alone does not imply Type II behavior.'],
+ profiles:['Rescaled profiles',texLaw`Y=Q_i(X-p_i)`,'The cyan curve is the selected scale. Orange and violet show the first and middle available earlier comparisons at this s.','Look for agreement on bounded regions over several times. For a surface of revolution the section includes both sides of the axis.','Coincident sections can hide extra sheets or different curvatures. The plot adjusts its range with s.'],
+ down:['Blow-down',texLaw`R^{-1}\widetilde M^{\,i}_{-R^2},\quad R=\sqrt{-s}`,'Compare radii R/4, R/2 and R for one basepoint.','Use a large negative s and inspect the three curves. For the ancient limit, compare increasing i at fixed R before increasing R.','The oldest slices can reflect the initial data. The scale is undefined at s = 0.'],
+ local:['Local surface',texLaw`Y=Q_i(X-p_i)`,'The section generates a surface by rotation or translation along a line. The display shows a bounded patch.','Drag to rotate. The orange dot is the origin. The white trace follows the central section.','The clipping sphere and shading are display choices. An empty patch can mean that the surface has left the window.'],
+ center:['Gaussian center',texLaw`c,\quad 2\sqrt{\tau}`,'The green cross and circle show a candidate center and twice the Gaussian length scale for the entropy search.','Compare this center with the orange basepoint. A crossing can attract the maximum away from the tip.','The search is finite and the optimum can be nonunique. A center outside the plotted section may be labelled near its edge.'],
+ lambda:['Estimated entropy',texLaw`\widehat\lambda\approx\sup_{c,\tau>0}F_{c,\tau}(M_t)`,'The solid line estimates the largest Gaussian area over centers and scales for the whole surface.','The shrinking cylinder gives about 1.52035. At a transverse double point the true entropy is at least two.','Inspect the search bounds and mesh if the estimate increases. The plot samples finitely many times.'],
+ theta:['Fixed Gaussian area',texLaw`\Theta_i(s)=F_{0,-s}(\widetilde M_s^{\,i}),\quad s<0`,'The dashed line uses one fixed spacetime center. Its Gaussian width changes with the time left until the base slice.','It should be nonincreasing toward s = 0 and approach 1 at a regular single sheet.','No value is displayed at zero or below the resolution of the mesh. This is not density at a known singular time.'],
+ mesh:['Mesh resolution',texLaw`Q_i h,\quad N\longrightarrow 2N`,'h is a mesh spacing at the base time. Qᵢh expresses it in rescaled coordinates. N counts profile samples.','Smaller is finer. Refine mesh reruns the solver and compares near the same Qᵢ, at the same s, with each run’s own basepoint. For the exact oval only the sampling changes.','A coarse–fine gap and an adjacent-scale gap answer different questions. Branch changes or mismatched scales can invalidate the comparison.'],
+ az:['Azimuthal curvature fraction',texLaw`|\kappa_\theta(p_i,t_i)|/Q_i`,'The fraction of the base curvature in the circular direction of a surface of revolution.','A small value means the circular direction is nearly flat at the basepoint in rescaled units.','A single point cannot establish splitting on an entire limiting flow.'],
+ gap:['Adjacent profile gap',texLaw`D_4(\Gamma_{i-1},\Gamma_i)`,'Compare in both directions. For samples inside radius four, measure distance to the other full polyline and take the largest distance.','Small values indicate local shape agreement at the same s. A dash means there is no valid pair.','A sampled distance ignores multiplicity and derivatives. A jump can indicate a change of tip.'],
+ grim:['Grim reaper error',texLaw`X=-s+\log\cos Y,\quad |Y|\le1.2`,'The largest distance from 81 samples of this reference arc to the measured profile.','Look for small errors over −4 ≤ s ≤ 0. The reference travels left at unit speed.','This one-way comparison has a fixed orientation. It misses other branches and is only reported near the base time.'],
+ radius:['Cylinder radius error',texLaw`|r_{\rm sampled}-\sqrt{1-2s}|`,'Deviation from the cylindrical radius in rescaled coordinates measured along the right radius.','The error should be small at every available scale.','One radius alone cannot measure the full shape.']
+};
+function explain(key){
+ const [name,law,meaning,read,caution]=guide[key];
+ put('qTitle',name);put('qMeaning',meaning);put('qRead',read);put('qCaution',caution);
+ katex.render(law,$('qLaw'),{displayMode:true,throwOnError:true});
+ modal('quantity');
+}
+function scaleIndices(scales,time){return scales.filter(v=>v.past>=-time).map(v=>v.i)}
+let cycleId=null;
+function cycleScales(){
+ if(cycleId!==null){stop();return}
+ stop();
+ const ids=scaleIndices(list,s);
+ if(ids.length<2)return;
+ let j=0;
+ function step(){
+  if(j>=ids.length){stop();return}
+  cycleId=setTimeout(step,1450);
+  choose(ids[j++],false,true);
+ }
+ step();
+}
+function refreshControls(){
+ put('baseQ',short(a.q));put('basePast',short(a.past));put('baseGap',fmt(rows[a.i]?.D,4));
+ const n=scaleIndices(list,s).length;
+ $('cycle').disabled=n<2;
+ const active=cycleId!==null;
+ put('cycle',active?'Ⅱ Pause scales':'▶ Play scales');
+ $('cycle').setAttribute('aria-pressed',active);
+ put('lock',playing?'Fixed base · s advances':active?'Fixed s · '+n+' available bases':n<2?'Only one base covers this s':n+' of '+list.length+' bases cover this s');
+}
+function setupResearch(){
+ $('cycle').onclick=cycleScales;
+ $('numNote').onclick=()=>openNotes(4);
+ $('analysisPanel').ontoggle=()=>{if(now&&researchActive)drawChart()};
+ $('research').addEventListener('click',e=>{
+  const b=e.target.closest('[data-info]');
+  if(b)explain(b.dataset.info);
+ });
+ for(const b of $('research').querySelectorAll('[data-info]'))if(b.classList.contains('infoBtn'))b.setAttribute('aria-label','Explain '+guide[b.dataset.info][0]);
+}
+
 
 'use strict';
 let researchActive=false,page=0;
@@ -932,6 +1089,7 @@ function drawWorld(){
     label(c,'⊕ ρ₀ = '+short(e.b)+' ↓',w-6,h-9,'#00796d','right');
    }
  }
+ if(s<0)curve(c,a,X,Y,'#bd633386',1.35,[4,4]);
  curve(c,f,X,Y,'#173e4b',2.1);
  let U=X(a.px),V=Y(a.py);
  c.setLineDash([3,3]);c.strokeStyle='#c575513f';c.beginPath();c.arc(U,V,4/a.q*k,0,pi*2);c.stroke();c.setLineDash([]);
@@ -967,7 +1125,7 @@ function drawScope(){
  }else for(let j of ids){
   let row=available[j],active=row.a===a,col=active?'#5ce7ce':j===0?'#eaa76f':'#aaa9f9';
   for(let f of row.C)curve(c,f,X,Y,col,active?2.8:1.9);
-  legend.push(sw('Q '+short(row.a.q),col));
+  legend.push(sw(m.exact?'tᵢ '+short(row.a.t):'Q '+short(row.a.q),col));
  }
  if(!backward&&(m.grim||m.cyl)){
    c.beginPath();
@@ -1054,9 +1212,15 @@ function drawChart(){
  if(now.e)dot(c,u,Y(now.e.f),3.9,'#007c6e','white');if(now.theta!=null)dot(c,u,Y(now.theta),3.9,'#bc5e34','white');
 }
 
-function stop(){playing=false;cancelAnimationFrame(animId);put('play',tr("▶ Play"));}
-function choose(k,first=false){
- stop();a=list[k];s=first?Math.max(-1,-a.past):Math.max(-a.past,s);
+function stop(){
+ playing=false;cancelAnimationFrame(animId);clearTimeout(cycleId);cycleId=null;
+ put('play','▶ Play time');
+ if(a&&rows[a.i])refreshControls();
+}
+function choose(k,first=false,cycling=false){
+ if(!cycling)stop();
+ const previousTime=s;
+ a=list[k];s=first?Math.max(-1,-a.past):Math.max(-a.past,s);
  $('scales').replaceChildren();
  for(let v of list){
    let b=document.createElement('button');b.textContent=m.exact?qlabel(v.t):short(v.q);
@@ -1067,6 +1231,7 @@ function choose(k,first=false){
  for(let b of document.querySelectorAll('[data-s]'))b.disabled=+b.dataset.s< -a.past;
  series=Array(33).fill(null);
  update();historyForAnchor();
+ if(!first&&!cycling&&previousTime<s)put('lock','Moved to earliest available s');
 }
 function historyForAnchor(){
  const token=++calcToken;
@@ -1101,6 +1266,7 @@ function comparison(){
  if(!m.rot)head.splice(4,1);
  if(m.grim)head.push('Eɢ');
  if(m.cyl)head.push(tr("Radius error"));
+ let keys=['Q','base','past','mesh',...(m.rot?['az']:[]),'slice','theta','gap',...(m.grim?['grim']:[]),...(m.cyl?['radius']:[])];
  let tbody='';
  rows=[];let prev=null;
  for(let ai of list){
@@ -1116,7 +1282,7 @@ function comparison(){
    tbody+='<tr data-row="'+ai.i+'" class="'+(ai===a?'pick':'')+'"><td><button aria-pressed="'+(ai===a)+'">'+val.shift()+'</button></td>'+val.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
    rows.push({a:ai,F,C,S,D,err,theta});prev=S;
  }
- $('thead').innerHTML='<tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ $('thead').innerHTML='<tr>'+head.map((v,i)=>'<th>'+v+' <button class="infoBtn" data-info="'+keys[i]+'" aria-label="Explain '+v+'">i</button></th>').join('')+'</tr>';
  $('tbody').innerHTML=tbody;
  put('readS','s = '+short(s)+tr(" · Select a row to change basepoint"));
 }
@@ -1132,7 +1298,7 @@ function update(){
  put('crossings',now.c.length+(now.c.length===1?(m.rot?" crossing circle":" crossing line"):m.rot?tr(" crossing circles"):tr(" crossing lines")));
  put('lambda',fmt(now.e.f,5));put('theta',fmt(now.theta,5));
  put('maxcenter','c ≈ ('+short(now.e.a)+', '+short(now.e.b)+')　√τ ≈ '+short(now.e.r));
- hints();drawScope();drawWorld();drawChart();compareFine();
+ hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();
 }
 function compareFine(){
  if(!fine){put('refineResult','');return;}
@@ -1186,6 +1352,7 @@ for(let b of document.querySelectorAll('[data-s]'))b.onclick=()=>setTime(+b.data
 $('earliest').onclick=()=>setTime(-a.past);
 $('play').onclick=()=>{
  if(playing){stop();return;}
+ stop();
  if(s>=-.001)s=-Math.min(4,a.past);
  playing=true;put('play',tr("Ⅱ Pause"));
  let pos=fraction(s),last=performance.now();
@@ -1201,7 +1368,10 @@ $('play').onclick=()=>{
 };
 $('entropy').onclick=e=>setTime(untime(clamp((e.offsetX-35)/($('entropy').clientWidth-48),0,1)));
 $('tbody').onclick=e=>{let tr=e.target.closest('tr');if(tr)choose(+tr.dataset.row);};
-function mode(v,b=false){space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
+function mode(v,b=false){
+ $('modeInfo').dataset.info=b?'down':v?'local':'profiles';
+ $('modeInfo').setAttribute('aria-label','Explain '+guide[$('modeInfo').dataset.info][0]);
+ space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=v?'Local 3D':b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
 $('back').onclick=()=>{if(s===0)setTime(-1);mode(false,true);};$('sec').onclick=()=>mode(false);$('space').onclick=()=>mode(true);
 $('scope').onpointerdown=e=>{if(space){drag=[e.clientX,e.clientY,ang,tilt];$('scope').setPointerCapture(e.pointerId);}};
 $('scope').onpointermove=e=>{if(space&&drag){ang=drag[2]+.012*(e.clientX-drag[0]);tilt=clamp(drag[3]-.012*(e.clientY-drag[1]),-1.55,1.55);drawScope();}};
@@ -1407,7 +1577,7 @@ document.querySelectorAll('.notebar button').forEach((b,i)=>b.onclick=()=>select
 $('prevNote').onclick=()=>selectPage(page-1);$('nextNote').onclick=()=>selectPage(page+1);
 $('velNotes').onclick=()=>openNotes(0);$('areaNotes').onclick=()=>openNotes(1);
 document.addEventListener('keydown',e=>{
- if($('studio').open||$('draft').open)return;
+ if($('quantity').open||$('studio').open||$('draft').open)return;
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if($('methods').open){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPage(page+(e.key==='ArrowRight'?1:-1));}
@@ -1424,6 +1594,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){familyView.stop();stop();pauseLecture();}});
+setupResearch();
 computeMesh();
 
 // Planar profiles times a line. Times, lengths and curvature use H = k1 + k2.
@@ -1649,7 +1820,7 @@ const lectureAdapter={
   if(familyView.visible())return familyView.capture();
   if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',idx,selection,yaw,pitch,wire}}
   if(!a||!$('busy').hidden)throw Error('Wait until the flow is ready.');
-  return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward}
+  return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open}
  },
  validate(v){
   if(v.kind==='family')return familyView.valid(v);
@@ -1657,6 +1828,7 @@ const lectureAdapter={
   let between=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
   if(v.kind==='mesh')return between(v.idx,201)&&between(v.selection,2562)&&finite(v.yaw,v.pitch)&&typeof v.wire==='boolean';
   if(v.kind!=='profile'||!['rot','multi','torus','eight','circle','oval','custom'].includes(v.model)||!between(v.anchor,40)||!finite(v.s,v.ang,v.tilt)||v.s>0||typeof v.space!=='boolean'||typeof v.backward!=='boolean')return false;
+  if(v.advanced!==undefined&&typeof v.advanced!=='boolean')return false;
   if(v.model==='custom'){let c=v.custom;if(!c||typeof c.x!=='string'||typeof c.y!=='string'||typeof c.rot!=='boolean'||c.x.length>250||c.y.length>250)return false;input({x:c.x,y:c.y,rot:c.rot},512)}
   return true
  },
@@ -1668,7 +1840,7 @@ const lectureAdapter={
    if(!result)return alert('Mesh is loading. Please select this view again in a moment.');
    switchDemo(false);({yaw,pitch,selection,wire}=v);$('meshLines').setAttribute('aria-pressed',wire);seek(v.idx);return
   }
-  const replay=()=>{if(!list[v.anchor])return alert('This scale is unavailable.');choose(v.anchor);setTime(v.s);ang=v.ang;tilt=v.tilt;mode(v.space,v.backward)};
+  const replay=()=>{if(!list[v.anchor])return alert('This scale is unavailable.');$('analysisPanel').open=!!v.advanced;choose(v.anchor);setTime(v.s);ang=v.ang;tilt=v.tilt;mode(v.space,v.backward)};
   if(m?.id===v.model&&m.id!=='custom'){switchDemo(true);replay();return}
   researchActive=true;$('research').hidden=false;$('intro').hidden=true;$('introNav').setAttribute('aria-pressed',false);$('researchNav').setAttribute('aria-pressed',true);
   let id=v.model,model=id==='custom'?{id,name:'Custom surface',x:v.custom.x,y:v.custom.y,rot:v.custom.rot}:{...models[id],id};
