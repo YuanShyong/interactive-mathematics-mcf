@@ -50,12 +50,12 @@
     {
       "id": "speed-tip",
       "type": "Caption",
-      "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."
+      "text": "Click a point to see its velocity in white. Turn on Curvature vectors to compare it with nearby points."
     },
     {
       "id": "caption",
       "type": "Caption",
-      "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."
+      "text": "Watch an orange dent fill in while the area keeps falling."
     },
     {
       "id": "q-rot",
@@ -170,62 +170,62 @@
     {
       "id": "tour-motion",
       "type": "Heading",
-      "text": "How does a surface know where to move?"
+      "text": "Which way will the surface move?"
     },
     {
       "id": "tour-rule",
       "type": "Text",
-      "text": "Mean curvature flow moves each point in the normal direction according to how the surface bends there. The two principal curvatures add to give its signed mean curvature $H$."
+      "text": "Pick a point on the surface. Add its two principal curvatures to get $H$. The point moves along the normal with speed $|H|$. The sign tells you which way."
     },
     {
       "id": "tour-try",
       "type": "Text",
-      "text": "Press Play. Watch the dents fill in as the bumps flatten. Some points move outward even as the total area falls."
+      "text": "Turn on Curvature vectors and press Play. Watch the orange dents fill in. How can parts of the surface move outward while the total area falls?"
     },
     {
       "id": "tour-singular",
       "type": "Heading",
-      "text": "What happens when curvature blows up?"
+      "text": "What happens as the radius goes to zero?"
     },
     {
       "id": "tour-singularLead",
       "type": "Text",
-      "text": "Start with radius one. As the radius falls, the surface moves faster. At a finite time $T$, the radius reaches zero and the smooth surface breaks down."
+      "text": "Start with a sphere or cylinder of radius one. As the radius shrinks, the curvature increases and the surface moves faster. At time $T$ the radius reaches zero."
     },
     {
       "id": "tour-zoom",
       "type": "Text",
-      "text": "Play both views together. The right view divides distances by the current radius. This simple blow-up reveals a shape that persists as the surface collapses."
+      "text": "Watch the two views together. On the right we keep the radius equal to one. This is the simplest example of a blow-up."
     },
     {
       "id": "tour-special",
       "type": "Heading",
-      "text": "Which motions preserve shape?"
+      "text": "Does the shape change?"
     },
     {
       "id": "tour-shrink",
       "type": "Text",
-      "text": "A shrinker changes size. Play the flow and watch the right view undo the shrinking. The circle is a cross-section of an infinite cylinder."
+      "text": "This circle is a slice through a shrinking cylinder. On the right we undo the shrinking. The circle stays put."
     },
     {
       "id": "tour-translate",
       "type": "Text",
-      "text": "A translator moves without changing shape. The grim reaper curve sweeps out a cylinder along a straight line. Follow it at the same speed on the right."
+      "text": "The grim reaper cylinder slides to the left at constant speed. On the right we travel with it."
     },
     {
       "id": "tour-expand",
       "type": "Text",
-      "text": "An expander grows from a corner in this cross-section. Dividing by $\\sqrt{t}$ freezes the profile. This example runs forward from a singular shape."
+      "text": "Two rays meet at a corner. As the corner rounds off, the curve grows. Divide lengths by $\\sqrt{t}$ and the curve stands still."
     },
     {
       "id": "tour-oval",
       "type": "Text",
-      "text": "An ancient flow extends indefinitely into the past. Here the Angenent oval times a line changes proportions even when we fix its height. It is not a soliton."
+      "text": "The Angenent oval has been evolving for all past time. Even after we fix its height, it gets rounder. The oval times a line gives an ancient surface that is not a soliton."
     },
     {
       "id": "tour-news",
       "type": "Heading",
-      "text": "What can we say about singularities?"
+      "text": "What do we know about singularities?"
     }
   ],
   "pages": [
@@ -251,7 +251,7 @@
         {
           "id": "flow-4",
           "type": "Text",
-          "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H<0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."
+          "text": "Choose the outward normal. Where $H>0$ the surface moves inward. Where $H<0$ it moves outward. If we reverse the normal, $H$ also changes sign, so the vector stays the same. Tangential motion only changes how we label points."
         },
         {
           "id": "flow-5",
@@ -271,7 +271,7 @@
         {
           "id": "flow-8",
           "type": "Prompt",
-          "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"
+          "text": "Turn on Curvature vectors. Pick a point in a dent, then one on a bump. Which moves faster?"
         }
       ]
     },
@@ -307,7 +307,7 @@
         {
           "id": "area-6",
           "type": "Text",
-          "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."
+          "text": "Both inward and outward motion reduce the total area because the integrand is $H^2$. The area can stop decreasing only if $H$ vanishes everywhere. In this sense MCF is the negative $L^2$ gradient flow of area."
         },
         {
           "id": "area-7",
@@ -322,7 +322,7 @@
         {
           "id": "area-9",
           "type": "Prompt",
-          "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."
+          "text": "In Analysis, the graph shows the sum of the triangle areas over time. The dotted part shows what happens next."
         }
       ]
     },
@@ -333,7 +333,7 @@
         {
           "id": "limits-1",
           "type": "Title",
-          "text": "What survives a curvature blow-up?"
+          "text": "What do we see when we zoom in?"
         },
         {
           "id": "limits-2",
@@ -353,7 +353,7 @@
         {
           "id": "limits-5",
           "type": "Text",
-          "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."
+          "text": "Keep the center fixed for each rescaling and compare the pictures at the same time $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the left endpoint of the time interval tends to $-\\infty$. A smooth limit on compact spacetime regions would therefore be ancient. This argument also applies to Type I singularities."
         },
         {
           "id": "limits-6",
@@ -384,7 +384,7 @@
         {
           "id": "density-1",
           "type": "Title",
-          "text": "Global entropy and a fixed Gaussian center"
+          "text": "What does entropy measure?"
         },
         {
           "id": "density-2",
@@ -404,7 +404,7 @@
         {
           "id": "density-5",
           "type": "Text",
-          "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."
+          "text": "Entropy asks where to place the Gaussian and how large to make it to capture the most weighted area. Translating or dilating the surface leaves entropy unchanged. Each sheet counts, so a transverse double point gives a lower bound of two. The best center can lie far from the tip. We estimate $\\widehat\\lambda$ by trying finitely many centers and scales."
         },
         {
           "id": "density-6",
@@ -429,7 +429,7 @@
         {
           "id": "density-10",
           "type": "Text",
-          "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."
+          "text": "If the density ratio stays constant on an interval, the square vanishes and the surface shrinks self-similarly about the origin. A plot can look flat even when the ratio is changing slightly."
         },
         {
           "id": "density-11",
@@ -465,7 +465,7 @@
         {
           "id": "numerics-3",
           "type": "Text",
-          "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."
+          "text": "We start with a sphere, add 18 smooth bumps and dents, then stretch the three axes by different amounts. Each ray from the origin still meets the surface once. The mesh has 2,562 vertices and 5,120 triangles. At each step we update the cotangent stiffness matrix $S^k$ and the lumped mass matrix $M^k$, then solve the system by preconditioned conjugate gradients."
         },
         {
           "id": "numerics-4",
@@ -475,12 +475,12 @@
         {
           "id": "numerics-5",
           "type": "Text",
-          "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."
+          "text": "At vertex $j$ we use the area-weighted unit normal $\\nu_j$ and estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Each arrow shows the projection of $-H_j\\nu_j$ onto the screen. An arrow pointing straight at you can disappear even at high speed. Rotate the surface or click a point to check its speed. Teal means inward, orange means outward and white marks your selection. The sampled arrows follow the same mesh vertices. We skip hidden points and very short arrows. Mesh vertices can also drift tangentially."
         },
         {
           "id": "numerics-6",
           "type": "Text",
-          "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."
+          "text": "The camera stays at a fixed scale. We stop at $t=0.20$. The blow-up and entropy examples use other surfaces."
         },
         {
           "id": "numerics-7",
@@ -541,53 +541,81 @@
         {
           "id": "sources-1",
           "type": "Title",
-          "text": "Further reading"
+          "text": "References"
         },
         {
           "id": "sources-2",
           "type": "Heading",
-          "text": "From the equation to singularities"
+          "text": "The flow and its singularities"
         },
         {
           "id": "sources-3",
-          "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf",
+          "url": "https://arxiv.org/abs/1406.7765",
           "type": "Reference",
-          "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."
+          "text": "Lectures on mean curvature flow ↗\nR. Haslhofer · Lecture notes · arXiv:1406.7765 (2014)"
         },
         {
-          "id": "sources-4",
-          "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf",
+          "id": "tests-22",
           "type": "Reference",
-          "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."
+          "text": "Lectures on mean curvature flow of surfaces ↗\nR. Haslhofer · Lecture notes · arXiv:2105.10485 (revised 2024)",
+          "url": "https://arxiv.org/abs/2105.10485"
         },
         {
           "id": "sources-5",
-          "url": "https://annals.math.princeton.edu/2012/175-2/p07",
+          "url": "https://doi.org/10.4007/annals.2012.175.2.7",
           "type": "Reference",
-          "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."
+          "text": "Generic mean curvature flow I; generic singularities ↗\nT. H. Colding & W. P. Minicozzi II · Ann. of Math. 175 (2012), 755–833"
         },
         {
           "id": "sources-6",
           "type": "Heading",
-          "text": "From blow-ups to ancient solutions"
+          "text": "Curve shortening and ancient solutions"
         },
         {
           "id": "sources-7",
-          "url": "https://arxiv.org/abs/2106.09213",
+          "url": "https://doi.org/10.4310/jdg/1721071494",
           "type": "Reference",
-          "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."
+          "text": "The affine shape of a figure 8 under the curve shortening flow ↗\nM. P. Coiculescu & R. E. Schwartz · J. Differential Geom. 127 (2024), 945–968"
         },
         {
           "id": "sources-8",
-          "url": "https://arxiv.org/abs/0806.1757",
+          "url": "https://doi.org/10.4310/jdg/1279114297",
           "type": "Reference",
-          "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."
+          "text": "Classification of compact ancient solutions to the curve shortening flow ↗\nP. Daskalopoulos, R. Hamilton & N. Šešum · J. Differential Geom. 84 (2010), 455–464"
         },
         {
           "id": "sources-9",
-          "url": "https://arxiv.org/abs/1308.4095",
+          "url": "https://doi.org/10.4310/CAG.2016.v24.n3.a6",
           "type": "Reference",
-          "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."
+          "text": "Ancient solutions of the mean curvature flow ↗\nR. Haslhofer & O. Hershkovits · Comm. Anal. Geom. 24 (2016), 593–604"
+        },
+        {
+          "id": "soliton-heading",
+          "type": "Heading",
+          "text": "Translators and expanders"
+        },
+        {
+          "id": "tests-21",
+          "type": "Reference",
+          "text": "Stability of translating solutions to mean curvature flow ↗\nJ. Clutterbuck, O. C. Schnürer & F. Schulze · Calc. Var. Partial Differential Equations 29 (2007), 281–293",
+          "url": "https://doi.org/10.1007/s00526-006-0033-1"
+        },
+        {
+          "id": "soliton-note-22",
+          "type": "Reference",
+          "text": "Self-similarly expanding networks to curve shortening flow ↗\nO. C. Schnürer & F. Schulze · Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 6 (2007), 511–528",
+          "url": "https://doi.org/10.2422/2036-2145.2007.4.02"
+        },
+        {
+          "id": "numerics-heading",
+          "type": "Heading",
+          "text": "Numerical methods"
+        },
+        {
+          "id": "sources-4",
+          "url": "https://doi.org/10.1007/BF01385643",
+          "type": "Reference",
+          "text": "An algorithm for evolutionary surfaces ↗\nG. Dziuk · Numer. Math. 58 (1991), 603–611"
         }
       ]
     },
@@ -603,17 +631,17 @@
         {
           "id": "soliton-note-2",
           "type": "Text",
-          "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."
+          "text": "How far back does the solution exist? An ancient solution exists for all past time. How does it move? A soliton keeps its shape up to scaling and rigid motions. Shrinkers are ancient, translators exist for all time, and our expander starts at $t=0$ with a corner."
         },
         {
           "id": "soliton-note-3",
           "type": "Text",
-          "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."
+          "text": "Take a planar curve and extend it along a straight line. The surface $\\Gamma_t\\times\\mathbb R$ has one zero principal curvature, so its motion reduces to curve shortening. In 3D we show a finite strip. Each plot uses equal spacing on its two axes, though the two plots may use different scales."
         },
         {
           "id": "soliton-note-4",
           "type": "Heading",
-          "text": "Three ways to freeze the motion"
+          "text": "How to make a soliton stand still"
         },
         {
           "id": "soliton-note-5",
@@ -694,24 +722,6 @@
           "id": "soliton-note-20",
           "type": "Prompt",
           "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"
-        },
-        {
-          "id": "soliton-note-21",
-          "type": "Reference",
-          "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.",
-          "url": "https://arxiv.org/abs/0806.1757"
-        },
-        {
-          "id": "soliton-note-22",
-          "type": "Reference",
-          "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.",
-          "url": "https://arxiv.org/abs/math/0702698"
-        },
-        {
-          "id": "soliton-note-23",
-          "type": "Reference",
-          "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.",
-          "url": "https://arxiv.org/abs/2106.09213"
         }
       ]
     },
@@ -747,7 +757,7 @@
         {
           "id": "tests-6",
           "type": "Heading",
-          "text": "A conditional extrapolation"
+          "text": "Estimating the singular time"
         },
         {
           "id": "tests-7",
@@ -757,7 +767,7 @@
         {
           "id": "tests-8",
           "type": "Remark",
-          "text": "This estimator assumes nearly linear decay of $Q^{-2}$, so it can mask faster growth. The band measures sensitivity to the fitting window only. We omit the estimate for weak growth, low resolution or unstable fits. Neither the fit nor a finite graph establishes a singularity type."
+          "text": "The fit assumes that $Q^{-2}$ is nearly linear. Faster growth can be hard to spot. The band shows how much the answer changes when we change the fitting window. We leave the estimate blank if the growth is weak, the mesh is too coarse or the fits disagree. A finite run cannot settle the singularity type."
         },
         {
           "id": "tests-9",
@@ -817,19 +827,7 @@
         {
           "id": "tests-20",
           "type": "Prompt",
-          "text": "A small section gap can miss an extra sheet. A small equation defect can hold for different solutions. Does the same velocity still work at $s=-4,-1,0$ after refining the mesh?"
-        },
-        {
-          "id": "tests-21",
-          "type": "Reference",
-          "text": "J. Clutterbuck, O. C. Schnürer & F. Schulze · Stability of translating solutions to mean curvature flow\nSection 2 derives the radial ODE.",
-          "url": "https://arxiv.org/abs/math/0509372"
-        },
-        {
-          "id": "tests-22",
-          "type": "Reference",
-          "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.",
-          "url": "https://arxiv.org/abs/2105.10485"
+          "text": "A close match in one slice can hide another sheet. Different solutions can also have small equation errors. Try a finer mesh. Does the same velocity still work at $s=-4,-1,0$?"
         }
       ]
     }
@@ -847,27 +845,27 @@
         {
           "id": "bubble-1",
           "type": "Title",
-          "text": "What can a first zoom miss?"
+          "text": "What can we miss on the first blow-up?"
         },
         {
           "id": "bubble-2",
           "type": "Text",
-          "text": "For immersed surfaces, a first magnification can miss curvature concentrated at smaller scales. Buzano and Nguyen show that when such concentration occurs at a point of spatial density two in $\\mathbb R^3$, the minimal surfaces seen at finer scales are catenoids."
+          "text": "At a singularity of an immersed surface, curvature can concentrate on a scale too small to see in the tangent flow. Buzano and Nguyen show that in $\\mathbb R^3$, at a point of spatial density two where this happens, the minimal surfaces that appear on finer scales are catenoids."
         },
         {
           "id": "bubble-3",
           "type": "Heading",
-          "text": "Why it matters"
+          "text": "Why zoom in again?"
         },
         {
           "id": "bubble-4",
           "type": "Text",
-          "text": "A catenoid looks like two flaring ends joined by a narrow waist. This conclusion requires curvature concentration. An ordinary crossing alone does not imply a catenoid."
+          "text": "The second zoom can reveal a narrow waist joining two flaring ends. A crossing by itself is not enough. Curvature has to concentrate there."
         },
         {
           "id": "bubble-5",
           "type": "Reference",
-          "text": "Reto Buzano & Huy The Nguyen ↗\nSingularities in Mean Curvature Flow of Immersed Surfaces",
+          "text": "Reto Buzano & Huy The Nguyen ↗\nSingularities in Mean Curvature Flow of Immersed Surfaces · arXiv:2612.28756",
           "url": "https://arxiv.org/abs/2612.28756"
         }
       ]
@@ -884,27 +882,27 @@
         {
           "id": "finite-1",
           "type": "Title",
-          "text": "Can the flow have infinitely many singular events?"
+          "text": "Can there be infinitely many singularities?"
         },
         {
           "id": "finite-2",
           "type": "Text",
-          "text": "For a generic smooth closed embedded starting surface in $\\mathbb R^3$, the authors prove that the flow encounters only finitely many singular points in space and time."
+          "text": "For a generic smooth, closed, embedded initial surface in $\\mathbb R^3$, only finitely many spacetime points are singular."
         },
         {
           "id": "finite-3",
           "type": "Heading",
-          "text": "Why it matters"
+          "text": "What does this tell us about the whole flow?"
         },
         {
           "id": "finite-4",
           "type": "Text",
-          "text": "A shrinking sphere or a pinching neck describes what happens locally. This result also controls how many events occur over the whole flow. The genericity assumption matters. Special starting shapes can behave differently."
+          "text": "A shrinking sphere or a pinching neck describes one event. This theorem tells us there are only finitely many events to count. The assumption that the starting surface is generic is essential."
         },
         {
           "id": "finite-5",
           "type": "Reference",
-          "text": "J. M. Daniels-Holgate, Or Hershkovits & Gábor Székelyhidi ↗\nGeneric mean curvature flow has finitely many singularities",
+          "text": "J. M. Daniels-Holgate, Or Hershkovits & Gábor Székelyhidi ↗\nGeneric mean curvature flow has finitely many singularities · arXiv:2610.12763",
           "url": "https://arxiv.org/abs/2610.12763"
         }
       ]
@@ -916,32 +914,32 @@
         {
           "id": "one-0",
           "type": "Caption",
-          "text": "04 Dec 2023 · arXiv milestone"
+          "text": "12 Nov 2024 · arXiv preprint"
         },
         {
           "id": "one-1",
           "type": "Title",
-          "text": "Can several sheets merge into one in a blow-up?"
+          "text": "Can a blow-up count the same sheet twice?"
         },
         {
           "id": "one-2",
           "type": "Text",
-          "text": "For mean curvature flow starting from a smooth closed embedded surface in $\\mathbb R^3$, Bamler and Kleiner prove that blow-up limits have multiplicity one."
+          "text": "Start with a smooth, closed, embedded surface in $\\mathbb R^3$. Bamler and Kleiner proved that every tangent flow has multiplicity one."
         },
         {
           "id": "one-3",
           "type": "Heading",
-          "text": "Why it matters"
+          "text": "Why count sheets?"
         },
         {
           "id": "one-4",
           "type": "Text",
-          "text": "Two sheets approaching the same surface can look like one in a picture. Multiplicity keeps track of how many sheets are present. The starting surface here has no self-intersections."
+          "text": "Two sheets can approach the same limit and look like a single sheet in a picture. Multiplicity records that distinction. The theorem rules out this kind of stacking for embedded initial surfaces."
         },
         {
           "id": "one-5",
           "type": "Reference",
-          "text": "Richard H. Bamler & Bruce Kleiner ↗\nOn the Multiplicity One Conjecture for Mean Curvature Flows of surfaces",
+          "text": "Richard H. Bamler & Bruce Kleiner ↗\nOn the Multiplicity One Conjecture for Mean Curvature Flows of surfaces · arXiv:2312.02106",
           "url": "https://arxiv.org/abs/2312.02106"
         }
       ]

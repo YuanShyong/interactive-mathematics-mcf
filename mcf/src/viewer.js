@@ -383,7 +383,7 @@ function describeRun(){let n=run.n;
   $('scaleName').innerHTML=m.exact?tr("Base time <i>tᵢ</i>"):tr("Base scale <i>Qᵢ</i>");
 }
 
-let result=null,idx=0,yaw=-.53,pitch=.15,wire=false,selection=0,gesture=null,playId=null,frameStart=0,playFrom=0,hit,meshBusy=false;
+let result=null,idx=0,yaw=-.53,pitch=.15,vectors=false,selection=0,gesture=null,playId=null,frameStart=0,playFrom=0,hit,meshBusy=false;
 const globe=$('globe'), layer=document.createElement('canvas'),brush=layer.getContext('2d');
 let zbuffer,idbuffer,rect,xyz,visual,light,color,surfaceImage;
 function drawMesh(){
@@ -392,7 +392,7 @@ function drawMesh(){
  let C=canvas('globe');if(!C)return;
  let {c,w,h}=C;
  const quality=Math.min(2,1250/w,950/h),W=Math.round(w*quality),B=Math.round(h*quality);
- const size=W*B,sc=Math.min(W/3.73,B/3.11),cx=W*.5,cy=B*.53;
+ const size=W*B,sc=Math.min(W/3.47,B/3.47),cx=W*.5,cy=B*.5;
  if(!zbuffer||W!==layer.width||B!==layer.height){
    layer.width=W;layer.height=B;surfaceImage=brush.createImageData(W,B);
    zbuffer=new Float32Array(size);idbuffer=new Int32Array(size);
@@ -426,7 +426,6 @@ function drawMesh(){
     let lo=Math.max(0,Math.ceil(Math.min(x,xx,u))),hi=Math.min(W-1,Math.floor(Math.max(x,xx,u)));
     let bottom=Math.max(0,Math.ceil(Math.min(y,yy,v))),top=Math.min(B-1,Math.floor(Math.max(y,yy,v)));
     let iz=1/det,dx=e*iz,dy=-b*iz;
-    let lineFactor=Math.min(1,quality*.45*Math.max(Math.hypot(a,b),Math.hypot(d,e),Math.hypot(d-a,e-b))/Math.abs(det));
     for(let Y=bottom;Y<=top;Y++){
       let m1=((lo-x)*e-(Y-y)*d)*iz,m2=(a*(Y-y)-b*(lo-x))*iz,q=Y*W+lo;
       for(let X=lo;X<=hi;X++,m1+=dx,m2+=dy,q++){
@@ -435,8 +434,7 @@ function drawMesh(){
         let z=m0*xyz[i+2]+m1*xyz[j+2]+m2*xyz[l+2];
         if(z<=zbuffer[q])continue;
         zbuffer[q]=z;idbuffer[q]=(m0>=m1&&m0>=m2?i:m1>=m2?j:l)/3;
-        let f=wire&&Math.min(m0,m1,m2)<lineFactor?.54:1;
-        for(let r=0;r<3;r++)pix[4*q+r]=(m0*color[i+r]+m1*color[j+r]+m2*color[l+r])*f;
+        for(let r=0;r<3;r++)pix[4*q+r]=(m0*color[i+r]+m1*color[j+r]+m2*color[l+r]);
         pix[4*q+3]=255;
       }
     }
@@ -444,32 +442,40 @@ function drawMesh(){
  brush.putImageData(surfaceImage,0,0);
  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(layer,0,0,w,h);
  hit=(x,y)=>idbuffer[Math.round(y*B/h)*W+Math.round(x*W/w)];
- let p=3*selection,X=xyz[p]*w/W,Y=xyz[p+1]*h/B;
- let q=Math.round(xyz[p+1])*W+Math.round(xyz[p]),front=visual[p+2]>0&&xyz[p+2]>zbuffer[q]-.035;
- let fx=visual[p]*H[selection]*.068*sc*w/W,fy=-visual[p+1]*H[selection]*.068*sc*h/B;
- let len=Math.hypot(fx,fy),angle=Math.atan2(fy,fx);
- c.save();
- if(front){
-  c.shadowColor='#012130b0';c.shadowBlur=4;
-  if(len>5){
-    let x=X+fx,y=Y+fy;
-    line(c,X,Y,x,y,'#113c45',5);line(c,X,Y,x,y,'#fff',2.3);
-    for(let side of [-1,1])line(c,x,y,x-8*Math.cos(angle+side*.55),y-8*Math.sin(angle+side*.55),'white',2.4);
+ // H in the kernel is the signed normal speed, i.e. minus the scalar
+ // curvature in the notes. Rotate the full vector before projecting it.
+ function arrow(j,selected=false){
+  const p=3*j,X=xyz[p]*w/W,Y=xyz[p+1]*h/B;
+  const q=Math.round(xyz[p+1])*W+Math.round(xyz[p]);
+  if(visual[p+2]<=0 || xyz[p+2]<zbuffer[q]-.032)return false;
+  const dx=visual[p]*H[j]*.048*sc*w/W,dy=-visual[p+1]*H[j]*.048*sc*h/B;
+  const len=Math.hypot(dx,dy),tip=Math.min(len*.43,selected?8:5.2);
+  if(len>(selected?3:5)){
+   const ink=selected?'#fff':H[j]>0?'#ffbc63':'#a5fff6';
+   c.save();c.translate(X,Y);c.rotate(Math.atan2(dy,dx));
+   c.lineCap='round';c.lineJoin='round';
+   c.beginPath();c.moveTo(0,0);c.lineTo(len,0);
+   c.moveTo(len-tip,-.6*tip);c.lineTo(len,0);c.lineTo(len-tip,.6*tip);
+   c.lineWidth=selected?5:3.7;c.strokeStyle='#092431e8';c.stroke();
+   c.lineWidth=selected?2.35:1.65;c.strokeStyle=ink;c.stroke();c.restore();
   }
-  dot(c,X,Y,5,'#092d3a','white');
- }else{dot(c,X,Y,4.5,'#142e3c88','#e0f5f0aa');}
- c.restore();
+  if(selected)dot(c,X,Y,4.5,'#092d3a','white');
+  return true
+ }
+ // The first 162 vertex IDs form a stable coarse icosphere sample.
+ if(vectors)for(let j=0;j<Math.min(162,n);j++)if(j!==selection)arrow(j);
+ const front=arrow(selection,true);
  let r=H[selection],col=r>0?'#ab4e26':'#006e65';
  put('pointH',(-r).toFixed(3));
- put('tourPoint','Selected point · '+(Math.abs(r)<.0005?'nearly stationary':r>0?'moving outward':'moving inward')+(front?'':' · hidden'));
+ put('tourPoint','Speed '+Math.abs(r).toFixed(2)+' · '+(Math.abs(r)<.0005?'nearly stationary':r>0?'moving outward':'moving inward')+(front?'':' · hidden'));
  put('pointDirection',(Math.abs(r)<.0005?'Nearly stationary':r>0?'Outward':'Inward')+(front?'':' · hidden'));
  $('pointDirection').style.color=col;
 }
 function plotArea(){
  let G=canvas('areaPlot');if(!G||!result)return;
  let {w,h,c}=G,F=result.frames;
- let X=i=>30+i*(w-42)/(F.length-1),Y=v=>9+(18-v)*(h-33)/18;
- for(let v of [0,6,12,18]){label(c,String(v),21,Y(v),'#5e747d','right');line(c,X(0),Y(v),X(200),Y(v),'#dee7e6');}
+ let X=i=>30+i*(w-42)/(F.length-1),Y=v=>9+(20-v)*(h-33)/20;
+ for(let v of [0,5,10,15,20]){label(c,String(v),21,Y(v),'#5e747d','right');line(c,X(0),Y(v),X(200),Y(v),'#dee7e6');}
  for(let i of [0,50,100,150,200])label(c,i?(i/1000).toFixed(2):'0',X(i),h-8,'#5e747d',i===200?'right':'center');
  label(c,'t',w-1,h-8,'#486568','right');
  c.beginPath();for(let i=0;i<=200;i++)c.lineTo(X(i),Y(F[i].area));c.lineWidth=1.6;c.strokeStyle='#87ada5';c.setLineDash([4,5]);c.stroke();c.setLineDash([]);
@@ -507,7 +513,12 @@ function startLecture(){
 }
 $('goMesh').onclick=startLecture;$('meshTime').oninput=()=>seek(+$('meshTime').value);$('rewind').onclick=()=>seek(0);
 $('areaPlot').onclick=e=>seek((e.offsetX-30)*200/($('areaPlot').clientWidth-42));
-$('meshLines').onclick=()=>{wire=!wire;$('meshLines').setAttribute('aria-pressed',wire);drawMesh();};
+function showVectors(on){
+ vectors=on;$('fieldToggle').setAttribute('aria-pressed',on);
+ document.querySelector('.legend3 .gesture').textContent=on?'Arrows show velocity in the view plane':'Drag to rotate · Click a point to see its speed';
+ drawMesh()
+}
+$('fieldToggle').onclick=()=>showVectors(!vectors);
 $('resetView').onclick=()=>{yaw=-.53;pitch=.15;if(result)selection=result.startPoint;drawMesh();};
 globe.onpointerdown=e=>{if(!result)return;gesture=[e.clientX,e.clientY,yaw,pitch,false];globe.setPointerCapture(e.pointerId);};
 globe.onpointermove=e=>{if(!gesture)return;let dx=e.clientX-gesture[0],dy=e.clientY-gesture[1];if(Math.hypot(dx,dy)>3)gesture[4]=true;if(!gesture[4])return;yaw=gesture[2]+dx*.009;pitch=clamp(gesture[3]+dy*.009,-1.56,1.56);drawMesh();};
@@ -542,22 +553,26 @@ $('introNav').onclick=()=>switchDemo(false);$('researchNav').onclick=()=>switchD
 function selectPage(i,reset=true){
  let pages=document.querySelectorAll('#pages article'),tabs=document.querySelectorAll('.notebar button');
  page=clamp(i,0,pages.length-1);
- pages.forEach((el,k)=>el.hidden=k!==page);
- tabs.forEach((el,k)=>el.setAttribute('aria-pressed',k===page));
- $('prevNote').disabled=page===0;$('nextNote').disabled=page===pages.length-1;
- put('methodCount',(page+1)+' / '+pages.length);
+ const position=[...tabs].findIndex(el=>+el.dataset.index===page);
+ pages.forEach((el,k)=>el.hidden=k!==position);
+ tabs.forEach((el,k)=>el.setAttribute('aria-pressed',k===position));
+ $('prevNote').disabled=position===0;$('nextNote').disabled=position===pages.length-1;
+ put('methodCount',(position+1)+' / '+pages.length);
  if(reset)$('pages').scrollTop=0;
- let bar=tabs[page].parentElement;bar.scrollLeft=tabs[page].offsetLeft-bar.offsetLeft-(bar.clientWidth-tabs[page].offsetWidth)/2;
+ let tab=tabs[position],bar=tab.parentElement;bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2;
 }
 function openNotes(i){modal('methods');selectPage(i);}
-document.querySelectorAll('.notebar button').forEach((b,i)=>b.onclick=()=>selectPage(i));
-$('prevNote').onclick=()=>selectPage(page-1);$('nextNote').onclick=()=>selectPage(page+1);
+function stepPage(d){
+ const b=document.querySelector('.notebar button[aria-pressed=true]');
+ (d>0?b?.nextElementSibling:b?.previousElementSibling)?.click()
+}
+$('prevNote').onclick=()=>stepPage(-1);$('nextNote').onclick=()=>stepPage(1);
 $('velNotes').onclick=()=>openNotes(0);$('areaNotes').onclick=()=>openNotes(1);
 document.addEventListener('keydown',e=>{
  if($('quantity').open||$('studio').open||$('draft').open)return;
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if($('methods').open){
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPage(page+(e.key==='ArrowRight'?1:-1));}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepPage(e.key==='ArrowRight'?1:-1);}
   return;
  }
  if($('editor').open||!$('busy').hidden||e.target.tagName==='SELECT')return;

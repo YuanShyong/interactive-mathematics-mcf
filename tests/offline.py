@@ -22,6 +22,47 @@ def check(browser, destination):
         page.wait_for_function("key => m.id === key && $('busy').hidden", arg=key)
 
     assert page.is_visible("#motionText")
+    page.wait_for_selector("#goMesh:enabled")
+    assert not page.locator("#meshLines").count()
+    globe = page.locator("#globe")
+    old = globe.evaluate('node=>node.toDataURL()')
+    click("#fieldToggle")
+    assert evaluate("vectors && $('fieldToggle').getAttribute('aria-pressed')==='true'")
+    assert old != globe.evaluate('node=>node.toDataURL()')
+    assert evaluate("result.frames[0].H.some(x=>x>0) && result.frames[0].H.some(x=>x<0)")
+    click("#goMesh")
+    page.wait_for_function("idx>2")
+    click("#goMesh")
+    assert evaluate("idx>2 && vectors")
+    page.locator("#meshTime").fill("120")
+    assert evaluate("idx===120 && result.frames[idx].area<result.area0")
+    box = globe.bounding_box()
+    x,y = box['x'] + box['width']/2, box['y'] + box['height']/2
+    page.mouse.move(x,y)
+    page.mouse.down()
+    page.mouse.move(x+70,y+24,steps=4)
+    page.mouse.up()
+    assert evaluate("vectors && yaw>0")
+    click("#resetView")
+    click("#rewind")
+    assert globe.evaluate('node=>node.toDataURL()') != old
+    click("#fieldToggle")
+    assert evaluate('!vectors && idx===0 && selection===result.startPoint && yaw===-.53 && pitch===.15')
+    assert globe.evaluate('node=>node.toDataURL()') == old
+    click("#help")
+    assert page.locator(".notebar button").last.inner_text() == "References"
+    page.locator(".notebar button").last.click()
+    links = page.locator(".bibliography a").evaluate_all("links=>links.map(a=>a.href)")
+    assert len(set(links))==len(links)==12
+    assert sum(url.startswith("https://doi.org/") for url in links)==7
+    assert sum(url.startswith("https://arxiv.org/abs/") for url in links)==5
+    assert page.is_disabled("#nextNote")
+    page.keyboard.press("ArrowLeft")
+    assert evaluate("page===7")
+    click("#nextNote")
+    assert page.is_visible("article.bibliography")
+    assert evaluate("!document.querySelector('.texError')")
+    page.keyboard.press("Escape")
     page.keyboard.press("PageDown")
     click("#tube")
     click("#runExact")
@@ -122,7 +163,7 @@ def check(browser, destination):
     page.wait_for_function("m.id === 'custom'")
     assert evaluate("!rateRun.exact && Math.abs(rateRun.T - .5) < .0001")
     assert not errors, errors
-    print("PASS offline Chromium, both playback modes, notes, all models, refinement and saved view")
+    print("PASS offline Chromium, vector field, bibliography, both playback modes, notes, all models, refinement and saved view")
 
 
 with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory:

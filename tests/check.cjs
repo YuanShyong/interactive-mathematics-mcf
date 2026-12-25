@@ -30,7 +30,7 @@ function load(s,prior){
  assert.equal(data.pages.at(-1).blocks[1].type,'Equation');
  const stored=[win.localStorage.key(0),win.localStorage.getItem(win.localStorage.key(0))];
  click('saveHTML');assert.equal($('editErr').textContent,'');let out=await blobs.at(-1).text();assert.ok(out.startsWith('<!DOCTYPE html>'));
- click('presentNow');assert.equal(d.title,'A shrinking sphere');assert.ok($('methods').open);assert.ok(d.querySelector('article:last-child .katex'));
+ click('presentNow');assert.equal(d.title,'A shrinking sphere');assert.ok($('methods').open);assert.ok(d.querySelector('#pages article:not([hidden]) .katex'));assert.equal(d.querySelector('.notebar button:last-child').textContent,'References');assert.equal($('chapters').lastElementChild.textContent,'References');
  assert.deepEqual(issues,[]);win.close();
  let fresh=load(out);assert.equal(fresh.d.title,'A shrinking sphere');assert.equal(fresh.$('model').options.length,6);
  fresh.click('editTalk');fresh.click('saveHTML');assert.equal((await fresh.blobs.at(-1).text()).length,out.length);
@@ -38,9 +38,9 @@ function load(s,prior){
  const w=fresh.win;
  w.eval("meshFlow=()=>({frames:Array.from({length:201},(_,i)=>({H:[1],t:i/1000,area:16-i/20})),area0:16})");
  await new Promise(r=>setTimeout(r,90));
- fresh.write(45,'meshTime');fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');
+ fresh.click('fieldToggle');fresh.write(45,'meshTime');fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');
  assert.equal(fresh.$('marks').options.length,2);
- fresh.click('rewind');fresh.$('marks').value='0';fresh.$('marks').onchange();assert.equal(fresh.$('meshTime').value,'45');
+ fresh.click('rewind');fresh.click('fieldToggle');fresh.$('marks').value='0';fresh.$('marks').onchange();assert.equal(fresh.$('meshTime').value,'45');assert.equal(fresh.$('fieldToggle').getAttribute('aria-pressed'),'true');
  w.eval("switchDemo(false);init('oval');switchDemo(true);mode(true);setTime(-4)");
  fresh.click('editTalk');fresh.click('newShot');fresh.click('presentNow');assert.equal(fresh.$('marks').options.length,3);
  fresh.click('introNav');fresh.$('marks').value='1';fresh.$('marks').onchange();assert.equal(fresh.$('space').getAttribute('aria-pressed'),'true');assert.equal(fresh.$('time').getAttribute('aria-valuetext'),'-4');

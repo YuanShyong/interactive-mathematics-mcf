@@ -196,10 +196,10 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 <div class="lecture">
 <section class="panel meshPanel">
 <div class="meshDark">
-<div class="row between"><h2 data-slot="surface"></h2><div class="row mini"><button id="meshLines" aria-pressed="false">Mesh</button><button id="resetView">Reset view</button></div></div>
+<div class="row between meshHead"><h2 data-slot="surface"></h2><div class="row mini"><button id="fieldToggle" title="Show or hide the mean curvature vector field" aria-pressed="false" aria-controls="globe">Curvature vectors</button><button id="resetView">Reset view</button></div></div>
 <div class="stage"><canvas id="globe" role="img" aria-label="Rotate the irregular surface or select a point to inspect its velocity"></canvas>
 <div id="meshLoading" role="status"><div class="spin"></div> <span id="solveTxt">Computing the flow…</span></div></div>
-<div class="legend3"><span><i class="dot" style="background:#6ddfd4"></i>Inward</span><span><i class="dot" style="background:#ffab74"></i>Outward</span><span class="gesture">Drag to rotate · Click to inspect velocity</span></div>
+<div class="legend3"><span><i class="dot" style="background:#6ddfd4"></i>Inward</span><span><i class="dot" style="background:#ffab74"></i>Outward</span><span class="gesture">Drag to rotate · Click a point to see its speed</span></div>
 </div>
 <div class="time meshTime">
 <div class="row between"><div class="row"><button id="goMesh" class="solid" disabled>▶ Play</button><button id="rewind">↺ Restart</button></div><output id="meshT">t = 0.000</output></div>

@@ -1,5 +1,6 @@
 const lectureAdapter={
- corePages:8,
+ corePages:8,bibliography:'page-sources',
+ draftKeys:{'math-talk:mcf:4082051461':['math-talk:mcf:4116250525','math-talk:mcf:2966273103','math-talk:mcf:1649979805']},
  results:{
   paint:tour.updateNews,index:tour.story,visible:()=>tour.guided()&&tour.index()===3,
   show:j=>tour.go(3,j),
@@ -53,7 +54,7 @@ const lectureAdapter={
  capture(){
   if(tour.inTalk()&&tour.index()!==2)return tour.capture();
   if(familyView.visible())return {...familyView.capture(),guided:tour.guided()};
-  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',guided:tour.guided(),idx,selection,yaw,pitch,wire}}
+  if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',guided:tour.guided(),idx,selection,yaw,pitch,vectors}}
   if(!a||!$('busy').hidden)throw Error('Wait until the flow is ready.');
   return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open,ref:$('reference').value,laws:$('lawPanel').open,rates:$('ratePanel').open}
  },
@@ -62,7 +63,7 @@ const lectureAdapter={
   if(v.kind==='family')return familyView.valid(v);
   let finite=(...args)=>args.every(x=>Number.isFinite(x)&&Math.abs(x)<1e12);
   let between=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
-  if(v.kind==='mesh')return between(v.idx,201)&&between(v.selection,2562)&&finite(v.yaw,v.pitch)&&typeof v.wire==='boolean';
+  if(v.kind==='mesh')return between(v.idx,201)&&between(v.selection,2562)&&finite(v.yaw,v.pitch)&&typeof (v.vectors??v.wire)==='boolean';
   if(v.kind!=='profile'||!['rot','multi','torus','eight','circle','oval','custom'].includes(v.model)||!between(v.anchor,40)||!finite(v.s,v.ang,v.tilt)||v.s>0||typeof v.space!=='boolean'||typeof v.backward!=='boolean')return false;
   if(v.ref!==undefined&&(typeof v.ref!=='string'||!Object.hasOwn(Diagnostics.labels,v.ref)))return false;
   if([v.laws,v.rates].some(x=>x!==undefined&&typeof x!=='boolean'))return false;
@@ -80,7 +81,7 @@ const lectureAdapter={
   familyView.hide();
   if(v.kind==='mesh'){
    if(!result)return alert('Mesh is loading. Please select this view again in a moment.');
-   switchDemo(false);({yaw,pitch,selection,wire}=v);$('meshLines').setAttribute('aria-pressed',wire);seek(v.idx);return
+   switchDemo(false);({yaw,pitch,selection}=v);showVectors(v.vectors===true);seek(v.idx);return
   }
   const replay=()=>{if(!list[v.anchor])return alert('This scale is unavailable.');$('reference').value=v.ref??defaultReference();
    $('lawPanel').open=!!v.laws;$('ratePanel').open=!!v.rates;

@@ -37,6 +37,7 @@ function render(b,preview=false){
    n.className='prose';
    if(t==='Prompt')n.classList.add('prompt');
    if(t==='Reference'){
+    n.classList.add('citation');
     let [label,...lines]=b.text.split('\n'),link=E('a',label);
     if(b.url){let url=new URL(b.url);if(url.protocol!=='https:')throw Error('Use an https link.');if(!preview){link.href=url.href;link.target='_blank';link.rel='noopener noreferrer'}}
     n.append(link,E('br'));inline(n,lines.join('\n'))
@@ -58,8 +59,23 @@ function paint(){
  let tabs=document.querySelector('.notebar'),pages=el('pages');tabs.replaceChildren();pages.replaceChildren();
  doc.pages.forEach((p,i)=>{
   let button=E('button',p.title||'Untitled'),article=E('article');button.onclick=()=>selectPage(i);
+  button.dataset.index=article.dataset.index=i;
   tabs.append(button);article.hidden=true;for(let b of p.blocks)article.append(render(b));pages.append(article)
  });
+ // Keep the saved chapter indices stable for old talks and cross-links.
+ const ref=doc.pages.findIndex(p=>p.id===host.bibliography);
+ if(ref>=0){
+  const bibliography=pages.children[ref];
+  bibliography.className='bibliography';tabs.append(tabs.children[ref]);pages.append(bibliography);
+  const urls=new Set(doc.pages[ref].blocks.map(b=>b.url).filter(Boolean));
+  let heading=false;
+  (doc.results||[]).forEach((result,i)=>result.blocks.forEach((block,j)=>{
+   if(block.type!=='Reference'||!block.url||urls.has(block.url))return;
+   if(!heading){bibliography.append(E('h4','Papers from Results'));heading=true}
+   urls.add(block.url);
+   const item=render(block);item.dataset.result=i;item.dataset.block=j;bibliography.append(item)
+  }))
+ }
  host.results?.paint(doc.results,render);
  buttons.replaceChildren(new Option('Saved views',''));buttons.hidden=!doc.views.length;
  doc.views.forEach((v,i)=>buttons.add(new Option(v.name,i)));
@@ -101,6 +117,8 @@ function nav(){
   let b=E('button',v.title||'Untitled');b.setAttribute('aria-current',section===i);b.onclick=()=>go(i);
   el(i<count?'fixedList':i<resultStart()?'chapters':'resultList').append(b)
  });
+ const ref=doc.pages.findIndex(p=>p.id===host.bibliography);
+ if(ref>=0)el('chapters').append(el('chapters').children[ref]);
  doc.views.forEach((v,i)=>{
   let r=E('div'),b=E('button',v.name),x=E('button','×');r.className='shot';x.title='Remove view';
   b.onclick=()=>{if(valid()){paint();studio.close();host.restore(v)}};
@@ -181,7 +199,15 @@ if(host.results){
 }
 el('editTalk').onclick=()=>{if(host.results?.visible()&&doc.results.length)openResult();else start(host.active())};
 el('editPage').onclick=()=>start(count+page);
-el('pages').ondblclick=e=>{if(e.target.closest('a'))return;let a=e.target.closest('article');if(a)start(count+page,[...a.children].findIndex(n=>n.contains(e.target)))};
+el('pages').ondblclick=e=>{
+ if(e.target.closest('a'))return;
+ const a=e.target.closest('article'),r=e.target.closest('[data-result]');
+ if(r){start(resultStart()+Number(r.dataset.result),Number(r.dataset.block));return}
+ if(a){
+  const j=[...a.children].findIndex(n=>n.contains(e.target));
+  if(j>=0&&j<doc.pages[page].blocks.length)start(count+page,j)
+ }
+};
 for(let node of [...document.querySelectorAll('[data-slot]'),el('question')])node.ondblclick=()=>{
  let id=node.dataset.slot||'q-'+m.id,i=host.groups.findIndex(g=>g.ids.includes(id));if(i>=0)start(i,host.groups[i].ids.indexOf(id))
 };
@@ -216,6 +242,12 @@ try{
   for(const earlier of [host.priorDraft(base)].flat()){
    old=JSON.parse(localStorage.getItem(draftKey(earlier)));
    if(old)break
+  }
+  if(!old&&host.draftKeys?.[key]){
+   for(const k of host.draftKeys[key]){
+    old=JSON.parse(localStorage.getItem(k));
+    if(old)break
+   }
   }
   if(old?.doc)host.upgrade?.(old.doc,base)
  }

@@ -85,3 +85,12 @@ body.guided{background:#f6f8f6}
  #story .cite{margin-top:15px;padding-top:11px}
  #tourNav button{padding:11px 0}
 }
+.guided #intro .stage{flex:none;height:clamp(275px,43vh,580px)}
+.meshHead{flex-wrap:wrap}
+.meshHead .mini{flex-wrap:wrap}
+#pages .bibliography .citation{margin:0;padding:12px 0;border-bottom:1px solid #e0eae7;font-size:14px;line-height:1.5;color:#48616a}
+#pages .bibliography .citation a{font-size:16px;font-weight:550;color:#00665d;text-underline-offset:3px}
+#pages .bibliography h4{margin:20px 0 0;font:600 13px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#267269}
+#pages .bibliography h3{margin:0}
+#pages .bibliography h3+h4{margin-top:14px}
+@media(max-width:660px){.guided #intro .stage{height:275px}.meshHead{gap:8px}.meshDark .gesture{margin-left:0}.meshHead h2{font-size:17px}}

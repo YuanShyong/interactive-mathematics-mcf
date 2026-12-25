@@ -12,6 +12,10 @@ In **Results**, select **Edit result** or choose **Edit talk → New result**. G
 
 Schema 4 stores these entries separately in `results`. Importing a version 1–3 backup adds the new introductory text and starter results while retaining earlier notes.
 
+**Curvature vectors** in Motion displays the projected normal velocity at a subset of mesh vertices. Click a point for its speed in three dimensions. A short arrow can mean the point is moving almost straight toward you. The initial radial graph has 18 bumps and dents. The earlier mesh toggle has been retired.
+
+**Methods & limits → References** always comes last, including after adding a chapter. It groups the reading list by topic and includes links from Results automatically. Edit a result to update its citation. The supplied links were checked on 26 December 2026. They use journal DOIs where available and unversioned arXiv links for preprints and lecture notes.
+
 ### Editing a talk
 
 1. Select **Edit talk**. In **Methods & limits**, select **Edit page** to start at the current chapter. Double-click a note or a fixed title to edit it directly.
