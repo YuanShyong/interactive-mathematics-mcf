@@ -1,0 +1,104 @@
+"""Optional Playwright smoke test. Run from the project root after building."""
+from pathlib import Path
+import json
+import os
+import tempfile
+
+from playwright.sync_api import sync_playwright
+
+
+def check(browser, destination):
+    page = browser.new_page(viewport={"width": 1366, "height": 810})
+    page.context.set_offline(True)
+    page.set_default_timeout(75000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("dialog", lambda dialog: dialog.accept("Comparison"))
+    page.goto(Path("mcf/index.html").resolve().as_uri())
+    click, evaluate = page.click, page.evaluate
+
+    def change(key):
+        page.select_option("#model", key)
+        page.wait_for_function("key => m.id === key && $('busy').hidden", arg=key)
+
+    click("#researchNav")
+    page.wait_for_function("!!$('baseQ').textContent")
+    click("#cycle")
+    page.wait_for_function("a.i === 1")
+    assert evaluate("s === -1 && cycleId !== null")
+    click("#play")
+    page.wait_for_function("playing && s > -1")
+    assert evaluate("cycleId === null")
+    click("#play")
+    click('[data-s="-1"]')
+    click("#howto")
+    assert page.locator("#qLaw .katex").count()
+    page.keyboard.press("Escape")
+    for panel in ["lawPanel", "ratePanel", "analysisPanel"]:
+        click("#" + panel + " summary")
+    click("#growthNotes")
+    assert evaluate("page === 7 && !document.querySelector('.texError')")
+    page.keyboard.press("Escape")
+    click("#lawNotes")
+    page.keyboard.press("Escape")
+    page.wait_for_function("series.every(Boolean)")
+    assert evaluate("rateRun.T > run.frames.at(-1).t && !rateRun.exact")
+    for name in ["none", "sphere", "grim", "cylinder", "bowl"]:
+        page.select_option("#reference", name)
+        assert evaluate("localTest.key") == name
+        assert evaluate("localTest.r.fit >= 0")
+    click("#space")
+    assert not page.is_visible("#refBox")
+    click("#back")
+    click("#sec")
+    click("#editTalk")
+    click("#newShot")
+    with page.expect_download() as download:
+        click("#saveHTML")
+    out = destination / "talk.html"
+    download.value.save_as(out)
+    with page.expect_download() as download:
+        click("#saveData")
+    data = destination / "talk.json"
+    download.value.save_as(data)
+    assert json.loads(data.read_text())["views"][-1]["ref"] == "bowl"
+    click("#presentNow")
+    page.goto(out.as_uri())
+    page.select_option("#marks", "0")
+    page.wait_for_function("$('busy').hidden && $('reference').value === 'bowl' && $('ratePanel').open")
+    assert evaluate("$('lawPanel').open && $('analysisPanel').open && s === -1")
+    change("circle")
+    assert evaluate("rateRun.T === .5 && localTest.r.law < .001")
+    assert evaluate("Math.abs((.5-a.t)*a.q*a.q-.5)<.001")
+    click("#refine")
+    page.wait_for_function("!!now.fine")
+    assert evaluate("now.fine.d < .001 && now.fine.delta < .0001")
+    change("oval")
+    assert evaluate("rateRun.T === 0 && localTest.r.law < .00001")
+    page.locator("#scales button").last.click()
+    page.select_option("#reference", "cylinder")
+    assert evaluate("localTest.r.law < .002")
+    click("#ratePanel summary")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1366, "height": 810})
+    for name in ["eight", "torus", "multi"]:
+        change(name)
+    assert evaluate("rateRun.T === undefined")
+    click("#edit")
+    page.select_option("#kind", "prod")
+    page.fill("#x", "cos(u)")
+    page.fill("#y", "sin(u)")
+    click("#apply")
+    page.wait_for_function("m.id === 'custom'")
+    assert evaluate("!rateRun.exact && Math.abs(rateRun.T - .5) < .0001")
+    assert not errors, errors
+    print("PASS offline Chromium, both playback modes, notes, all models, refinement and saved view")
+
+
+with sync_playwright() as playwright, tempfile.TemporaryDirectory() as directory:
+    chromium = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    try:
+        check(chromium, Path(directory))
+    finally:
+        chromium.close()

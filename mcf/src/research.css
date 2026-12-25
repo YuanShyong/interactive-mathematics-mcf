@@ -60,3 +60,23 @@
  #research #stamp{font-size:15px}
  .quick{flex-wrap:wrap;gap:8px 0}.quick span{padding:0 9px}
 }
+#research .anchorBar{margin:5px 0 0;gap:6px 12px}
+#research #anchorRead{margin:0}
+#refBox{font-size:12px;color:#c1d5dc;white-space:nowrap}
+#reference{background:#1e424f;color:#fff;font-size:12px;min-height:29px;padding:3px 5px;border-color:#466573;margin:0 3px;max-width:58vw}
+#reference option{background:white;color:var(--ink)}
+.lawGrid,.rateGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.rateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lawGrid section,.rateGrid section{padding:14px 18px}
+.lawGrid section+section,.rateGrid section+section{border-left:1px solid var(--line)}
+.lawGrid b{display:block;font:600 21px var(--mono);margin:9px 0;color:var(--teal)}
+#research .context,.rateLine{background:#f7faf9;border-top:1px solid var(--line);padding:11px 18px}
+.rateLine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#355b61}
+#rateStatus{color:var(--teal)}
+#ratePanel[data-state=estimate] #rateStatus{color:var(--amber)}
+#ratePanel canvas{height:205px;margin:6px 0;cursor:crosshair}
+#research .fold summary{line-height:1.7}
+@media(max-width:760px){
+ .lawGrid,.rateGrid{grid-template-columns:minmax(0,1fr)}
+ .lawGrid section+section,.rateGrid section+section{border:0;border-top:1px solid var(--line)}
+}

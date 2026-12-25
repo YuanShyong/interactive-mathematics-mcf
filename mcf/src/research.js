@@ -66,7 +66,11 @@ function refreshControls(){
 function setupResearch(){
  $('cycle').onclick=cycleScales;
  $('numNote').onclick=()=>openNotes(4);
- $('analysisPanel').ontoggle=()=>{if(now&&researchActive)drawChart()};
+ $('analysisPanel').ontoggle=()=>{
+  if(!now)return;
+  if(!$('analysisPanel').open){calcToken++;return}
+  drawChart();if(series.some(v=>!v))historyForAnchor()
+ };
  $('research').addEventListener('click',e=>{
   const b=e.target.closest('[data-info]');
   if(b)explain(b.dataset.info);

@@ -16,7 +16,9 @@
    <div class="row between"><div class="row"><h2 id="plotTitle">Parabolic blow-up</h2><button class="infoBtn" id="modeInfo" data-info="profiles">i</button></div>
     <div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div>
    </div>
-   <div class="small mono" id="anchorRead"></div>
+   <div class="row between anchorBar"><div class="small mono" id="anchorRead"></div>
+    <span id="refBox"><label for="reference">Reference</label> <select id="reference" aria-label="Reference soliton"></select> <button class="infoBtn" data-info="reference">i</button></span>
+   </div>
    <div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
    <div id="legend"></div>
   </section>
@@ -34,6 +36,30 @@
   <p id="question"></p>
   <div class="quick"><span>Scale Qᵢ <button class="infoBtn" data-info="Q">i</button><b id="baseQ"></b></span><span>Past Lᵢ <button class="infoBtn" data-info="past">i</button><b id="basePast"></b></span><span>Gap D₄ <button class="infoBtn" data-info="gap">i</button><b id="baseGap"></b></span></div>
  </div>
+ <details class="panel fold" id="lawPanel">
+  <summary>Soliton comparison <span class="small" id="lawBrief"></span></summary>
+  <div class="lawGrid">
+   <section><h3>Section gap <button class="infoBtn" data-info="shape">i</button></h3><b id="refGap"></b><p class="note">Reference → measured profile inside B₄. A section can conceal the geometry in the third direction.</p></section>
+   <section><h3><span id="lawName"></span> <button class="infoBtn" data-info="law">i</button></h3><b id="refLaw"></b><p class="note" id="lawExplain"></p></section>
+   <section><h3>Best translation <button class="infoBtn" data-info="fit">i</button></h3><b id="fitError"></b><p class="note" id="fitV"></p></section>
+  </div>
+  <div class="note context"><span id="lawCaution"></span> <button id="lawNotes" class="plain">Equations ↗</button></div>
+ </details>
+ <details class="panel fold" id="ratePanel">
+  <summary>Curvature growth <span class="small" id="rateBrief"></span></summary>
+  <div class="rateLine"><strong id="rateStatus"></strong><button class="infoBtn" data-info="projection">i</button><span id="fitRange"></span><button id="growthNotes" class="plain">Derivation ↗</button></div>
+  <div class="rateGrid">
+   <section><div class="row between"><h3>Peak curvature <button class="infoBtn" data-info="growth">i</button></h3><span class="small mono" id="peakValue"></span></div>
+    <canvas id="growth" role="img" aria-label="Log peak curvature history. Click near a dot to choose a base."></canvas>
+    <div class="note" id="growthKey"></div>
+   </section>
+   <section><div class="row between"><h3><span id="rateTitle"></span> <button class="infoBtn" data-info="rate">i</button></h3><span class="small mono" id="rateValue"></span></div>
+    <canvas id="normalized" role="img" aria-label="Normalized curvature or a time-independent secant comparison"></canvas>
+    <div class="note" id="rateKey"></div>
+   </section>
+  </div>
+  <p class="note context"><b id="secant"></b> <button class="infoBtn" data-info="secant">i</button> <span id="rateCaution"></span></p>
+ </details>
  <details class="panel fold" id="analysisPanel">
   <summary>Research diagnostics <span class="small">Entropy · Convergence · Mesh check</span></summary>
   <div class="checks">

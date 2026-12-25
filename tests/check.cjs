@@ -15,7 +15,7 @@ function load(s,prior){
   w.addEventListener('error',e=>issues.push(e.message))
  }}).window;
  let d=win.document,$=id=>d.getElementById(id),click=id=>$(id).click(),write=(text,id='sourceText')=>{$(id).value=text;$(id).dispatchEvent(new win.Event('input'))};
- assert.deepEqual(issues,[]);assert.equal(d.querySelectorAll('#pages article').length,7+(s===html?0:1));
+ assert.deepEqual(issues,[]);assert.equal(d.querySelectorAll('#pages article').length,8+(s===html?0:1));
  assert.deepEqual([...d.querySelectorAll('.texError')].map(n=>n.dataset.error),[]);
  return {win,d,$,click,write,blobs,issues}
 }
@@ -59,10 +59,15 @@ function load(s,prior){
  assert.deepEqual(fresh.issues,[]);fresh.win.close();console.log('PASS saved view controls and analytic blow-up view');
  let recovery=load(html,stored);assert.ok(recovery.$('draft').open);recovery.click('takeDraft');assert.equal(recovery.$('sourceText').value,'A shrinking sphere');
  let f=recovery.$('readData');Object.defineProperty(f,'files',{value:[new Blob([JSON.stringify(data)])],configurable:true});await f.onchange({target:f});assert.equal(recovery.$('editErr').textContent,'');
- let old={...data,schemaVersion:1,fixed:data.fixed.filter(b=>!b.id.startsWith('model-')),pages:data.pages.filter(p=>p.id!=='page-solitons')};
+ let old={...data,schemaVersion:1,fixed:data.fixed.filter(b=>!b.id.startsWith('model-')),pages:data.pages.filter(p=>!['page-solitons','page-tests'].includes(p.id))};
  Object.defineProperty(f,'files',{value:[new Blob([JSON.stringify(old)])],configurable:true});await f.onchange({target:f});assert.equal(recovery.$('editErr').textContent,'');
  recovery.click('saveData');let upgraded=JSON.parse(await recovery.blobs.at(-1).text());
  assert.deepEqual(upgraded,data);
+ let v2={...data,schemaVersion:2,pages:data.pages.filter(p=>p.id!=='page-tests')};
+ Object.defineProperty(f,'files',{value:[new Blob([JSON.stringify(v2)])],configurable:true});await f.onchange({target:f});
+ recovery.click('saveData');assert.deepEqual(JSON.parse(await recovery.blobs.at(-1).text()),data);
+ const prior=load(html,['math-talk:mcf:1649979805',JSON.stringify({doc:v2,when:Date.now()})]);
+ assert.ok(prior.$('draft').open);prior.click('takeDraft');assert.equal(prior.$('sourceText').value,'A shrinking sphere');prior.win.close();
  Object.defineProperty(f,'files',{value:[new Blob(['{}'])]});await f.onchange({target:f});assert.ok(recovery.$('editErr').textContent.includes('failed'));recovery.win.close();
  console.log('PASS notes, formulas, history, reorder, recovery, JSON import, HTML export and reopen');
  const vm=require('node:vm');

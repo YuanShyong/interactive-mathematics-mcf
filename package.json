@@ -4,7 +4,7 @@
   },
   "name": "interactive-mathematics-mcf",
   "scripts": {
-    "test": "node tests/models.cjs && node tests/check.cjs"
+    "test": "node tests/models.cjs && node tests/analysis.cjs && node tests/check.cjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"

@@ -306,6 +306,26 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
  #research #stamp{font-size:15px}
  .quick{flex-wrap:wrap;gap:8px 0}.quick span{padding:0 9px}
 }
+#research .anchorBar{margin:5px 0 0;gap:6px 12px}
+#research #anchorRead{margin:0}
+#refBox{font-size:12px;color:#c1d5dc;white-space:nowrap}
+#reference{background:#1e424f;color:#fff;font-size:12px;min-height:29px;padding:3px 5px;border-color:#466573;margin:0 3px;max-width:58vw}
+#reference option{background:white;color:var(--ink)}
+.lawGrid,.rateGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.rateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lawGrid section,.rateGrid section{padding:14px 18px}
+.lawGrid section+section,.rateGrid section+section{border-left:1px solid var(--line)}
+.lawGrid b{display:block;font:600 21px var(--mono);margin:9px 0;color:var(--teal)}
+#research .context,.rateLine{background:#f7faf9;border-top:1px solid var(--line);padding:11px 18px}
+.rateLine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#355b61}
+#rateStatus{color:var(--teal)}
+#ratePanel[data-state=estimate] #rateStatus{color:var(--amber)}
+#ratePanel canvas{height:205px;margin:6px 0;cursor:crosshair}
+#research .fold summary{line-height:1.7}
+@media(max-width:760px){
+ .lawGrid,.rateGrid{grid-template-columns:minmax(0,1fr)}
+ .lawGrid section+section,.rateGrid section+section{border:0;border-top:1px solid var(--line)}
+}
 </style></head>
 <body>
 <header><div class="shell"><div class="row between head">
@@ -401,7 +421,9 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
    <div class="row between"><div class="row"><h2 id="plotTitle">Parabolic blow-up</h2><button class="infoBtn" id="modeInfo" data-info="profiles">i</button></div>
     <div class="seg"><button id="sec" aria-pressed="true">Profiles</button><button id="back" aria-pressed="false">Blow-down</button><button id="space" aria-pressed="false">Local 3D</button></div>
    </div>
-   <div class="small mono" id="anchorRead"></div>
+   <div class="row between anchorBar"><div class="small mono" id="anchorRead"></div>
+    <span id="refBox"><label for="reference">Reference</label> <select id="reference" aria-label="Reference soliton"></select> <button class="infoBtn" data-info="reference">i</button></span>
+   </div>
    <div class="plot"><canvas id="scope" role="img" aria-label="Profiles at a shared rescaled time or local 3D surface"></canvas></div>
    <div id="legend"></div>
   </section>
@@ -419,6 +441,30 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
   <p id="question"></p>
   <div class="quick"><span>Scale Qᵢ <button class="infoBtn" data-info="Q">i</button><b id="baseQ"></b></span><span>Past Lᵢ <button class="infoBtn" data-info="past">i</button><b id="basePast"></b></span><span>Gap D₄ <button class="infoBtn" data-info="gap">i</button><b id="baseGap"></b></span></div>
  </div>
+ <details class="panel fold" id="lawPanel">
+  <summary>Soliton comparison <span class="small" id="lawBrief"></span></summary>
+  <div class="lawGrid">
+   <section><h3>Section gap <button class="infoBtn" data-info="shape">i</button></h3><b id="refGap"></b><p class="note">Reference → measured profile inside B₄. A section can conceal the geometry in the third direction.</p></section>
+   <section><h3><span id="lawName"></span> <button class="infoBtn" data-info="law">i</button></h3><b id="refLaw"></b><p class="note" id="lawExplain"></p></section>
+   <section><h3>Best translation <button class="infoBtn" data-info="fit">i</button></h3><b id="fitError"></b><p class="note" id="fitV"></p></section>
+  </div>
+  <div class="note context"><span id="lawCaution"></span> <button id="lawNotes" class="plain">Equations ↗</button></div>
+ </details>
+ <details class="panel fold" id="ratePanel">
+  <summary>Curvature growth <span class="small" id="rateBrief"></span></summary>
+  <div class="rateLine"><strong id="rateStatus"></strong><button class="infoBtn" data-info="projection">i</button><span id="fitRange"></span><button id="growthNotes" class="plain">Derivation ↗</button></div>
+  <div class="rateGrid">
+   <section><div class="row between"><h3>Peak curvature <button class="infoBtn" data-info="growth">i</button></h3><span class="small mono" id="peakValue"></span></div>
+    <canvas id="growth" role="img" aria-label="Log peak curvature history. Click near a dot to choose a base."></canvas>
+    <div class="note" id="growthKey"></div>
+   </section>
+   <section><div class="row between"><h3><span id="rateTitle"></span> <button class="infoBtn" data-info="rate">i</button></h3><span class="small mono" id="rateValue"></span></div>
+    <canvas id="normalized" role="img" aria-label="Normalized curvature or a time-independent secant comparison"></canvas>
+    <div class="note" id="rateKey"></div>
+   </section>
+  </div>
+  <p class="note context"><b id="secant"></b> <button class="infoBtn" data-info="secant">i</button> <span id="rateCaution"></span></p>
+ </details>
  <details class="panel fold" id="analysisPanel">
   <summary>Research diagnostics <span class="small">Entropy · Convergence · Mesh check</span></summary>
   <div class="checks">
@@ -501,7 +547,7 @@ math[display=block]{display:block;margin:0 auto;width:max-content;max-width:100%
 <p><small>Drafts stay in this browser when available. Export HTML for a portable, editable copy. Save JSON before upgrading.</small></p>
 </aside></div></div></dialog>
 <dialog id="draft"><h2>Resume your local draft?</h2><p id="draftInfo"></p><div class="row"><button id="skipDraft">Open embedded version</button><button class="solid" id="takeDraft">Restore draft</button></div></dialog>
-<script id="documentData" type="application/json">{"schemaVersion": 2, "project": "mcf", "fixed": [{"id": "title", "type": "Heading", "text": "what is mean curvature flow?"}, {"id": "surface", "type": "Heading", "text": "An irregular closed surface"}, {"id": "velocity", "type": "Heading", "text": "How does a point move?"}, {"id": "area", "type": "Heading", "text": "How does area change?"}, {"id": "profile", "type": "Heading", "text": "Original profile"}, {"id": "entropy", "type": "Heading", "text": "Entropy & density"}, {"id": "comparison", "type": "Heading", "text": "Do the rescaled profiles agree at the same time s?"}, {"id": "speed-law", "type": "Equation", "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"}, {"id": "area-law", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t} H^2\\,d\\mu_t"}, {"id": "speed-tip", "type": "Caption", "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."}, {"id": "caption", "type": "Caption", "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."}, {"id": "q-rot", "type": "Caption", "text": "Immersed surface of revolution · Does the azimuthal curvature fraction decay? Compare the same tip with the grim reaper cylinder at several times."}, {"id": "q-eight", "type": "Caption", "text": "Figure eight × ℝ · Compare the right tip with the grim reaper, then check how the crossing affects global entropy."}, {"id": "q-multi", "type": "Caption", "text": "Multiple crossings · Inspect the branches at the earliest time. The peak curvature can switch branches and increase the profile distance."}, {"id": "q-torus", "type": "Caption", "text": "Embedded torus · Does the profile become circular as entropy approaches the cylinder value? The curvature maximum can switch sides."}, {"id": "q-circle", "type": "Caption", "text": "Cylinder check · The exact radius is √(1−2t). All scales should agree with the dashed circle and λ should stay near √(2π/e) ≈ 1.52035."}, {"id": "q-oval", "type": "Caption", "text": "Exact ancient solution × ℝ · At s = −1, switch between the first and last basepoints. Which tip looks more like a translator?"}, {"id": "q-custom", "type": "Caption", "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."}, {"id": "model-limits-title", "type": "Heading", "text": "One ancient flow, two different limits"}, {"id": "model-limits-caption", "type": "Caption", "text": "Start with Same, then choose Far apart. The past tip approaches a translator. Near extinction the oval becomes round. Only the right column uses base times approaching the finite singularity."}, {"id": "model-limits-law", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\big(M_{t_i+s/Q_i^2}-p_i\\big)"}, {"id": "model-shrink-title", "type": "Heading", "text": "Shrinkers preserve shape under dilation"}, {"id": "model-shrink-caption", "type": "Caption", "text": "The round cylinder collapses onto its axis at time zero. Rescale about the axis by the inverse square root of the time remaining. Its radius stays fixed in the right panel."}, {"id": "model-shrink-law", "type": "Equation", "text": "R(t)=\\sqrt{-2t},\\quad \\vec H_{-1}=-\\tfrac12 X^\\perp"}, {"id": "model-translate-title", "type": "Heading", "text": "A translator moves without changing shape"}, {"id": "model-translate-caption", "type": "Caption", "text": "The grim reaper cylinder travels left at unit speed for all time. Follow its tip to see the fixed profile. Compare it with the numerical figure-eight tip in 02."}, {"id": "model-translate-law", "type": "Equation", "text": "x=\\log\\cos y-t,\\qquad |y|\u003c\\pi/2"}, {"id": "model-expand-title", "type": "Heading", "text": "An expander smooths a wedge"}, {"id": "model-expand-caption", "type": "Caption", "text": "The two rays in cross-section meet at a corner at time zero. A smooth profile emerges for positive time. This is a forward model from a cone, distinct from a pre-singularity blow-up."}, {"id": "model-expand-law", "type": "Equation", "text": "y=\\sqrt t\\,f(x/\\sqrt t),\\quad \\vec H_{1}=\\tfrac12 X^\\perp"}, {"id": "model-oval-title", "type": "Heading", "text": "An ancient solution can change shape"}, {"id": "model-oval-caption", "type": "Caption", "text": "The long-to-short semiaxis ratio is unchanged by dilations and rigid motions. Watch it decrease toward one. The right profile keeps its half-height fixed, yet its width changes."}, {"id": "model-oval-law", "type": "Equation", "text": "\\cos y=e^t\\cosh x,\\quad |y|\u003c\\pi/2,\\quad t\u003c0"}], "pages": [{"id": "page-flow", "title": "The flow", "blocks": [{"id": "flow-1", "type": "Title", "text": "Which way does a surface move?"}, {"id": "flow-2", "type": "Text", "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."}, {"id": "flow-3", "type": "Equation", "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X=-H\\nu."}, {"id": "flow-4", "type": "Text", "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H\u003c0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."}, {"id": "flow-5", "type": "Heading", "text": "A sphere of radius $R$"}, {"id": "flow-6", "type": "Text", "text": "Both principal curvatures equal $1/R$, so the solution remains spherical."}, {"id": "flow-7", "type": "Equation", "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{R_0^2-4t},\\qquad T=\\frac{R_0^2}{4}."}, {"id": "flow-8", "type": "Prompt", "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"}]}, {"id": "page-area", "title": "Area", "blocks": [{"id": "area-1", "type": "Title", "text": "How can the surface move outward and still lose area?"}, {"id": "area-2", "type": "Text", "text": "For a compact surface without boundary and velocity field $V$, the first variation of area gives"}, {"id": "area-3", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."}, {"id": "area-4", "type": "Text", "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"}, {"id": "area-5", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t}|\\vec H|^2\\,d\\mu_t=-\\int_{M_t}H^2\\,d\\mu_t\\leq 0."}, {"id": "area-6", "type": "Text", "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."}, {"id": "area-7", "type": "Heading", "text": "Check on the round sphere"}, {"id": "area-8", "type": "Equation", "text": "|M_t|=4\\pi(R_0^2-4t),\\qquad -\\int_{M_t} H^2\\,d\\mu_t=-16\\pi."}, {"id": "area-9", "type": "Prompt", "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."}]}, {"id": "page-limits", "title": "Singularities", "blocks": [{"id": "limits-1", "type": "Title", "text": "What survives a curvature blow-up?"}, {"id": "limits-2", "type": "Text", "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t\u003cT}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."}, {"id": "limits-3", "type": "Text", "text": "Choose a high-curvature point $p_i\\in M_{t_i}$ and let $Q_i=\\vert A\\vert (p_i,t_i)$. Parabolic rescaling preserves MCF and normalizes the curvature norm to one at the basepoint."}, {"id": "limits-4", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\bigl(M_{t_i+s/Q_i^2}-p_i\\bigr),\\qquad -Q_i^2(t_i-t_0)\\le s\\le 0."}, {"id": "limits-5", "type": "Text", "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."}, {"id": "limits-6", "type": "Heading", "text": "Blow-down and the order of limits"}, {"id": "limits-7", "type": "Equation", "text": "\\frac{1}{R}\\widetilde M^{\\,i}_{-R^2}=\\frac{Q_i}{R}\\left(M_{t_i-R^2/Q_i^2}-p_i\\right)."}, {"id": "limits-8", "type": "Text", "text": "Blow-down fixes $i$ and compares $R,R/2,R/4$ for $R=\\sqrt{-s}$. To examine an ancient limit at minus infinity, first increase $i$ for fixed $R$, then study $R\\to\\infty$. The earliest recorded slices can still reflect the initial shape."}, {"id": "limits-9", "type": "Prompt", "text": "Compare $s=-1$ and $s=-4$. If two shapes agree at one instant, must their motions also agree?"}]}, {"id": "page-density", "title": "Entropy", "blocks": [{"id": "density-1", "type": "Title", "text": "Global entropy and a fixed Gaussian center"}, {"id": "density-2", "type": "Text", "text": "For a surface $M\\subset\\mathbb R^3$, the Gaussian area at center $c$ and length scale $\\sqrt{\\tau}$ is"}, {"id": "density-3", "type": "Equation", "text": "F_{c,\\tau}(M)=\\frac{1}{4\\pi\\tau}\\int_M e^{-\\frac{|x-c|^2}{4\\tau}}\\,d\\mu."}, {"id": "density-4", "type": "Equation", "text": "\\lambda(M)=\\sup_{c\\in\\mathbb R^3,\\ \\tau>0}F_{c,\\tau}(M)."}, {"id": "density-5", "type": "Text", "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."}, {"id": "density-6", "type": "Heading", "text": "Hold a spacetime point fixed"}, {"id": "density-7", "type": "Equation", "text": "\\Theta_i(s)=F_{p_i,-s/Q_i^2}\\left(M_{t_i+s/Q_i^2}\\right)=F_{0,-s}(\\widetilde M_s^{\\,i}),\\quad s\u003c0."}, {"id": "density-8", "type": "Text", "text": "In rescaled coordinates, let $y$ denote position. For smooth closed surfaces, Huisken’s monotonicity formula reads"}, {"id": "density-9", "type": "Equation", "text": "\\frac{d}{ds}\\Theta_i(s)=-\\int_{\\widetilde M_s^{\\,i}} \\left|\\vec H+\\frac{y^\\perp}{2(-s)}\\right|^2\\frac{e^{-|y|^2/(4(-s))}}{4\\pi(-s)}\\,d\\mu_s."}, {"id": "density-10", "type": "Text", "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."}, {"id": "density-11", "type": "Text", "text": "Huisken monotonicity makes $\\Theta_i$ nonincreasing as $s$ increases. At a regular single-sheet point it tends to one as $s\\uparrow0$. Entropy is also nonincreasing along a smooth closed flow. Check the mesh and the search if a numerical curve rises."}, {"id": "density-12", "type": "Equation", "text": "\\lambda(\\mathbb R^2)=1,\\qquad\\lambda(S^2)=\\frac4e,\\qquad\\lambda(S^1\\times\\mathbb R)=\\sqrt{\\frac{2\\pi}{e}}."}, {"id": "density-13", "type": "Prompt", "text": "The green cross marks the estimated Gaussian center and its dashed circle has radius $2\\sqrt\\tau$. The orange basepoint has a circle of radius $4/Q_i$. When do the two centers separate?"}]}, {"id": "page-numerics", "title": "Numerics", "blocks": [{"id": "numerics-1", "type": "Title", "text": "Numerical methods and limits"}, {"id": "numerics-2", "type": "Heading", "text": "Closed surface"}, {"id": "numerics-3", "type": "Text", "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."}, {"id": "numerics-4", "type": "Equation", "text": "(M^k+\\Delta t\\,S^k)X^{k+1}=M^k X^k,\\qquad\\Delta t=10^{-3}."}, {"id": "numerics-5", "type": "Text", "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."}, {"id": "numerics-6", "type": "Text", "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."}, {"id": "numerics-7", "type": "Heading", "text": "Rotational and product surfaces"}, {"id": "numerics-8", "type": "Text", "text": "Evolve the generating curve $\\gamma=(z,r)$ with $n=(-r_u,z_u)/\\vert \\gamma_u\\vert $ and $\\kappa=\\langle\\gamma_{uu},n\\rangle/\\vert \\gamma_u\\vert ^2$. The signed speed along $n$ is given below. For a product, omit the second term."}, {"id": "numerics-9", "type": "Equation", "text": "\\langle\\partial_t\\gamma,n\\rangle=\\kappa-\\frac{n_r}{r},\\qquad |A|^2=\\kappa^2+\\frac{n_r^2}{r^2}."}, {"id": "numerics-10", "type": "Text", "text": "The solver uses fourth-order centered differences, explicit midpoint steps, periodic six-point arclength resampling and linear time interpolation. Symmetric figure eights preserve the prescribed reflections. Crossings remain separate. A quadratic peak fit and cubic coordinate interpolation locate the basepoint. We stop at 128 times the initial peak, $Qh$ near 0.22, approach to the axis, or a step limit. Refinement matches nearby $Q_i$ at $2N$ and compares the same $s$ using each run’s own basepoint."}, {"id": "numerics-11", "type": "Heading", "text": "Profile comparisons and reference solutions"}, {"id": "numerics-12", "type": "Text", "text": "The overlay uses the earliest available, middle and selected scales. $D_4$ compares adjacent profiles in both directions, using the largest distance from vertices and edge midpoints in the radius-four ball to the other full polyline. It ignores multiplicity and derivatives. Peaks can switch branches. $E_G$ uses the maximum distance to the profile from 81 points on the following translator for $\\vert Y\\vert \\le1.2$, with no further fitting."}, {"id": "numerics-13", "type": "Equation", "text": "X=\\log(\\cos Y)-s,\\qquad |Y|\u003c\\pi/2."}, {"id": "numerics-14", "type": "Text", "text": "The reference cylinder has $(X+1)^2+Y^2=1-2s$. The Angenent oval $\\cos y=e^t\\cosh x$ for $t\u003c0$ is multiplied by a line. This exact ancient solution is displayed back to $t=-32$. Clipping in 3D affects only the view."}, {"id": "numerics-15", "type": "Heading", "text": "Entropy search"}, {"id": "numerics-16", "type": "Text", "text": "Angular integration for surfaces of revolution allows off-axis centers $(z_0,\\rho_0)$. For a product we integrate out the straight factor. Arclength quadrature uses 13 logarithmic scales for $\\sqrt\\tau$ from 1.25 times the largest mesh spacing to the bounding-box diagonal, multiple centers and up to four local searches. The plot joins samples and omits unresolved density scales. Finite search may miss extrema and quadrature introduces error."}]}, {"id": "page-sources", "title": "References", "blocks": [{"id": "sources-1", "type": "Title", "text": "Further reading"}, {"id": "sources-2", "type": "Heading", "text": "From the equation to singularities"}, {"id": "sources-3", "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."}, {"id": "sources-4", "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf", "type": "Reference", "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."}, {"id": "sources-5", "url": "https://annals.math.princeton.edu/2012/175-2/p07", "type": "Reference", "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."}, {"id": "sources-6", "type": "Heading", "text": "From blow-ups to ancient solutions"}, {"id": "sources-7", "url": "https://arxiv.org/abs/2106.09213", "type": "Reference", "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."}, {"id": "sources-8", "url": "https://arxiv.org/abs/0806.1757", "type": "Reference", "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."}, {"id": "sources-9", "url": "https://arxiv.org/abs/1308.4095", "type": "Reference", "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."}]}, {"id": "page-solitons", "title": "Solitons", "blocks": [{"id": "soliton-note-1", "type": "Title", "text": "Which motions preserve shape?"}, {"id": "soliton-note-2", "type": "Text", "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."}, {"id": "soliton-note-3", "type": "Text", "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."}, {"id": "soliton-note-4", "type": "Heading", "text": "Three ways to freeze the motion"}, {"id": "soliton-note-5", "type": "Equation", "text": "M_t=\\sqrt{-t}\\,M_{-1},\\qquad M_t=M_0+tV,\\qquad M_t=\\sqrt t\\,M_1."}, {"id": "soliton-note-6", "type": "Equation", "text": "\\vec H_{-1}=-X^\\perp/2,\\quad \\vec H_0=V^\\perp,\\quad \\vec H_1=X^\\perp/2."}, {"id": "soliton-note-7", "type": "Text", "text": "The three columns represent a shrinker, a translator and an expander, respectively. For the grim reaper $V=-e_1$. The expanding profile is an even graph solving the equation below for $\\xi=x/\\sqrt t$."}, {"id": "soliton-note-8", "type": "Equation", "text": "\\frac{f^{\\prime\\prime}}{1+(f^\\prime)^2}=\\frac{f-\\xi f^\\prime}{2},\\quad f(0)=1,\\quad f^\\prime(0)=0."}, {"id": "soliton-note-9", "type": "Text", "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."}, {"id": "soliton-note-10", "type": "Heading", "text": "A non-soliton ancient solution"}, {"id": "soliton-note-11", "type": "Text", "text": "The Angenent oval has half-length $a(t)=\\operatorname{arcosh}(e^{-t})$ and half-height $b(t)=\\arccos(e^t)$. Its aspect ratio $a/b$ goes from infinity to one. The product with a line is a noncompact ancient surface, distinct from a compact ancient oval in three dimensions."}, {"id": "soliton-note-12", "type": "Equation", "text": "p_i=(a(t_i),0,0),\\quad Q_i=|A|(p_i,t_i)=\\frac{1}{\\sqrt{1-e^{2t_i}}}."}, {"id": "soliton-note-13", "type": "Text", "text": "Keep each basepoint fixed as $s$ varies. For $t=t_i+s/Q_i^2$, use $X=Q_i(x-a(t_i))$ and $Y=Q_i y$. The exact rescaled equation is"}, {"id": "soliton-note-14", "type": "Equation", "text": "\\cos(Y/Q_i)=e^{s/Q_i^2}\\left(\\cosh(X/Q_i)+Q_i^{-1}\\sinh(X/Q_i)\\right)."}, {"id": "soliton-note-15", "type": "Heading", "text": "Past tip and extinction limit"}, {"id": "soliton-note-16", "type": "Text", "text": "As $t_i\\to-\\infty$, $Q_i\\to1$. The equation becomes $\\cos Y=e^{s+X}$. This is a translated past tip limit. The curvature scale stays bounded, so this example does not give a finite-time Type II singularity."}, {"id": "soliton-note-17", "type": "Text", "text": "As $t_i\\uparrow0$, $Q_i\\to\\infty$. Expand both sides through order $Q_i^{-2}$ to obtain the shrinking cylinder in tip coordinates. Its center is at $X=-1$ and its rescaled extinction time is $s=1/2$. The original extinction is Type I since $(-t)Q(t)^2\\to 1/2$."}, {"id": "soliton-note-18", "type": "Equation", "text": "X=\\log\\cos Y-s,\\qquad (X+1)^2+Y^2=1-2s."}, {"id": "soliton-note-19", "type": "Text", "text": "The solid curves use the exact oval equation sampled at 601 points. Dashed lines show the two limiting models. The ring marks the origin of each fixed tip frame. The slider runs from $s=-3$ to $0$. The displayed $\\Delta X$ is the largest absolute horizontal difference on the right branches at 101 heights $0\\le Y\\le0.9$. It measures a local graph error only. Inspect in 02 selects the left base time and the same $s$."}, {"id": "soliton-note-20", "type": "Prompt", "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"}, {"id": "soliton-note-21", "type": "Reference", "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.", "url": "https://arxiv.org/abs/0806.1757"}, {"id": "soliton-note-22", "type": "Reference", "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.", "url": "https://arxiv.org/abs/math/0702698"}, {"id": "soliton-note-23", "type": "Reference", "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.", "url": "https://arxiv.org/abs/2106.09213"}]}], "views": []}</script><script>/*The MIT License (MIT)
+<script id="documentData" type="application/json">{"schemaVersion": 3, "project": "mcf", "fixed": [{"id": "title", "type": "Heading", "text": "what is mean curvature flow?"}, {"id": "surface", "type": "Heading", "text": "An irregular closed surface"}, {"id": "velocity", "type": "Heading", "text": "How does a point move?"}, {"id": "area", "type": "Heading", "text": "How does area change?"}, {"id": "profile", "type": "Heading", "text": "Original profile"}, {"id": "entropy", "type": "Heading", "text": "Entropy & density"}, {"id": "comparison", "type": "Heading", "text": "Do the rescaled profiles agree at the same time s?"}, {"id": "speed-law", "type": "Equation", "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"}, {"id": "area-law", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t} H^2\\,d\\mu_t"}, {"id": "speed-tip", "type": "Caption", "text": "Select a point. The white arrow shows its normal velocity projected onto the screen."}, {"id": "caption", "type": "Caption", "text": "Watch the dent. Part of the surface moves outward even as the total area decreases."}, {"id": "q-rot", "type": "Caption", "text": "Immersed surface of revolution · Does the azimuthal curvature fraction decay? Compare the same tip with the grim reaper cylinder at several times."}, {"id": "q-eight", "type": "Caption", "text": "Figure eight × ℝ · Compare the right tip with the grim reaper, then check how the crossing affects global entropy."}, {"id": "q-multi", "type": "Caption", "text": "Multiple crossings · Inspect the branches at the earliest time. The peak curvature can switch branches and increase the profile distance."}, {"id": "q-torus", "type": "Caption", "text": "Embedded torus · Does the profile become circular as entropy approaches the cylinder value? The curvature maximum can switch sides."}, {"id": "q-circle", "type": "Caption", "text": "Cylinder check · The exact radius is √(1−2t). All scales should agree with the dashed circle and λ should stay near √(2π/e) ≈ 1.52035."}, {"id": "q-oval", "type": "Caption", "text": "Exact ancient solution × ℝ · At s = −1, switch between the first and last basepoints. Which tip looks more like a translator?"}, {"id": "q-custom", "type": "Caption", "text": "Custom surface · Check whether the basepoints stay on the same branch before comparing D₄ with the refined mesh."}, {"id": "model-limits-title", "type": "Heading", "text": "One ancient flow, two different limits"}, {"id": "model-limits-caption", "type": "Caption", "text": "Start with Same, then choose Far apart. The past tip approaches a translator. Near extinction the oval becomes round. Only the right column uses base times approaching the finite singularity."}, {"id": "model-limits-law", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\big(M_{t_i+s/Q_i^2}-p_i\\big)"}, {"id": "model-shrink-title", "type": "Heading", "text": "Shrinkers preserve shape under dilation"}, {"id": "model-shrink-caption", "type": "Caption", "text": "The round cylinder collapses onto its axis at time zero. Rescale about the axis by the inverse square root of the time remaining. Its radius stays fixed in the right panel."}, {"id": "model-shrink-law", "type": "Equation", "text": "R(t)=\\sqrt{-2t},\\quad \\vec H_{-1}=-\\tfrac12 X^\\perp"}, {"id": "model-translate-title", "type": "Heading", "text": "A translator moves without changing shape"}, {"id": "model-translate-caption", "type": "Caption", "text": "The grim reaper cylinder travels left at unit speed for all time. Follow its tip to see the fixed profile. Compare it with the numerical figure-eight tip in 02."}, {"id": "model-translate-law", "type": "Equation", "text": "x=\\log\\cos y-t,\\qquad |y|\u003c\\pi/2"}, {"id": "model-expand-title", "type": "Heading", "text": "An expander smooths a wedge"}, {"id": "model-expand-caption", "type": "Caption", "text": "The two rays in cross-section meet at a corner at time zero. A smooth profile emerges for positive time. This is a forward model from a cone, distinct from a pre-singularity blow-up."}, {"id": "model-expand-law", "type": "Equation", "text": "y=\\sqrt t\\,f(x/\\sqrt t),\\quad \\vec H_{1}=\\tfrac12 X^\\perp"}, {"id": "model-oval-title", "type": "Heading", "text": "An ancient solution can change shape"}, {"id": "model-oval-caption", "type": "Caption", "text": "The long-to-short semiaxis ratio is unchanged by dilations and rigid motions. Watch it decrease toward one. The right profile keeps its half-height fixed, yet its width changes."}, {"id": "model-oval-law", "type": "Equation", "text": "\\cos y=e^t\\cosh x,\\quad |y|\u003c\\pi/2,\\quad t\u003c0"}], "pages": [{"id": "page-flow", "title": "The flow", "blocks": [{"id": "flow-1", "type": "Title", "text": "Which way does a surface move?"}, {"id": "flow-2", "type": "Text", "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."}, {"id": "flow-3", "type": "Equation", "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X=-H\\nu."}, {"id": "flow-4", "type": "Text", "text": "Tangential velocity changes only the parametrization. With the outward normal, points with $H>0$ move inward and points with $H\u003c0$ move outward. Reversing the normal leaves the mean curvature vector unchanged."}, {"id": "flow-5", "type": "Heading", "text": "A sphere of radius $R$"}, {"id": "flow-6", "type": "Text", "text": "Both principal curvatures equal $1/R$, so the solution remains spherical."}, {"id": "flow-7", "type": "Equation", "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{R_0^2-4t},\\qquad T=\\frac{R_0^2}{4}."}, {"id": "flow-8", "type": "Prompt", "text": "On the closed surface, select a dent and then a bump. Which point moves faster? How do their directions differ?"}]}, {"id": "page-area", "title": "Area", "blocks": [{"id": "area-1", "type": "Title", "text": "How can the surface move outward and still lose area?"}, {"id": "area-2", "type": "Text", "text": "For a compact surface without boundary and velocity field $V$, the first variation of area gives"}, {"id": "area-3", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."}, {"id": "area-4", "type": "Text", "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"}, {"id": "area-5", "type": "Equation", "text": "\\frac{d}{dt}|M_t|=-\\int_{M_t}|\\vec H|^2\\,d\\mu_t=-\\int_{M_t}H^2\\,d\\mu_t\\leq 0."}, {"id": "area-6", "type": "Text", "text": "This is the negative $L^2$ gradient flow of area. Both signs of $H$ contribute to the decrease of total area. Equality at a time would require that entire slice to be minimal."}, {"id": "area-7", "type": "Heading", "text": "Check on the round sphere"}, {"id": "area-8", "type": "Equation", "text": "|M_t|=4\\pi(R_0^2-4t),\\qquad -\\int_{M_t} H^2\\,d\\mu_t=-16\\pi."}, {"id": "area-9", "type": "Prompt", "text": "In the area plot, the horizontal axis is time. The vertical axis sums the triangle areas. The dotted segment shows later times in this numerical run."}]}, {"id": "page-limits", "title": "Singularities", "blocks": [{"id": "limits-1", "type": "Title", "text": "What survives a curvature blow-up?"}, {"id": "limits-2", "type": "Text", "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t\u003cT}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."}, {"id": "limits-3", "type": "Text", "text": "Choose a high-curvature point $p_i\\in M_{t_i}$ and let $Q_i=\\vert A\\vert (p_i,t_i)$. Parabolic rescaling preserves MCF and normalizes the curvature norm to one at the basepoint."}, {"id": "limits-4", "type": "Equation", "text": "\\widetilde M_s^{\\,i}=Q_i\\bigl(M_{t_i+s/Q_i^2}-p_i\\bigr),\\qquad -Q_i^2(t_i-t_0)\\le s\\le 0."}, {"id": "limits-5", "type": "Text", "text": "Each scale keeps its own center fixed. Compare different scales at the same $s$. If $Q_i\\to\\infty$ and $t_i\\to T>t_0$, the available past grows without bound. A suitable smooth limit on every compact spacetime region gives an ancient solution extending indefinitely into the past. Type I can also give such expanding time windows."}, {"id": "limits-6", "type": "Heading", "text": "Blow-down and the order of limits"}, {"id": "limits-7", "type": "Equation", "text": "\\frac{1}{R}\\widetilde M^{\\,i}_{-R^2}=\\frac{Q_i}{R}\\left(M_{t_i-R^2/Q_i^2}-p_i\\right)."}, {"id": "limits-8", "type": "Text", "text": "Blow-down fixes $i$ and compares $R,R/2,R/4$ for $R=\\sqrt{-s}$. To examine an ancient limit at minus infinity, first increase $i$ for fixed $R$, then study $R\\to\\infty$. The earliest recorded slices can still reflect the initial shape."}, {"id": "limits-9", "type": "Prompt", "text": "Compare $s=-1$ and $s=-4$. If two shapes agree at one instant, must their motions also agree?"}]}, {"id": "page-density", "title": "Entropy", "blocks": [{"id": "density-1", "type": "Title", "text": "Global entropy and a fixed Gaussian center"}, {"id": "density-2", "type": "Text", "text": "For a surface $M\\subset\\mathbb R^3$, the Gaussian area at center $c$ and length scale $\\sqrt{\\tau}$ is"}, {"id": "density-3", "type": "Equation", "text": "F_{c,\\tau}(M)=\\frac{1}{4\\pi\\tau}\\int_M e^{-\\frac{|x-c|^2}{4\\tau}}\\,d\\mu."}, {"id": "density-4", "type": "Equation", "text": "\\lambda(M)=\\sup_{c\\in\\mathbb R^3,\\ \\tau>0}F_{c,\\tau}(M)."}, {"id": "density-5", "type": "Text", "text": "Entropy is translation and dilation invariant. The display estimates $\\widehat\\lambda$ by a finite search on the whole surface. An immersion counts each sheet. A transverse double point has density two at small scales, so entropy is at least two. The maximizing region may lie far from a tip."}, {"id": "density-6", "type": "Heading", "text": "Hold a spacetime point fixed"}, {"id": "density-7", "type": "Equation", "text": "\\Theta_i(s)=F_{p_i,-s/Q_i^2}\\left(M_{t_i+s/Q_i^2}\\right)=F_{0,-s}(\\widetilde M_s^{\\,i}),\\quad s\u003c0."}, {"id": "density-8", "type": "Text", "text": "In rescaled coordinates, let $y$ denote position. For smooth closed surfaces, Huisken’s monotonicity formula reads"}, {"id": "density-9", "type": "Equation", "text": "\\frac{d}{ds}\\Theta_i(s)=-\\int_{\\widetilde M_s^{\\,i}} \\left|\\vec H+\\frac{y^\\perp}{2(-s)}\\right|^2\\frac{e^{-|y|^2/(4(-s))}}{4\\pi(-s)}\\,d\\mu_s."}, {"id": "density-10", "type": "Text", "text": "If the density ratio is constant on an interval, the square vanishes everywhere and the flow shrinks self-similarly about the origin. A nearly flat numerical plot alone cannot establish this."}, {"id": "density-11", "type": "Text", "text": "Huisken monotonicity makes $\\Theta_i$ nonincreasing as $s$ increases. At a regular single-sheet point it tends to one as $s\\uparrow0$. Entropy is also nonincreasing along a smooth closed flow. Check the mesh and the search if a numerical curve rises."}, {"id": "density-12", "type": "Equation", "text": "\\lambda(\\mathbb R^2)=1,\\qquad\\lambda(S^2)=\\frac4e,\\qquad\\lambda(S^1\\times\\mathbb R)=\\sqrt{\\frac{2\\pi}{e}}."}, {"id": "density-13", "type": "Prompt", "text": "The green cross marks the estimated Gaussian center and its dashed circle has radius $2\\sqrt\\tau$. The orange basepoint has a circle of radius $4/Q_i$. When do the two centers separate?"}]}, {"id": "page-numerics", "title": "Numerics", "blocks": [{"id": "numerics-1", "type": "Title", "text": "Numerical methods and limits"}, {"id": "numerics-2", "type": "Heading", "text": "Closed surface"}, {"id": "numerics-3", "type": "Text", "text": "Ten smooth radial bumps and dents on a sphere, followed by unequal stretches along three axes, give an embedded surface of spherical topology with no rotational symmetry. The mesh has 2,562 vertices and 5,120 faces. We update the cotangent stiffness matrix $S^k$ and lumped mass matrix $M^k$ each step and solve by preconditioned conjugate gradients."}, {"id": "numerics-4", "type": "Equation", "text": "(M^k+\\Delta t\\,S^k)X^{k+1}=M^k X^k,\\qquad\\Delta t=10^{-3}."}, {"id": "numerics-5", "type": "Text", "text": "With the area-weighted vertex normal $\\nu_j$, we estimate $H_j=\\langle((M^k)^{-1}S^kX^k)_j,\\nu_j\\rangle$. Teal moves inward and orange outward. The white arrow projects the normal velocity onto the screen and looks shorter when pointing toward the viewer. A selection tracks a mesh vertex. The discrete motion may include tangential drift."}, {"id": "numerics-6", "type": "Text", "text": "The camera keeps a fixed scale. This run ends at $t=0.20$ and does not estimate a singular time. The blow-up and entropy experiments use separate rotational and product surfaces."}, {"id": "numerics-7", "type": "Heading", "text": "Rotational and product surfaces"}, {"id": "numerics-8", "type": "Text", "text": "Evolve the generating curve $\\gamma=(z,r)$ with $n=(-r_u,z_u)/\\vert \\gamma_u\\vert $ and $\\kappa=\\langle\\gamma_{uu},n\\rangle/\\vert \\gamma_u\\vert ^2$. The signed speed along $n$ is given below. For a product, omit the second term."}, {"id": "numerics-9", "type": "Equation", "text": "\\langle\\partial_t\\gamma,n\\rangle=\\kappa-\\frac{n_r}{r},\\qquad |A|^2=\\kappa^2+\\frac{n_r^2}{r^2}."}, {"id": "numerics-10", "type": "Text", "text": "The solver uses fourth-order centered differences, explicit midpoint steps, periodic six-point arclength resampling and linear time interpolation. Symmetric figure eights preserve the prescribed reflections. Crossings remain separate. A quadratic peak fit and cubic coordinate interpolation locate the basepoint. We stop at 128 times the initial peak, $Qh$ near 0.22, approach to the axis, or a step limit. Refinement matches nearby $Q_i$ at $2N$ and compares the same $s$ using each run’s own basepoint."}, {"id": "numerics-11", "type": "Heading", "text": "Profile comparisons and reference solutions"}, {"id": "numerics-12", "type": "Text", "text": "The overlay uses the earliest available, middle and selected scales. $D_4$ compares adjacent profiles in both directions, using the largest distance from vertices and edge midpoints in the radius-four ball to the other full polyline. It ignores multiplicity and derivatives. Peaks can switch branches. $E_G$ uses the maximum distance to the profile from 81 points on the following translator for $\\vert Y\\vert \\le1.2$, with no further fitting."}, {"id": "numerics-13", "type": "Equation", "text": "X=\\log(\\cos Y)-s,\\qquad |Y|\u003c\\pi/2."}, {"id": "numerics-14", "type": "Text", "text": "The reference cylinder has $(X+1)^2+Y^2=1-2s$. The Angenent oval $\\cos y=e^t\\cosh x$ for $t\u003c0$ is multiplied by a line. This exact ancient solution is displayed back to $t=-32$. Clipping in 3D affects only the view."}, {"id": "numerics-15", "type": "Heading", "text": "Entropy search"}, {"id": "numerics-16", "type": "Text", "text": "Angular integration for surfaces of revolution allows off-axis centers $(z_0,\\rho_0)$. For a product we integrate out the straight factor. Arclength quadrature uses 13 logarithmic scales for $\\sqrt\\tau$ from 1.25 times the largest mesh spacing to the bounding-box diagonal, multiple centers and up to four local searches. The plot joins samples and omits unresolved density scales. Finite search may miss extrema and quadrature introduces error."}]}, {"id": "page-sources", "title": "References", "blocks": [{"id": "sources-1", "type": "Title", "text": "Further reading"}, {"id": "sources-2", "type": "Heading", "text": "From the equation to singularities"}, {"id": "sources-3", "url": "https://cvgmt.sns.it/media/doc/seminar/338/lectures_mcf.pdf", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow\nSections 1–2 cover examples, monotonicity and local regularity."}, {"id": "sources-4", "url": "https://www.cs.jhu.edu/~misha/Fall09/Dziuk91.pdf", "type": "Reference", "text": "G. Dziuk · An algorithm for evolutionary surfaces (1991)\nSection 4 develops a surface finite element scheme. This demonstration uses a semi-implicit variant with lumped mass."}, {"id": "sources-5", "url": "https://annals.math.princeton.edu/2012/175-2/p07", "type": "Reference", "text": "T. Colding & W. Minicozzi · Generic mean curvature flow I\nSections 1 and 7 discuss Gaussian area, monotonicity and entropy."}, {"id": "sources-6", "type": "Heading", "text": "From blow-ups to ancient solutions"}, {"id": "sources-7", "url": "https://arxiv.org/abs/2106.09213", "type": "Reference", "text": "M. Coiculescu & R. Schwartz · The affine shape of a figure-eight under the curve shortening flow\nSection 4 treats grim reaper asymptotics for particular curves. A surface of revolution has an additional curvature term and requires a separate argument."}, {"id": "sources-8", "url": "https://arxiv.org/abs/0806.1757", "type": "Reference", "text": "P. Daskalopoulos, R. Hamilton & N. Šešum · Classification of compact ancient solutions to the curve shortening flow\nConvex planar ancient solutions and Angenent ovals."}, {"id": "sources-9", "url": "https://arxiv.org/abs/1308.4095", "type": "Reference", "text": "R. Haslhofer & O. Hershkovits · Ancient solutions of the mean curvature flow\nThe middle and tips of higher-dimensional ancient solutions can have different asymptotic models."}]}, {"id": "page-solitons", "title": "Solitons", "blocks": [{"id": "soliton-note-1", "type": "Title", "text": "Which motions preserve shape?"}, {"id": "soliton-note-2", "type": "Text", "text": "An ancient solution extends arbitrarily far into the past. A soliton evolves by symmetries and scaling. A shrinker is ancient, a translator is eternal, and the expander here exists for $t>0$. These terms answer different questions."}, {"id": "soliton-note-3", "type": "Text", "text": "The examples in 03 are surfaces $\\Gamma_t\\times\\mathbb R$ in $\\mathbb R^3$. One principal curvature is zero. The other comes from the planar curve, which evolves by curve shortening. Switch to 3D to see a finite strip along the straight direction. Grid spacing is equal on both axes within each plot. The physical and moving frames can have different scales."}, {"id": "soliton-note-4", "type": "Heading", "text": "Three ways to freeze the motion"}, {"id": "soliton-note-5", "type": "Equation", "text": "M_t=\\sqrt{-t}\\,M_{-1},\\qquad M_t=M_0+tV,\\qquad M_t=\\sqrt t\\,M_1."}, {"id": "soliton-note-6", "type": "Equation", "text": "\\vec H_{-1}=-X^\\perp/2,\\quad \\vec H_0=V^\\perp,\\quad \\vec H_1=X^\\perp/2."}, {"id": "soliton-note-7", "type": "Text", "text": "The three columns represent a shrinker, a translator and an expander, respectively. For the grim reaper $V=-e_1$. The expanding profile is an even graph solving the equation below for $\\xi=x/\\sqrt t$."}, {"id": "soliton-note-8", "type": "Equation", "text": "\\frac{f^{\\prime\\prime}}{1+(f^\\prime)^2}=\\frac{f-\\xi f^\\prime}{2},\\quad f(0)=1,\\quad f^\\prime(0)=0."}, {"id": "soliton-note-9", "type": "Text", "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."}, {"id": "soliton-note-10", "type": "Heading", "text": "A non-soliton ancient solution"}, {"id": "soliton-note-11", "type": "Text", "text": "The Angenent oval has half-length $a(t)=\\operatorname{arcosh}(e^{-t})$ and half-height $b(t)=\\arccos(e^t)$. Its aspect ratio $a/b$ goes from infinity to one. The product with a line is a noncompact ancient surface, distinct from a compact ancient oval in three dimensions."}, {"id": "soliton-note-12", "type": "Equation", "text": "p_i=(a(t_i),0,0),\\quad Q_i=|A|(p_i,t_i)=\\frac{1}{\\sqrt{1-e^{2t_i}}}."}, {"id": "soliton-note-13", "type": "Text", "text": "Keep each basepoint fixed as $s$ varies. For $t=t_i+s/Q_i^2$, use $X=Q_i(x-a(t_i))$ and $Y=Q_i y$. The exact rescaled equation is"}, {"id": "soliton-note-14", "type": "Equation", "text": "\\cos(Y/Q_i)=e^{s/Q_i^2}\\left(\\cosh(X/Q_i)+Q_i^{-1}\\sinh(X/Q_i)\\right)."}, {"id": "soliton-note-15", "type": "Heading", "text": "Past tip and extinction limit"}, {"id": "soliton-note-16", "type": "Text", "text": "As $t_i\\to-\\infty$, $Q_i\\to1$. The equation becomes $\\cos Y=e^{s+X}$. This is a translated past tip limit. The curvature scale stays bounded, so this example does not give a finite-time Type II singularity."}, {"id": "soliton-note-17", "type": "Text", "text": "As $t_i\\uparrow0$, $Q_i\\to\\infty$. Expand both sides through order $Q_i^{-2}$ to obtain the shrinking cylinder in tip coordinates. Its center is at $X=-1$ and its rescaled extinction time is $s=1/2$. The original extinction is Type I since $(-t)Q(t)^2\\to 1/2$."}, {"id": "soliton-note-18", "type": "Equation", "text": "X=\\log\\cos Y-s,\\qquad (X+1)^2+Y^2=1-2s."}, {"id": "soliton-note-19", "type": "Text", "text": "The solid curves use the exact oval equation sampled at 601 points. Dashed lines show the two limiting models. The ring marks the origin of each fixed tip frame. The slider runs from $s=-3$ to $0$. The displayed $\\Delta X$ is the largest absolute horizontal difference on the right branches at 101 heights $0\\le Y\\le0.9$. It measures a local graph error only. Inspect in 02 selects the left base time and the same $s$."}, {"id": "soliton-note-20", "type": "Prompt", "text": "Try Same first. Why do two identical solid profiles give different errors? Select Far apart and replay the entire interval. Does the agreement persist away from the base time?"}, {"id": "soliton-note-21", "type": "Reference", "text": "Daskalopoulos, Hamilton & Šešum · Classification of compact ancient solutions to the curve shortening flow\nContracting circles and Angenent ovals in the convex planar setting.", "url": "https://arxiv.org/abs/0806.1757"}, {"id": "soliton-note-22", "type": "Reference", "text": "Schnürer & Schulze · Self-similarly expanding networks to curve shortening flow\nGraphical expanding curves and asymptotic rays.", "url": "https://arxiv.org/abs/math/0702698"}, {"id": "soliton-note-23", "type": "Reference", "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.", "url": "https://arxiv.org/abs/2106.09213"}]}, {"id": "page-tests", "title": "Growth & solitons", "blocks": [{"id": "tests-1", "type": "Title", "text": "How fast does curvature grow?"}, {"id": "tests-2", "type": "Text", "text": "Write $Q(t)=\\max_{M_t}|A|$. Suppose the first singular time is $T\u003c\\infty$. Type I means that $\\mathcal R$ remains bounded near $T$. In Type II its limsup is infinite."}, {"id": "tests-3", "type": "Equation", "text": "\\mathcal R(t)=(T-t)Q(t)^2,\\qquad B_i=\\frac{t_i-t_{i-1}}{Q_{i-1}^{-2}-Q_i^{-2}}."}, {"id": "tests-4", "type": "Text", "text": "If $Q(t)^2=C/(T-t)$, then both quantities equal $C$. The secant $B_i$ uses no estimate of $T$. It becomes sensitive to noise when successive curvatures are close. The round cylinder and round sphere both give $C=1/2$ despite their different shapes."}, {"id": "tests-5", "type": "Prompt", "text": "Try the shrinking cylinder at $s=-1$. Play scales. Do the profiles agree? Does the normalized curvature change? Switch to the immersed example and compare the last three values of $B_i$."}, {"id": "tests-6", "type": "Heading", "text": "A conditional extrapolation"}, {"id": "tests-7", "type": "Text", "text": "The preset unit cylinder has $T=1/2$. The exact oval has $T=0$. In other runs the final snapshot is a stopping point. A least-squares line fitted to $Q^{-2}$ versus $t$ gives a candidate zero $\\widehat T$. The default fit uses the final curvature range from approximately $Q_{\\rm end}/2$ to $Q_{\\rm end}$. The band varies the lower endpoint to $Q_{\\rm end}/3$ and $2Q_{\\rm end}/3$ at fixed physical times."}, {"id": "tests-8", "type": "Remark", "text": "This estimator assumes nearly linear decay of $Q^{-2}$, so it can mask faster growth. The band measures sensitivity to the fitting window only. We omit the estimate for weak growth, low resolution or unstable fits. Neither the fit nor a finite graph establishes a singularity type."}, {"id": "tests-9", "type": "Heading", "text": "One section and two tests"}, {"id": "tests-10", "type": "Text", "text": "Fix a normal axis $e$ pointing away from the bending direction of the base profile. The dashed section passes through the origin at $s=0$ with $|A|=1$. In coordinates along $e$ and its in-plane perpendicular, the cylinder and sphere sections satisfy"}, {"id": "tests-11", "type": "Equation", "text": "(X+a)^2+Y^2=a^2(1-2s),\\qquad a=1\\ \\text{or}\\ \\sqrt 2."}, {"id": "tests-12", "type": "Text", "text": "Their centers are $c=-ae$ and the two models vanish at $s=1/2$. For the grim reaper cylinder $X=-s+\\log\\cos Y$. For the bowl use the unit-speed radial graph $U$ with slope $p$."}, {"id": "tests-13", "type": "Equation", "text": "p'=(1+p^2)(1-p/r),\\qquad U'=p,\\quad U(0)=p(0)=0."}, {"id": "tests-14", "type": "Equation", "text": "X=-\\sqrt2\\,s-\\frac{U(\\sqrt2\\,|Y|)}{\\sqrt2}."}, {"id": "tests-15", "type": "Text", "text": "The two tip curvatures of the unit-speed bowl have magnitude $1/2$. Multiplying lengths by $1/\\sqrt2$ makes $|A|=1$ and the speed $\\sqrt2$. The graph is integrated by fourth-order Runge–Kutta from its regular Taylor expansion, with step $1/128$ up to radius 32. The display stops at $s=-64$ in the past."}, {"id": "tests-16", "type": "Heading", "text": "Equation defects on the surface"}, {"id": "tests-17", "type": "Text", "text": "Let $S=\\widetilde M_s^{\\,i}\\cap B_4(0)$. For shrinkers and translators respectively, take the root mean square of the following fields on $S$, with surface area as the weight."}, {"id": "tests-18", "type": "Equation", "text": "\\vec H+\\frac{(Y-c)^\\perp}{1-2s},\\qquad \\vec H-V^\\perp."}, {"id": "tests-19", "type": "Text", "text": "The reference velocity is $-e$ for the grim reaper and $-\\sqrt2\\,e$ for the bowl. The separate best translation minimizes the second defect over constant vectors on one slice. Product surfaces use the length of each straight segment in the ball. Rotational surfaces use midpoint quadrature over the visible arcs in the ball, counting every sheet."}, {"id": "tests-20", "type": "Prompt", "text": "A small section gap can miss an extra sheet. A small equation defect can hold for different solutions. Does the same velocity still work at $s=-4,-1,0$ after refining the mesh?"}, {"id": "tests-21", "type": "Reference", "text": "J. Clutterbuck, O. C. Schnürer & F. Schulze · Stability of translating solutions to mean curvature flow\nSection 2 derives the radial ODE.", "url": "https://arxiv.org/abs/math/0509372"}, {"id": "tests-22", "type": "Reference", "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.", "url": "https://arxiv.org/abs/2105.10485"}]}], "views": []}</script><script>/*The MIT License (MIT)
 
 Copyright (c) 2013-2020 Khan Academy and other contributors
 
@@ -958,6 +1004,177 @@ function meshFlow(level=4,sphere=false,steps=200,dt=.001,progress=null){
 </script>
 <script id="viewer">'use strict';
 const shellCopy=document.documentElement.cloneNode(true);
+// All spatial coordinates and velocities in the local tests use the anchor Q, p.
+// This module reads stored slices and leaves the time stepping kernels untouched.
+const Diagnostics=(()=>{
+ const root2=Math.SQRT2, radius=4;
+ const labels={none:'None',cylinder:'Shrinking cylinder',sphere:'Shrinking sphere',grim:'Grim reaper cylinder',bowl:'Bowl translator'};
+ const shrink=k=>k==='sphere'||k==='cylinder';
+ const scale=k=>k==='sphere'||k==='bowl'?root2:1;
+ function tangent(f,i){
+  const n=f.x.length,d=x=>(8*(x[(i+1)%n]-x[(i+n-1)%n])-(x[(i+2)%n]-x[(i+n-2)%n]))/12;
+  let x=d(f.x),y=d(f.y),h=Math.hypot(x,y);
+  return [x/h,y/h];
+ }
+ // Fix the outward tip axis at s=0. Use the normal to the generating
+ // curve oriented opposite its curvature vector, never refit subsequent frames.
+ function axis(a){
+  const n=a.x.length,i=a.j;
+  // Recover a sub-grid tangent from the same interpolated basepoint.
+  let [tx,ty]=tangent(a,i);
+  const im=(i+n-1)%n,ip=(i+1)%n;
+  const h=Math.hypot(a.x[ip]-a.x[im],a.y[ip]-a.y[im])/2;
+  const offset=Math.max(-.5,Math.min(.5,((a.px-a.x[i])*tx+(a.py-a.y[i])*ty)/h));
+  if(Math.abs(offset)>1e-8){
+   const L=tangent(a,im),R=tangent(a,ip);
+   const interp=(v,k)=>v+offset*(R[k]-L[k]+offset*(R[k]+L[k]-2*v))/2;
+   const x=interp(tx,0),y=interp(ty,1),norm=Math.hypot(x,y);
+   tx=x/norm;ty=y/norm;
+  }
+  const dd=x=>x[(i+1)%n]-2*x[i]+x[(i+n-1)%n];
+  const sig=tx*dd(a.y)-ty*dd(a.x)>0?-1:1;
+  return [-sig*ty,sig*tx];
+ }
+ // Unit-speed bowl U(r). Regular expansion near the removable singularity.
+ function bowlTable(step=1/128,end=32){
+  const v=[[0,0,0]];
+  let r=step,p=r/2+r**3/32+r**5/768,u=r*r/4+r**4/128+r**6/4608;
+  const rhs=(x,y)=>(1+y*y)*(1-y/x);
+  for(;r<=end;r+=step){
+   v.push([r,u,p]);
+   const k1=step*rhs(r,p),k2=step*rhs(r+step/2,p+k1/2),
+         k3=step*rhs(r+step/2,p+k2/2),k4=step*rhs(r+step,p+k3);
+   u+=step*(p+(k1+k2+k3)/6);
+   p+=(k1+2*k2+2*k3+k4)/6;
+  }
+  return v;
+ }
+ const bowl=bowlTable();
+ function reference(key,s,dir){
+  if(key==='none'||(key==='bowl'&&s< -64))return null;
+  const [dx,dy]=dir,r=scale(key),points=[];
+  const add=(x,y)=>points.push([dx*x-dy*y,dy*x+dx*y]);
+  if(shrink(key)){
+   const rho=r*Math.sqrt(1-2*s);
+   for(let j=0;j<=512;j++){
+    const phi=Math.PI*j/256;
+    add(rho*Math.cos(phi)-r,rho*Math.sin(phi));
+   }
+  }else if(key==='bowl'){
+   for(let j=1-bowl.length;j<bowl.length;j+=2){
+    const [y,x]=bowl[Math.abs(j)];
+    add(-root2*s-x/root2,Math.sign(j)*y/root2);
+   }
+  }else{
+   // Arclength parameterization with analytic asymptotes for distant wings.
+   const last=48+Math.abs(s),start=Math.max(0,-s-48);
+   for(const sign of [-1,1]){
+    for(let j=0;j<=960;j++){
+     const v=start+(last-start)*(sign<0?960-j:j)/960;
+     const x=-s-(v+Math.log1p(Math.exp(-2*v))-Math.LN2);
+     add(x,sign*(Math.PI/2-2*Math.atan(Math.exp(-v))));
+    }
+    if(start>0&&sign<0)points.push(null);
+   }
+  }
+  return points;
+ }
+ // One-way gap, reference to measured section, with no artificial closing chord.
+ function profileGap(points,segments){
+  let gap=0,count=0;
+  for(const p of points||[])if(p&&p[0]**2+p[1]**2<=radius*radius){
+   gap=Math.max(gap,nearest(p[0],p[1],segments));count++;
+  }
+  return count>4?gap:null;
+ }
+ // Samples [weight, H.n, nx, ny, Y.n]. The odd third component of the
+ // normal cancels by reflection. On products integrate the line analytically.
+ function samples(d,a,angular=24){
+  const out=[],q=a.q,B=a.py*q;
+  let count=0;
+  for(let i=0;i<d.n;i++){
+   const x=q*(d.x[i]-a.px),r=q*d.y[i],y=r-B;
+   const remain=radius**2-x*x-y*y;
+   if(remain<=0)continue;
+   count++;
+   const [tx,ty]=tangent(d,i),nx=-ty,nr=tx;
+   const w=d.h[i]*q,H=(d.k[i]+d.l[i])/q;
+   if(!d.rot)out.push([w*2*Math.sqrt(remain),H,nx,nr,x*nx+y*nr]);
+   else{
+    const alpha=2*Math.asin(Math.min(1,Math.sqrt(remain/(4*r*B))));
+    for(let j=0;j<angular;j++){
+     const c=Math.cos(alpha*(j+.5)/angular);
+     out.push([w*r*2*alpha/angular,H,nx,nr*c,x*nx+(r-B*c)*nr]);
+    }
+   }
+  }
+  return count<6?[]:out;
+ }
+ function residual(P,key,s,[dx,dy]){
+  if(P.length<6)return null;
+  let xx=0,xy=0,yy=0,hx=0,hy=0,W=0,reference=0;
+  for(const [w,H,x,y,yn] of P){
+   W+=w;xx+=w*x*x;xy+=w*x*y;yy+=w*y*y;hx+=w*x*H;hy+=w*y*H;
+   const along=scale(key)*(dx*x+dy*y);
+   // Both shrinkers obey the full ambient self-shrinker equation.
+   // The axis is tangent to an exact cylinder, so its normal term vanishes.
+   const signed=shrink(key)?H+(yn+along)/(1-2*s):H+along;
+   reference+=w*signed*signed;
+  }
+  if(!(W>0))return null;
+  const angle=Math.atan2(2*xy,xx-yy)/2,c=Math.cos(angle),d=Math.sin(angle);
+  let vx=0,vy=0,rank=0;
+  for(const [x,y] of [[c,d],[-d,c]]){
+   const eig=x*x*xx+2*x*y*xy+y*y*yy;
+   if(eig<1e-9*W)continue;
+   const speed=(x*hx+y*hy)/eig;
+   vx+=x*speed;vy+=y*speed;rank++;
+  }
+  let error=0;
+  for(const [w,H,x,y] of P)error+=w*(H-x*vx-y*vy)**2;
+  return {law:key==='none'?null:Math.sqrt(reference/W),fit:Math.sqrt(error/W),vx,vy,rank};
+ }
+ // Regress q^(-2) on t over a final range of curvatures. This ansatz
+ // presupposes near-linear behavior and cannot classify a singularity.
+ function projectTime(frames,factor){
+  const last=frames.at(-1),cut=last.q/factor;
+  let first=frames.length-1;
+  while(first>0&&frames[first].q>cut)first--;
+  const v=frames.slice(first),n=v.length;
+  if(n<10||v[0].q>cut*1.03||v.some(f=>f.q* f.h>.22))return null;
+  let mx=0,my=0;
+  for(let f of v){mx+=(f.t-last.t)/n;my+=1/(f.q*f.q*n)}
+  let xx=0,xy=0,yy=0;
+  for(let f of v){
+   const x=f.t-last.t-mx,y=f.q**-2-my;
+   xx+=x*x;xy+=x*y;yy+=y*y;
+  }
+  const T=last.t+mx-my*xx/xy;
+  if(!(xy<0&&xy*xy>=.98*xx*yy&&T>last.t&&Number.isFinite(T)))return null;
+  return T;
+ }
+ // This secant uses only measured times. For a cylinder it is 1/2.
+ function secant(prev,v){
+  if(!prev||v.q<=1.01*prev.q||v.t<=prev.t)return null;
+  return (v.t-prev.t)/(prev.q**-2-v.q**-2);
+ }
+ function rates(run,m){
+  const f=m.exact?Array.from({length:301},(_,i)=>{
+   const t=-32*2**(-14*i/300);
+   return {t,q:1/Math.sqrt(-Math.expm1(2*t))};
+  }):run.frames;
+  if(m.exact||m.cyl)return {f,T:m.cyl ? .5 : 0,exact:true};
+  const last=f.at(-1);
+  if(run.noGrowth||last.q<3*f[0].q||f.some(v=>v.q>last.q*1.005))return {f};
+  const estimates=[1.5,2,3].map(k=>projectTime(f,k));
+  if(!estimates.every(Number.isFinite))return {f};
+  const T=estimates[1],lo=Math.min(...estimates),hi=Math.max(...estimates);
+  if(hi-lo>.5*(T-last.t))return {f};
+  return {f,T,lo,hi,exact:false};
+ }
+ return {labels,axis,bowlTable,reference,profileGap,samples,residual,rates,secant,projectTime};
+})();
+
 // Explanations live outside the editable document so every reading keeps its units.
 const texLaw=String.raw;
 const guide={
@@ -1026,12 +1243,168 @@ function refreshControls(){
 function setupResearch(){
  $('cycle').onclick=cycleScales;
  $('numNote').onclick=()=>openNotes(4);
- $('analysisPanel').ontoggle=()=>{if(now&&researchActive)drawChart()};
+ $('analysisPanel').ontoggle=()=>{
+  if(!now)return;
+  if(!$('analysisPanel').open){calcToken++;return}
+  drawChart();if(series.some(v=>!v))historyForAnchor()
+ };
  $('research').addEventListener('click',e=>{
   const b=e.target.closest('[data-info]');
   if(b)explain(b.dataset.info);
  });
  for(const b of $('research').querySelectorAll('[data-info]'))if(b.classList.contains('infoBtn'))b.setAttribute('aria-label','Explain '+guide[b.dataset.info][0]);
+}
+
+Object.assign(guide,{
+ reference:['Reference solitons',texLaw`|\widetilde A|(0,0)=1,\qquad r_{\rm cyl}=\sqrt{1-2s},\quad r_{\rm sph}=\sqrt{2-4s}`,
+ 'The white dashed section goes through the origin at s = 0. Its outward axis is fixed by the sampled profile normal opposite the bending direction at the base tip. The cylinder and sphere centers are one and √2 units behind that tip.',
+ 'The grim reaper travels inward at speed 1. The bowl travels at √2 because both tip curvatures are 1/√2. Compare the same reference at several times, especially −4, −1 and 0.',
+ 'This registration uses the generating curve at the base time. It can be unsuitable at a neck or if the peak jumps. The bowl uses the radial graph ODE up to unit-speed radius 32 and is displayed for s ≥ −64.'],
+ shape:['Section gap',texLaw`\max_{x\in\Gamma_{\rm ref}\cap B_4}\operatorname{dist}(x,\Gamma_s)`,
+ 'The largest sampled distance from the selected reference section inside radius four to the measured polyline, in rescaled coordinates.',
+ 'This tests the chosen model at a fixed position and orientation. Compare the selected model at more than one s.',
+ 'Extra sheets and differences normal to the section can go undetected. A dash can mean that the reference misses B₄. The separate Eɢ column always uses the horizontal grim reaper.'],
+ law:['Reference equation defect',texLaw`\left(\frac{\int_{M\cap B_4} e^2\,d\mu}{\int_{M\cap B_4}d\mu}\right)^{1/2}`,
+ 'For a translator, e is the normal component of H⃗ − V at the prescribed velocity. For a shrinker it is the normal component of H⃗ + (Y − c)/(1−2s), using its fixed center c and extinction time 1/2 in rescaled units.',
+ 'The computation weights by surface area, including all local sheets. The straight direction is integrated exactly on products. On rotating surfaces 24 midpoint angles per half arc represent each ring inside the ball.',
+ 'A common motion law can admit many solutions. This test alone cannot select a unique model. Coarse mesh spacing, interpolation and small intersections with B₄ affect accuracy.'],
+ fit:['Best instantaneous translation',texLaw`\min_{V\in\mathbb R^3}\left(\frac{1}{|S|}\int_S|\vec H-V^\perp|^2\,d\mu\right)^{1/2},\quad S=\widetilde M_s^{\,i}\cap B_4`,
+ 'The displayed quantity is the area-normalized root mean square after fitting a constant velocity on this single slice. Reflection symmetry lets us set the third component to zero. A tangential component may be undetermined.',
+ 'Compare the residual and the fitted velocity across several s. A translator should admit one velocity throughout. A small residual with speed near zero may indicate a nearly static patch.',
+ 'Nearly parallel normals make the fit ill-conditioned. We discard eigenvalues below 10⁻⁹ times the sampled area. Independent fits at separate times do not prove translating motion.'],
+ projection:['Where T comes from',texLaw`Q_{\max}(t)^{-2}\approx b(\widehat T-t)`,
+ 'The cylinder has T = 1/2 and the Angenent oval has T = 0. Otherwise a line is fitted to inverse squared peak curvature over the tail beginning near one half of the final peak. Its zero is the extrapolated time.',
+ 'The shaded band varies the start of the fit from one third to two thirds of the final peak. It measures sensitivity to that choice. A marker on each graph identifies the selected base time tᵢ.',
+ 'Linear extrapolation favors Type I behavior. A stable fit does not justify the ansatz. The band is not a confidence interval. No extrapolation is shown for weak growth, poor resolution, short or unstable fits. The final solver time is never used as T.'],
+ growth:['Peak curvature history',texLaw`Q_{\max}(t)=\max_{M_t}|A|,\quad x=-\log(T-t),\quad y=\log Q_{\max}`,
+ 'Each numerical frame supplies one peak. The exact oval is sampled on a logarithmic time grid. This history covers the run, independent of the slice slider.',
+ 'Dots mark selectable base times. The dashed line has slope 1/2 and passes through the last point. Parallel growth is consistent with a power law of exponent 1/2 over this interval.',
+ 'Changing T changes the horizontal coordinate. If no credible estimate is available, the plot uses physical time and hides the guide. A finite interval cannot determine the singularity type.'],
+ rate:['Normalized peak curvature',texLaw`\mathcal R(t)=(T-t)\,Q_{\max}(t)^2`,
+ 'At finite singular time T, Type I means this quantity remains bounded near T. Type II means its limsup is infinite. In the absence of T the right chart shows adjacent secants instead.',
+ 'The round cylinder and round sphere both yield 1/2 in the norm of the second fundamental form. Examine the trend near the right end and compare the uncertainty band when T is estimated.',
+ 'A finite increase or plateau cannot establish either class. The fitted time uses the same observations as this plot, so also inspect the T-free statistic.'],
+ secant:['A comparison without T',texLaw`B_i=\frac{t_i-t_{i-1}}{Q_{i-1}^{-2}-Q_i^{-2}}`,
+ 'The inverse magnitude of a secant slope of Q⁻² between adjacent increasing base curvatures. It is independent of any singular time estimate.',
+ 'If Q² = C/(T−t) throughout the interval then Bᵢ = C. Compare later pairs with earlier pairs. The shrinking cylinder gives 1/2.',
+ 'Pairs with at most 1% growth or nonincreasing times are omitted. Small differences amplify noise. This local statistic does not classify the singularity.']
+});
+let localTest=null,rateRun=null;
+function defaultReference(){return m.cyl||m.id==='torus'?'cylinder':m.grim?'grim':'none'}
+function setupRunTests(){
+ $('reference').value=defaultReference();
+ rateRun=Diagnostics.rates(run,m);
+ rateRun.sec=list.map((v,i)=>Diagnostics.secant(list[i-1],v));
+ for(const b of [$('ratePanel'),$('lawPanel')])b.open=false;
+}
+function analyzeSlice(){
+ const key=$('reference').value,dir=Diagnostics.axis(a);
+ const points=Diagnostics.reference(key,s,dir);
+ const P=Diagnostics.samples(now.d,a);
+ const r=Diagnostics.residual(P,key,s,dir);
+ const gap=Diagnostics.profileGap(points,rows[a.i].S);
+ localTest={key,dir,points,gap,r};
+ const shrinking=key==='sphere'||key==='cylinder',none=key==='none';
+ const show=x=>fmt(x,5);
+ put('lawBrief',none?'Choose a reference in Profiles · Best translation '+show(r?.fit):Diagnostics.labels[key]+' · Gap '+show(gap)+' · Equation RMS '+show(r?.law));
+ put('refGap',show(gap));put('refLaw',show(r?.law));put('fitError',show(r?.fit));
+ put('lawName',(none?'Reference':shrinking?'Shrinker':'Translator')+' defect');
+ const q=key==='sphere'||key==='bowl'?Math.SQRT2:1;
+ const vec=(x,y)=>'('+fmt(x,3)+', '+fmt(y,3)+', 0)';
+ put('lawExplain',none?'Choose a soliton to test its motion law.':(shrinking?'Fixed center c = ':'Fixed velocity V = ')+vec(-q*dir[0],-q*dir[1])+(shrinking?' and rescaled extinction at ½.':'.'));
+ put('fitV',r?'Fitted V = '+vec(r.vx,r.vy)+(r.rank<2?' · Poorly constrained.':' · One slice only.'):'Insufficient surface inside B₄.');
+ let foot='Both defects are area-weighted RMS values on the rescaled surface inside B₄. Check other times and refine the mesh before interpreting small errors.';
+ if(!r||!points&&!none)foot=!r?'Too few surface samples in B₄. Move closer to s = 0.':'The numerical bowl profile is displayed from s = −64. Its motion law can still be tested.';
+ else if(now.d.g.hmax*a.q>.22)foot='Coarse slice in blow-up units. Qᵢh exceeds 0.22 here. Interpret these estimates with caution.';
+ put('lawCaution',foot);
+ const {T,lo,hi,exact}=rateRun,ok=Number.isFinite(T);
+ const prec=x=>Number(x.toPrecision(8)).toString();
+ const tag=exact?'Known T = '+prec(T):ok?'Extrapolated T̂ ≈ '+prec(T):'Singular time unavailable';
+ $('ratePanel').dataset.state=exact?'exact':ok?'estimate':'unavailable';
+ put('rateBrief',tag+(ok?' · '+(exact?'(T − tᵢ)':'(T̂ − tᵢ)')+'Qᵢ² = '+short((T-a.t)*a.q*a.q):' · T-free comparison'));
+ put('rateStatus',tag);
+ put('fitRange',exact?'Analytic extinction time · '+m.name:ok?'Tail fits span '+prec(lo)+' to '+prec(hi)+' · Model-dependent estimate':'The recorded tail does not support a stable fit. Only measured quantities are shown.');
+ put('rateTitle',ok?'Normalized curvature':'T-free secants');
+ put('peakValue','Qᵢ = '+short(a.q));
+ put('rateValue',ok?'ℛᵢ = '+fmt((T-a.t)*a.q*a.q,5):'Bᵢ = '+fmt(rateRun.sec[a.i],5));
+ put('growthKey',ok?'Dashed line · slope ½ through the final point. Select a dot to change base time.':'Select a dot to change base time. The horizontal axis is physical time.');
+ put('rateKey',ok?(exact?'Dashed line · cylinder benchmark ½.':'Band · varying the fit window at the same physical times. Dashed line · cylinder ½.'):'Each point compares adjacent increasing base curvatures.');
+ put('secant','T-free Bᵢ = '+fmt(rateRun.sec[a.i],5));
+ put('rateCaution',exact?'These readings refer to the selected base tᵢ, independent of playback in s.':ok?'The linear fit favors Type I scaling. Compare the T-free statistic. A finite plot cannot determine Type I or II.':'No solver stop time is substituted for T.');
+}
+function ratePlot(id,data,markers,xTitle,yTitle,guideLine,band){
+ const ctx=canvas(id);if(!ctx)return;
+ const {c,w,h}=ctx,l=58,r=w-18,top=30,b=h-42;
+ if(!data.length){label(c,'No increasing pairs',w/2,h/2,'#5c7278','center');$(id).onclick=null;return}
+ let min=Math.min(...data.map(p=>p[0])),max=Math.max(...data.map(p=>p[0]));
+ if(max-min<1e-14){min-=.5;max+=.5}
+ let values=[...data,...guideLine,...band].map(p=>p[1]);
+ let low=Math.min(...values),high=Math.max(...values),pad=Math.max(.035,.1*(high-low));
+ low-=pad;high+=pad;
+ if(id==='normalized')low=Math.max(0,low);
+ const X=x=>l+(r-l)*(x-min)/(max-min),Y=y=>b-(b-top)*(y-low)/(high-low);
+ const ink='#45636e',accent='#007c71',muted='#dce6e5';
+ label(c,yTitle,l,11,ink);label(c,xTitle,(l+r)/2,h-8,ink,'center');
+ for(let j=0;j<=4;j++){
+  const v=low+(high-low)*j/4,y=Y(v);
+  line(c,l,y,r,y,muted);label(c,qlabel(v),l-6,y,ink,'right');
+ }
+ let n=w<370?2:4;
+ for(let j=0;j<=n;j++){
+  const x=min+(max-min)*j/n;
+  label(c,qlabel(x),X(x),b+13,ink,j===n?'right':j===0?'left':'center');
+ }
+ if(band.length){
+  c.beginPath();for(const [x,y] of band)c.lineTo(X(x),Y(y));
+  c.closePath();c.fillStyle='#df874949';c.fill();
+ }
+ if(guideLine.length){
+  const [[x,y],[u,v]]=guideLine;
+  line(c,X(x),Y(y),X(u),Y(v),'#a76136',1.7,[5,4]);
+ }
+ c.beginPath();for(const [x,y] of data)c.lineTo(X(x),Y(y));
+ c.strokeStyle=accent;c.lineWidth=2.3;c.stroke();
+ const selected=markers.find(p=>p[2]===a.i);
+ if(selected)line(c,X(selected[0]),top,X(selected[0]),b,'#b66036',1,[3,4]);
+ for(const [x,y,i] of markers)dot(c,X(x),Y(y),i===a.i?5.6:3.7,i===a.i?'#c35725':accent,'white');
+ $(id).onclick=event=>{
+  let best=Infinity,index;
+  for(const [x,y,i] of markers){
+   const d=Math.hypot(event.offsetX-X(x),event.offsetY-Y(y));
+   if(d<best){best=d;index=i}
+  }
+  if(best<30)choose(index);
+ };
+}
+function drawRates(){
+ if(!$('ratePanel').open||!rateRun||!researchActive)return;
+ const {f,T,lo,hi,exact,sec}=rateRun,ok=Number.isFinite(T);
+ const X=v=>ok?-Math.log(T-v.t):v.t;
+ const peak=v=>[X(v),Math.log(v.q)],norm=(v,time=T)=>[X(v),(time-v.t)*v.q*v.q];
+ const first=f[0],last=f.at(-1),end=peak(last);
+ const xLabel=ok?(exact?'−log(T − t)':'−log(T̂ − t)'):'Physical time t';
+ const slope=ok?[[X(first),end[1]+.5*(X(first)-end[0])],end]:[];
+ ratePlot('growth',f.map(peak),list.map(v=>[...peak(v),v.i]),xLabel,'log max |A|',slope,[]);
+ if(ok){
+  const band=exact?[]:f.map(v=>norm(v,lo)).concat(f.map(v=>norm(v,hi)).reverse());
+  ratePlot('normalized',f.map(v=>norm(v)),list.map(v=>[...norm(v),v.i]),xLabel,
+   (exact?'(T − t)':'(T̂ − t)')+' max |A|²',[[X(first),.5],[X(last),.5]],band);
+ }else{
+  const pairs=list.filter(v=>Number.isFinite(sec[v.i])).map(v=>[v.i+1,sec[v.i],v.i]);
+  ratePlot('normalized',pairs,pairs,'Base index i','Bᵢ',[],[]);
+ }
+}
+function setupTests(){
+ const el=$('reference');
+ for(const [k,name] of Object.entries(Diagnostics.labels))el.add(new Option(name,k));
+ el.onchange=()=>{stop();analyzeSlice();drawScope()};
+ $('ratePanel').ontoggle=drawRates;
+ $('growthNotes').onclick=()=>openNotes(7);
+ $('lawNotes').onclick=()=>{
+  openNotes(7);
+  const heading=$('pages').children[7].querySelectorAll('h4')[1];
+  if(heading)heading.scrollIntoView({block:'start'});
+ };
 }
 
 
@@ -1127,18 +1500,17 @@ function drawScope(){
   for(let f of row.C)curve(c,f,X,Y,col,active?2.8:1.9);
   legend.push(sw(m.exact?'tᵢ '+short(row.a.t):'Q '+short(row.a.q),col));
  }
- if(!backward&&(m.grim||m.cyl)){
-   c.beginPath();
-   if(m.grim){
-    // Parameterize each wing by arclength on the reference curve.
-    for(let i=-320;i<=320;i++){
-      let v=i/320*(Math.abs(s)+w/scale+2),x=-s-(Math.abs(v)+Math.log1p(Math.exp(-2*Math.abs(v)))-Math.LN2),y=Math.sign(v)*(pi/2-2*Math.atan(Math.exp(-Math.abs(v))));
-      c.lineTo(X(x),Y(y));
-    }
-   }else c.arc(X(-1),Y(0),scale*Math.sqrt(1-2*s),0,2*pi);
-   c.strokeStyle='#f3f7fa';c.lineWidth=1.55;c.setLineDash([5,6]);c.stroke();c.setLineDash([]);
-   legend.push(sw(m.grim?'Grim reaper':'Cylinder','#edf3f5',true));
- }
+ if(!backward&&localTest?.points){
+  c.beginPath();
+  let first=true;
+  for(const p of localTest.points){
+   if(!p){first=true;continue}
+   if(first)c.moveTo(X(p[0]),Y(p[1]));else c.lineTo(X(p[0]),Y(p[1]));
+   first=false;
+  }
+  c.strokeStyle='#f9fafb';c.lineWidth=1.8;c.setLineDash([6,5]);c.stroke();c.setLineDash([]);
+  legend.push(sw(Diagnostics.labels[localTest.key],'#f9fafb',true));
+ }else if(!backward&&localTest?.key==='bowl')legend.push('Bowl overlay available at s ≥ −64');
  c.restore();dot(c,ox,oy,3.5,'#ffac78','#142f39');label(c,'pᵢ',ox+7,oy-11,'#ffbd8b');
  $('legend').innerHTML=legend.join('');
 }
@@ -1235,6 +1607,7 @@ function choose(k,first=false,cycling=false){
 }
 function historyForAnchor(){
  const token=++calcToken;
+ if(!$('analysisPanel').open)return;
  let order=[0,32,16,8,24,4,12,20,28];for(let i=0;i<=32;i++)if(!order.includes(i))order.push(i);
  
  function one(){
@@ -1298,7 +1671,7 @@ function update(){
  put('crossings',now.c.length+(now.c.length===1?(m.rot?" crossing circle":" crossing line"):m.rot?tr(" crossing circles"):tr(" crossing lines")));
  put('lambda',fmt(now.e.f,5));put('theta',fmt(now.theta,5));
  put('maxcenter','c ≈ ('+short(now.e.a)+', '+short(now.e.b)+')　√τ ≈ '+short(now.e.r));
- hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();
+ analyzeSlice();hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();drawRates();
 }
 function compareFine(){
  if(!fine){put('refineResult','');return;}
@@ -1329,7 +1702,7 @@ function load(model,n,verify=false,onReady){
   $('model').value=m.id;
   $('refine').disabled=false;put('refine',tr("Refine mesh"));
   $('edit').disabled=!!m.exact;
-  describeRun();
+  setupRunTests();describeRun();
   choose(m.exact?0:list.length-1,true);onReady?.();
  }
  if(model.exact){finish({n,frames:[]});return;}
@@ -1371,6 +1744,8 @@ $('tbody').onclick=e=>{let tr=e.target.closest('tr');if(tr)choose(+tr.dataset.ro
 function mode(v,b=false){
  $('modeInfo').dataset.info=b?'down':v?'local':'profiles';
  $('modeInfo').setAttribute('aria-label','Explain '+guide[$('modeInfo').dataset.info][0]);
+ $('refBox').hidden=v||b;
+ $('lawPanel').hidden=v||b;
  space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=v?'Local 3D':b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
 $('back').onclick=()=>{if(s===0)setTime(-1);mode(false,true);};$('sec').onclick=()=>mode(false);$('space').onclick=()=>mode(true);
 $('scope').onpointerdown=e=>{if(space){drag=[e.clientX,e.clientY,ang,tilt];$('scope').setPointerCapture(e.pointerId);}};
@@ -1396,7 +1771,7 @@ $('apply').onclick=()=>{
  try{input(v,512);}catch(e){put('bad',trError(e.message));return;}
  $('editor').close();load(v,512);
 };
-new ResizeObserver(()=>{if(now&&researchActive){drawScope();drawWorld();drawChart();}}).observe(document.querySelector('.board'));
+new ResizeObserver(()=>{if(now&&researchActive){drawScope();drawWorld();drawChart();drawRates();}}).observe(document.querySelector('.board'));
 
 
 function describeRun(){let n=run.n;
@@ -1594,7 +1969,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){familyView.stop();stop();pauseLecture();}});
-setupResearch();
+setupResearch();setupTests();
 computeMesh();
 
 // Planar profiles times a line. Times, lengths and curvature use H = k1 + k2.
@@ -1799,13 +2174,24 @@ const familyView=(()=>{
 })();
 
 const lectureAdapter={
- corePages:7,
+ corePages:8,
+ // Look up the sibling default v2 draft only when this exact v3 starter is open.
+ priorDraft(base){
+  const v2=JSON.parse(JSON.stringify(base));
+  v2.schemaVersion=2;v2.pages.splice(7,1);return v2
+ },
  viewName(v){if(v.kind==='family')return familyView.name()},
  upgrade(data,base){
-  if(data?.project!=='mcf'||data.schemaVersion!==1||!Array.isArray(data.fixed)||!Array.isArray(data.pages)||data.pages.length<6)return;
-  data.fixed.push(...base.fixed.filter(b=>b.id.startsWith('model-')).map(b=>({...b})));
-  data.pages.splice(6,0,JSON.parse(JSON.stringify(base.pages[6])));
-  data.schemaVersion=2
+  if(data?.project!=='mcf'||!Array.isArray(data.fixed)||!Array.isArray(data.pages))return;
+  if(data.schemaVersion===1&&data.pages.length>=6){
+   data.fixed.push(...base.fixed.filter(b=>b.id.startsWith('model-')).map(b=>({...b})));
+   data.pages.splice(6,0,JSON.parse(JSON.stringify(base.pages[6])));
+   data.schemaVersion=2
+  }
+  if(data.schemaVersion===2&&data.pages.length>=7){
+   data.pages.splice(7,0,JSON.parse(JSON.stringify(base.pages[7])));
+   data.schemaVersion=3
+  }
  },
  pause(){familyView.stop();stop();pauseLecture()},
  groups:[
@@ -1820,7 +2206,7 @@ const lectureAdapter={
   if(familyView.visible())return familyView.capture();
   if(!researchActive){if(!result)throw Error('Wait until the mesh is ready.');return {kind:'mesh',idx,selection,yaw,pitch,wire}}
   if(!a||!$('busy').hidden)throw Error('Wait until the flow is ready.');
-  return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open}
+  return {kind:'profile',model:m.id,custom:m.id==='custom'?{x:m.x,y:m.y,rot:m.rot}:null,anchor:a.i,s,ang,tilt,space,backward,advanced:$('analysisPanel').open,ref:$('reference').value,laws:$('lawPanel').open,rates:$('ratePanel').open}
  },
  validate(v){
   if(v.kind==='family')return familyView.valid(v);
@@ -1828,6 +2214,8 @@ const lectureAdapter={
   let between=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
   if(v.kind==='mesh')return between(v.idx,201)&&between(v.selection,2562)&&finite(v.yaw,v.pitch)&&typeof v.wire==='boolean';
   if(v.kind!=='profile'||!['rot','multi','torus','eight','circle','oval','custom'].includes(v.model)||!between(v.anchor,40)||!finite(v.s,v.ang,v.tilt)||v.s>0||typeof v.space!=='boolean'||typeof v.backward!=='boolean')return false;
+  if(v.ref!==undefined&&(typeof v.ref!=='string'||!Object.hasOwn(Diagnostics.labels,v.ref)))return false;
+  if([v.laws,v.rates].some(x=>x!==undefined&&typeof x!=='boolean'))return false;
   if(v.advanced!==undefined&&typeof v.advanced!=='boolean')return false;
   if(v.model==='custom'){let c=v.custom;if(!c||typeof c.x!=='string'||typeof c.y!=='string'||typeof c.rot!=='boolean'||c.x.length>250||c.y.length>250)return false;input({x:c.x,y:c.y,rot:c.rot},512)}
   return true
@@ -1840,7 +2228,9 @@ const lectureAdapter={
    if(!result)return alert('Mesh is loading. Please select this view again in a moment.');
    switchDemo(false);({yaw,pitch,selection,wire}=v);$('meshLines').setAttribute('aria-pressed',wire);seek(v.idx);return
   }
-  const replay=()=>{if(!list[v.anchor])return alert('This scale is unavailable.');$('analysisPanel').open=!!v.advanced;choose(v.anchor);setTime(v.s);ang=v.ang;tilt=v.tilt;mode(v.space,v.backward)};
+  const replay=()=>{if(!list[v.anchor])return alert('This scale is unavailable.');$('reference').value=v.ref??defaultReference();
+   $('lawPanel').open=!!v.laws;$('ratePanel').open=!!v.rates;
+   $('analysisPanel').open=!!v.advanced;choose(v.anchor);setTime(v.s);ang=v.ang;tilt=v.tilt;mode(v.space,v.backward)};
   if(m?.id===v.model&&m.id!=='custom'){switchDemo(true);replay();return}
   researchActive=true;$('research').hidden=false;$('intro').hidden=true;$('introNav').setAttribute('aria-pressed',false);$('researchNav').setAttribute('aria-pressed',true);
   let id=v.model,model=id==='custom'?{id,name:'Custom surface',x:v.custom.x,y:v.custom.y,rot:v.custom.rot}:{...models[id],id};
@@ -1913,8 +2303,11 @@ function paint(){
  host.refresh()
 }
 buttons.onchange=()=>{let v=doc.views[buttons.value];buttons.value='';if(v)host.restore(v)};
-let fingerprint=0;for(let c of JSON.stringify(base))fingerprint=(Math.imul(fingerprint,31)+c.charCodeAt(0))>>>0;
-let key='math-talk:'+base.project+':'+fingerprint;
+function draftKey(data){
+ let fingerprint=0;for(let c of JSON.stringify(data))fingerprint=(Math.imul(fingerprint,31)+c.charCodeAt(0))>>>0;
+ return 'math-talk:'+data.project+':'+fingerprint
+}
+const key=draftKey(base);
 function save(){
  try{localStorage.setItem(key,JSON.stringify({doc,when:Date.now()}));el('saveState').textContent='Draft saved locally'}
  catch{el('saveState').textContent='Local save unavailable. Save JSON.'}
@@ -2041,6 +2434,10 @@ el('saveHTML').onclick=()=>{
 paint();
 try{
  let old=JSON.parse(localStorage.getItem(key));
+ if(!old&&host.priorDraft){
+  old=JSON.parse(localStorage.getItem(draftKey(host.priorDraft(base))));
+  if(old?.doc)host.upgrade?.(old.doc,base)
+ }
  if(old&&JSON.stringify(old.doc)!==JSON.stringify(base)){
   check(old.doc);el('draftInfo').textContent='A draft from '+new Date(old.when).toLocaleString()+' is available in this browser. The embedded copy stays in your file.';
   el('skipDraft').onclick=()=>el('draft').close();

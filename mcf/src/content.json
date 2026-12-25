@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "project": "mcf",
   "fixed": [
     {
@@ -652,6 +652,124 @@
           "type": "Reference",
           "text": "Coiculescu & Schwartz · The affine shape of a figure-eight under the curve shortening flow\nTheorem 1.1 concerns a particular monotone class. An overlay alone cannot verify its hypotheses.",
           "url": "https://arxiv.org/abs/2106.09213"
+        }
+      ]
+    },
+    {
+      "id": "page-tests",
+      "title": "Growth & solitons",
+      "blocks": [
+        {
+          "id": "tests-1",
+          "type": "Title",
+          "text": "How fast does curvature grow?"
+        },
+        {
+          "id": "tests-2",
+          "type": "Text",
+          "text": "Write $Q(t)=\\max_{M_t}|A|$. Suppose the first singular time is $T<\\infty$. Type I means that $\\mathcal R$ remains bounded near $T$. In Type II its limsup is infinite."
+        },
+        {
+          "id": "tests-3",
+          "type": "Equation",
+          "text": "\\mathcal R(t)=(T-t)Q(t)^2,\\qquad B_i=\\frac{t_i-t_{i-1}}{Q_{i-1}^{-2}-Q_i^{-2}}."
+        },
+        {
+          "id": "tests-4",
+          "type": "Text",
+          "text": "If $Q(t)^2=C/(T-t)$, then both quantities equal $C$. The secant $B_i$ uses no estimate of $T$. It becomes sensitive to noise when successive curvatures are close. The round cylinder and round sphere both give $C=1/2$ despite their different shapes."
+        },
+        {
+          "id": "tests-5",
+          "type": "Prompt",
+          "text": "Try the shrinking cylinder at $s=-1$. Play scales. Do the profiles agree? Does the normalized curvature change? Switch to the immersed example and compare the last three values of $B_i$."
+        },
+        {
+          "id": "tests-6",
+          "type": "Heading",
+          "text": "A conditional extrapolation"
+        },
+        {
+          "id": "tests-7",
+          "type": "Text",
+          "text": "The preset unit cylinder has $T=1/2$. The exact oval has $T=0$. In other runs the final snapshot is a stopping point. A least-squares line fitted to $Q^{-2}$ versus $t$ gives a candidate zero $\\widehat T$. The default fit uses the final curvature range from approximately $Q_{\\rm end}/2$ to $Q_{\\rm end}$. The band varies the lower endpoint to $Q_{\\rm end}/3$ and $2Q_{\\rm end}/3$ at fixed physical times."
+        },
+        {
+          "id": "tests-8",
+          "type": "Remark",
+          "text": "This estimator assumes nearly linear decay of $Q^{-2}$, so it can mask faster growth. The band measures sensitivity to the fitting window only. We omit the estimate for weak growth, low resolution or unstable fits. Neither the fit nor a finite graph establishes a singularity type."
+        },
+        {
+          "id": "tests-9",
+          "type": "Heading",
+          "text": "One section and two tests"
+        },
+        {
+          "id": "tests-10",
+          "type": "Text",
+          "text": "Fix a normal axis $e$ pointing away from the bending direction of the base profile. The dashed section passes through the origin at $s=0$ with $|A|=1$. In coordinates along $e$ and its in-plane perpendicular, the cylinder and sphere sections satisfy"
+        },
+        {
+          "id": "tests-11",
+          "type": "Equation",
+          "text": "(X+a)^2+Y^2=a^2(1-2s),\\qquad a=1\\ \\text{or}\\ \\sqrt 2."
+        },
+        {
+          "id": "tests-12",
+          "type": "Text",
+          "text": "Their centers are $c=-ae$ and the two models vanish at $s=1/2$. For the grim reaper cylinder $X=-s+\\log\\cos Y$. For the bowl use the unit-speed radial graph $U$ with slope $p$."
+        },
+        {
+          "id": "tests-13",
+          "type": "Equation",
+          "text": "p'=(1+p^2)(1-p/r),\\qquad U'=p,\\quad U(0)=p(0)=0."
+        },
+        {
+          "id": "tests-14",
+          "type": "Equation",
+          "text": "X=-\\sqrt2\\,s-\\frac{U(\\sqrt2\\,|Y|)}{\\sqrt2}."
+        },
+        {
+          "id": "tests-15",
+          "type": "Text",
+          "text": "The two tip curvatures of the unit-speed bowl have magnitude $1/2$. Multiplying lengths by $1/\\sqrt2$ makes $|A|=1$ and the speed $\\sqrt2$. The graph is integrated by fourth-order Runge–Kutta from its regular Taylor expansion, with step $1/128$ up to radius 32. The display stops at $s=-64$ in the past."
+        },
+        {
+          "id": "tests-16",
+          "type": "Heading",
+          "text": "Equation defects on the surface"
+        },
+        {
+          "id": "tests-17",
+          "type": "Text",
+          "text": "Let $S=\\widetilde M_s^{\\,i}\\cap B_4(0)$. For shrinkers and translators respectively, take the root mean square of the following fields on $S$, with surface area as the weight."
+        },
+        {
+          "id": "tests-18",
+          "type": "Equation",
+          "text": "\\vec H+\\frac{(Y-c)^\\perp}{1-2s},\\qquad \\vec H-V^\\perp."
+        },
+        {
+          "id": "tests-19",
+          "type": "Text",
+          "text": "The reference velocity is $-e$ for the grim reaper and $-\\sqrt2\\,e$ for the bowl. The separate best translation minimizes the second defect over constant vectors on one slice. Product surfaces use the length of each straight segment in the ball. Rotational surfaces use midpoint quadrature over the visible arcs in the ball, counting every sheet."
+        },
+        {
+          "id": "tests-20",
+          "type": "Prompt",
+          "text": "A small section gap can miss an extra sheet. A small equation defect can hold for different solutions. Does the same velocity still work at $s=-4,-1,0$ after refining the mesh?"
+        },
+        {
+          "id": "tests-21",
+          "type": "Reference",
+          "text": "J. Clutterbuck, O. C. Schnürer & F. Schulze · Stability of translating solutions to mean curvature flow\nSection 2 derives the radial ODE.",
+          "url": "https://arxiv.org/abs/math/0509372"
+        },
+        {
+          "id": "tests-22",
+          "type": "Reference",
+          "text": "R. Haslhofer · Lectures on mean curvature flow of surfaces\nSingularities, rescaling and ancient limits.",
+          "url": "https://arxiv.org/abs/2105.10485"
         }
       ]
     }

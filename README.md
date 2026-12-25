@@ -8,7 +8,7 @@ Open **mcf/index.html** in a modern desktop browser. This English edition includ
 
 1. Select **Edit talk**. In **Methods & limits**, select **Edit page** to start at the current chapter. Double-click a note or a fixed title to edit it directly.
 2. Select a block in the center and type in the right-hand panel. Insert inline math with dollar signs, for example `$H=2/R$`. Equation blocks take plain LaTeX without delimiters. KaTeX supports a subset of LaTeX. Invalid expressions are flagged before presenting or exporting. Check the mathematics yourself.
-3. Add pages or blocks in Lecture notes. Drag by the dotted handle or use the arrow buttons. The first seven pages are navigation targets and cannot be deleted. Simulation panels have fixed positions. Their titles, explanatory prompts, captions and main formulas can be edited. Computed readings and model equations remain tied to the solver.
+3. Add pages or blocks in Lecture notes. Drag by the dotted handle or use the arrow buttons. The first eight pages are navigation targets and cannot be deleted. Simulation panels have fixed positions. Their titles, explanatory prompts, captions and main formulas can be edited. Computed readings and model equations remain tied to the solver.
 4. Use **Present** to view the selected section. Escape closes the editor after validation. **Undo** and **Redo** work during the current session.
 5. To return to a particular experiment, pause it, select **Edit talk**, then **Save current view**. Use **Saved views** at the top to replay. A bookmark stores camera and time settings, the selected vertex or model and basepoint, and the view mode. It does not embed simulation arrays or the optional refinement run. Changing models may require a fresh solve.
 
@@ -52,3 +52,17 @@ Version 2 imports version 1 project JSON by inserting the Solitons page after th
 Choose **Shrinking cylinder**, set s to −1 and select **Play scales**. This uses only basepoints with enough history and keeps s fixed. **Play time** instead holds one basepoint fixed. The left plot automatically fits the original slice, including a physical scale bar and a dashed outline at the base time. The cyan curve on the right is the selected rescaling. **Blow-down** needs negative time and **Local 3D** supports dragging.
 
 Select an information button for definitions and limitations. **Research diagnostics** opens the entropy history, mesh comparison and table of basepoints. Adjacent-scale gaps and coarse–fine gaps measure different changes. Save a view to retain the open panel and the selected rescaling.
+
+### Local geometry and curvature growth
+
+In **Profiles**, set **Reference** to a cylinder, sphere, grim reaper cylinder or bowl translator. The last two move with speeds 1 and √2 in the rescaled coordinates. All four have curvature norm 1 at the selected origin at time zero. Alignment follows the negative curvature vector of the generating curve at the basepoint. It stays fixed as the rescaled time changes. Near inflections or branch switches, check the alignment manually. The numerical bowl is shown for s ≥ −64.
+
+Open **Soliton comparison** to distinguish a one-way section gap from a surface equation defect. The best constant translation is estimated separately at each time. Check that the velocity as well as the error is consistent over a time interval. Observing one slice does not establish convergence to any soliton.
+
+**Curvature growth** covers the whole physical run. The selected marker belongs to the base time, independent of s. The unit cylinder and the exact oval have known extinction times. Other examples may show a model-dependent extrapolation. We fit inverse squared curvature against time on three final windows with peak factors 1.5, 2 and 3. A tail needs at least ten frames per window, negative regression slope, coefficient of determination at least 0.98, a future zero, acceptable mesh resolution and a spread at most half the estimated remaining time. These heuristics do not bound the true singular time. The displayed envelope varies the extrapolation at fixed physical times. If the tail fails the checks, the charts switch to physical time and the T-free inverse secants. The final snapshot is never used as a singular time.
+
+See **Methods & limits → Growth & solitons** for the mathematical definitions and limitations. Version 3 imports versions 1 and 2 by inserting the new notes before any additional user pages. The viewer can recognize the previous starter's draft in the same browser storage. Use Save JSON to transfer work across devices or local file paths.
+
+### Verification
+
+The numerical tests in `tests/analysis.cjs` cover the radial ODE and its step refinement, translator velocities, shrinking benchmarks, the rotational area quadrature and extrapolation guards. To test the built HTML with the network disabled, install Python Playwright and its Chromium distribution and run `python3 tests/offline.py`. To use a local Chromium binary, set `CHROMIUM_PATH` to its executable. The test creates only temporary downloads and checks the saved view after reopening the exported HTML.

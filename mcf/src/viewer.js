@@ -91,18 +91,17 @@ function drawScope(){
   for(let f of row.C)curve(c,f,X,Y,col,active?2.8:1.9);
   legend.push(sw(m.exact?'tᵢ '+short(row.a.t):'Q '+short(row.a.q),col));
  }
- if(!backward&&(m.grim||m.cyl)){
-   c.beginPath();
-   if(m.grim){
-    // Parameterize each wing by arclength on the reference curve.
-    for(let i=-320;i<=320;i++){
-      let v=i/320*(Math.abs(s)+w/scale+2),x=-s-(Math.abs(v)+Math.log1p(Math.exp(-2*Math.abs(v)))-Math.LN2),y=Math.sign(v)*(pi/2-2*Math.atan(Math.exp(-Math.abs(v))));
-      c.lineTo(X(x),Y(y));
-    }
-   }else c.arc(X(-1),Y(0),scale*Math.sqrt(1-2*s),0,2*pi);
-   c.strokeStyle='#f3f7fa';c.lineWidth=1.55;c.setLineDash([5,6]);c.stroke();c.setLineDash([]);
-   legend.push(sw(m.grim?'Grim reaper':'Cylinder','#edf3f5',true));
- }
+ if(!backward&&localTest?.points){
+  c.beginPath();
+  let first=true;
+  for(const p of localTest.points){
+   if(!p){first=true;continue}
+   if(first)c.moveTo(X(p[0]),Y(p[1]));else c.lineTo(X(p[0]),Y(p[1]));
+   first=false;
+  }
+  c.strokeStyle='#f9fafb';c.lineWidth=1.8;c.setLineDash([6,5]);c.stroke();c.setLineDash([]);
+  legend.push(sw(Diagnostics.labels[localTest.key],'#f9fafb',true));
+ }else if(!backward&&localTest?.key==='bowl')legend.push('Bowl overlay available at s ≥ −64');
  c.restore();dot(c,ox,oy,3.5,'#ffac78','#142f39');label(c,'pᵢ',ox+7,oy-11,'#ffbd8b');
  $('legend').innerHTML=legend.join('');
 }
@@ -199,6 +198,7 @@ function choose(k,first=false,cycling=false){
 }
 function historyForAnchor(){
  const token=++calcToken;
+ if(!$('analysisPanel').open)return;
  let order=[0,32,16,8,24,4,12,20,28];for(let i=0;i<=32;i++)if(!order.includes(i))order.push(i);
  
  function one(){
@@ -262,7 +262,7 @@ function update(){
  put('crossings',now.c.length+(now.c.length===1?(m.rot?" crossing circle":" crossing line"):m.rot?tr(" crossing circles"):tr(" crossing lines")));
  put('lambda',fmt(now.e.f,5));put('theta',fmt(now.theta,5));
  put('maxcenter','c ≈ ('+short(now.e.a)+', '+short(now.e.b)+')　√τ ≈ '+short(now.e.r));
- hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();
+ analyzeSlice();hints();drawScope();drawWorld();drawChart();compareFine();refreshControls();drawRates();
 }
 function compareFine(){
  if(!fine){put('refineResult','');return;}
@@ -293,7 +293,7 @@ function load(model,n,verify=false,onReady){
   $('model').value=m.id;
   $('refine').disabled=false;put('refine',tr("Refine mesh"));
   $('edit').disabled=!!m.exact;
-  describeRun();
+  setupRunTests();describeRun();
   choose(m.exact?0:list.length-1,true);onReady?.();
  }
  if(model.exact){finish({n,frames:[]});return;}
@@ -335,6 +335,8 @@ $('tbody').onclick=e=>{let tr=e.target.closest('tr');if(tr)choose(+tr.dataset.ro
 function mode(v,b=false){
  $('modeInfo').dataset.info=b?'down':v?'local':'profiles';
  $('modeInfo').setAttribute('aria-label','Explain '+guide[$('modeInfo').dataset.info][0]);
+ $('refBox').hidden=v||b;
+ $('lawPanel').hidden=v||b;
  space=v;backward=b;$('back').setAttribute('aria-pressed',b);$('plotTitle').innerHTML=v?'Local 3D':b?tr("Blow-down <span class=\"small\"> · M̃ᶦ(s) / √(−s)</span>"):tr("Parabolic blow-up");$('sec').setAttribute('aria-pressed',!v&&!b);$('space').setAttribute('aria-pressed',v);$('scope').classList.toggle('drag',v);drawScope();}
 $('back').onclick=()=>{if(s===0)setTime(-1);mode(false,true);};$('sec').onclick=()=>mode(false);$('space').onclick=()=>mode(true);
 $('scope').onpointerdown=e=>{if(space){drag=[e.clientX,e.clientY,ang,tilt];$('scope').setPointerCapture(e.pointerId);}};
@@ -360,7 +362,7 @@ $('apply').onclick=()=>{
  try{input(v,512);}catch(e){put('bad',trError(e.message));return;}
  $('editor').close();load(v,512);
 };
-new ResizeObserver(()=>{if(now&&researchActive){drawScope();drawWorld();drawChart();}}).observe(document.querySelector('.board'));
+new ResizeObserver(()=>{if(now&&researchActive){drawScope();drawWorld();drawChart();drawRates();}}).observe(document.querySelector('.board'));
 
 
 function describeRun(){let n=run.n;
@@ -558,5 +560,5 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){familyView.stop();stop();pauseLecture();}});
-setupResearch();
+setupResearch();setupTests();
 computeMesh();

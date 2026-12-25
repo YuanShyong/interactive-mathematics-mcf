@@ -63,8 +63,11 @@ function paint(){
  host.refresh()
 }
 buttons.onchange=()=>{let v=doc.views[buttons.value];buttons.value='';if(v)host.restore(v)};
-let fingerprint=0;for(let c of JSON.stringify(base))fingerprint=(Math.imul(fingerprint,31)+c.charCodeAt(0))>>>0;
-let key='math-talk:'+base.project+':'+fingerprint;
+function draftKey(data){
+ let fingerprint=0;for(let c of JSON.stringify(data))fingerprint=(Math.imul(fingerprint,31)+c.charCodeAt(0))>>>0;
+ return 'math-talk:'+data.project+':'+fingerprint
+}
+const key=draftKey(base);
 function save(){
  try{localStorage.setItem(key,JSON.stringify({doc,when:Date.now()}));el('saveState').textContent='Draft saved locally'}
  catch{el('saveState').textContent='Local save unavailable. Save JSON.'}
@@ -191,6 +194,10 @@ el('saveHTML').onclick=()=>{
 paint();
 try{
  let old=JSON.parse(localStorage.getItem(key));
+ if(!old&&host.priorDraft){
+  old=JSON.parse(localStorage.getItem(draftKey(host.priorDraft(base))));
+  if(old?.doc)host.upgrade?.(old.doc,base)
+ }
  if(old&&JSON.stringify(old.doc)!==JSON.stringify(base)){
   check(old.doc);el('draftInfo').textContent='A draft from '+new Date(old.when).toLocaleString()+' is available in this browser. The embedded copy stays in your file.';
   el('skipDraft').onclick=()=>el('draft').close();
