@@ -12,11 +12,18 @@ Open **mcf/index.html** in a modern desktop browser. This English edition includ
 
 ### Presenting the introduction
 
-Use Page Down and Page Up or the four chapter buttons. Start with the irregular surface in Motion, then compare a shrinking sphere and cylinder at fixed and magnified scales in Singularities. Special solutions compares the motion in two frames. Results gives a short reading list with sources. **Analysis ↗** opens the full numerical tools. **← Introduction** returns to the last chapter.
+Use Page Down and Page Up or the four chapter buttons. The introduction draws on [Tom Ilmanen’s lectures](https://arxiv.org/abs/2601.21952).
+
+1. **Motion** asks how to decrease area. Follow a dent as it moves outward and check the first variation.
+2. **Singularities** asks how a smoothing flow can develop unbounded curvature. Compare a whole sphere collapsing with the cylindrical model of a neck pinch.
+3. **Special solutions** compares a fixed singular point with a moving tip. The expander illustrates evolution from a corner. The Angenent oval shows how an ancient solution can change shape.
+4. **Results** asks which models occur and what changes for immersed surfaces.
+
+Open **Methods & limits** for the derivations and references. **Analysis ↗** opens the full numerical tools. **← Introduction** returns to the last chapter.
 
 In **Results**, select **Edit result** or choose **Edit talk → New result**. Give the entry a short menu name. Enter a date and publication status, a question, the conclusion with its assumptions, why it matters and an HTTPS paper link. Choose **Present** to review it, then **Export HTML** for an offline copy and **Save JSON** for the next update. New entries appear first. The list is curated manually. Export does not publish to GitHub.
 
-Schema 4 stores these entries separately in `results`. Importing a version 1–3 backup adds the new introductory text and starter results while retaining earlier notes.
+Schema 5 keeps entries in `results` and supports backups from versions 1–4. The editor adds the new lecture blocks and refreshes earlier default wording only where the text still matches. It keeps your edited questions, notes and results.
 
 **Curvature vectors** in Motion displays the projected normal velocity at a subset of mesh vertices. Click a point for its speed in three dimensions. A short arrow can mean the point is moving almost straight toward you. The initial radial graph has 18 bumps and dents. The earlier mesh toggle has been retired.
 

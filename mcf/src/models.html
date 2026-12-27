@@ -5,6 +5,12 @@
   </div>
   <div class="row"><button class="soft" id="fNotes">Why these limits? ↗</button><button id="dimSwitch" aria-pressed="false">3D surface</button></div>
  </div>
+ <div id="watch" aria-live="polite">
+  <p hidden data-which="shrink"><strong data-slot="model-shrink-title"></strong> <span data-slot="tour-shrink"></span></p>
+  <p hidden data-which="translate"><strong data-slot="model-translate-title"></strong> <span data-slot="tour-translate"></span></p>
+  <p hidden data-which="expand"><strong data-slot="model-expand-title"></strong> <span data-slot="tour-expand"></span></p>
+  <p hidden data-which="oval"><strong data-slot="model-oval-title"></strong> <span data-slot="tour-oval"></span></p>
+ </div>
  <section class="panel">
  <div class="fplots">
   <div><div class="row between"><h2 id="fH0"></h2><output id="fT0"></output></div>

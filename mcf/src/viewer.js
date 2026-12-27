@@ -358,7 +358,7 @@ function init(id){load({...models[id],id},id==='multi'?640:id==='oval'?768:id===
 for(let id of ['rot','eight','multi','torus','circle','oval'])$('model').add(new Option(modelName(id),id));
 $('model').onchange=()=>init($('model').value);
 function modal(id){tour.pause();familyView.stop();pauseLecture();stop();$(id).showModal();$(id).scrollTop=0;}
-$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:tour.guided()&&tour.index()===1?0:tour.guided()&&tour.index()===3?5:0);$('def').onclick=()=>openNotes(3);
+$('help').onclick=()=>openNotes(familyView.visible()?6:researchActive?2:tour.guided()&&tour.index()===1?2:tour.guided()&&tour.index()===3?5:0);$('def').onclick=()=>openNotes(3);
 
 for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close();
 $('edit').onclick=()=>{

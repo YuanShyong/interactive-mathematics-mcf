@@ -81,7 +81,7 @@ const familyView=(()=>{
   group.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));pairs.forEach((b,i)=>b.setAttribute('aria-pressed',i===pair));
   $('pairGroup').hidden=n!==0;$('fInspect').hidden=n===3;
   put('fInspect',n===2?'Compare figure eight in 02 ↗':n===1?'Check cylinder in 02 ↗':'Inspect oval in 02 ↗');
-  put('fNotes',n===0?'Why these limits? ↗':'Equations ↗');
+  put('fNotes',n===0?'Why these limits? ↗':'Solitons & time ↗');
   put('fLegend',n===0?'Solid · rescaled oval    /    Ring · fixed basepoint    /    ΔX · local gap':n===4?'Compare aspect ratios as the oval contracts.':'Watch the right profile as physical time changes.');
   $('fGesture').hidden=!three;$('dimSwitch').setAttribute('aria-pressed',three);
   for(let c of document.querySelectorAll('.fplots canvas'))c.classList.toggle('rotatable',three);

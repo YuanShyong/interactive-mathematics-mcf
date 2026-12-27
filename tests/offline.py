@@ -22,6 +22,11 @@ def check(browser, destination):
         page.wait_for_function("key => m.id === key && $('busy').hidden", arg=key)
 
     assert page.is_visible("#motionText")
+    assert page.locator("#motionText .equationLine .katex").count() == 2
+    active_note = "#pages article:not([hidden])"
+    click("#introArea")
+    assert evaluate("page===1") and "Cauchy" in page.inner_text(active_note)
+    page.keyboard.press("Escape")
     page.wait_for_selector("#goMesh:enabled")
     assert not page.locator("#meshLines").count()
     globe = page.locator("#globe")
@@ -53,9 +58,9 @@ def check(browser, destination):
     assert page.locator(".notebar button").last.inner_text() == "References"
     page.locator(".notebar button").last.click()
     links = page.locator(".bibliography a").evaluate_all("links=>links.map(a=>a.href)")
-    assert len(set(links))==len(links)==12
-    assert sum(url.startswith("https://doi.org/") for url in links)==7
-    assert sum(url.startswith("https://arxiv.org/abs/") for url in links)==5
+    assert len(set(links))==len(links)==14
+    assert sum(url.startswith("https://doi.org/") for url in links)==8
+    assert sum(url.startswith("https://arxiv.org/abs/") for url in links)==6
     assert page.is_disabled("#nextNote")
     page.keyboard.press("ArrowLeft")
     assert evaluate("page===7")
@@ -65,6 +70,12 @@ def check(browser, destination):
     page.keyboard.press("Escape")
     page.keyboard.press("PageDown")
     click("#tube")
+    assert page.is_visible("#pinch [data-slot=tour-neck]")
+    assert page.is_visible("#pinch [data-slot=tour-cylinder-law] .katex")
+    assert not page.is_visible("#pinch [data-slot=tour-sphere-law]")
+    click("#introCurvature")
+    assert evaluate("page===2") and "diffusion" in page.inner_text(active_note)
+    page.keyboard.press("Escape")
     click("#runExact")
     page.wait_for_function("Number($('clock').value)>0")
     click("#resetExact")
@@ -75,6 +86,14 @@ def check(browser, destination):
     assert float(page.inner_text("#magnitude")) == 20
     page.keyboard.press("PageDown")
     assert page.is_visible("#modelLead")
+    for family in ("shrink", "translate", "expand", "oval"):
+        click(f"#familyPick [data-f={family}]")
+        assert page.is_visible(f"#watch [data-which={family}] strong")
+        assert page.locator("#watch p:visible").count() == 1
+    click("#fNotes")
+    assert evaluate("page===6") and "Eternal" in page.inner_text(active_note)
+    assert page.locator(active_note + " .katex .mtable").count()
+    page.keyboard.press("Escape")
     page.keyboard.press("PageDown")
     assert page.locator("#story a").count()
     click("#editStory")

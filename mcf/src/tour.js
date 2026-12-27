@@ -54,8 +54,8 @@ const tour=(()=>{
  function shape(isTube){
   pause();tube=isTube;
   $('ball').setAttribute('aria-pressed',!tube);$('tube').setAttribute('aria-pressed',tube);
-  katex.render(tube?'r(t)=\\sqrt{1-2t}':'r(t)=\\sqrt{1-4t}',$('radiusEq'),{displayMode:true});
-  put('shapeNote',tube?'An infinite round cylinder collapses toward its axis. Only a strip is shown. This is an exact solution and a model for neck pinches.':'A unit sphere shrinks toward a single point. The dashed outline marks its initial size. Both views stop just before extinction.');
+  const shape=tube?'cylinder':'sphere';
+  for(const el of $('pinch').querySelectorAll('[data-example]'))el.hidden=el.dataset.example!==shape;
   draw();
  }
  function play(){
@@ -71,6 +71,8 @@ const tour=(()=>{
  $('runExact').onclick=play;
  $('clock').oninput=()=>{pause();draw()};
  $('resetExact').onclick=()=>{$('clock').value=0;pause();draw()};
+ $('introArea').onclick=()=>openNotes(1);
+ $('introCurvature').onclick=()=>openNotes(2);
  $('ball').onclick=()=>shape(false);$('tube').onclick=()=>shape(true);
  new ResizeObserver(draw).observe($('collapse'));
  function updateNews(items,render){

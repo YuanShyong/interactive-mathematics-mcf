@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "project": "mcf",
   "fixed": [
     {
@@ -40,7 +40,7 @@
     {
       "id": "speed-law",
       "type": "Equation",
-      "text": "(\\partial_t X)^\\perp = \\vec H = -H\\nu"
+      "text": "(\\partial_t X)^\\perp=\\vec H=\\Delta_{M_t}X"
     },
     {
       "id": "area-law",
@@ -110,7 +110,7 @@
     {
       "id": "model-shrink-title",
       "type": "Heading",
-      "text": "Shrinkers preserve shape under dilation"
+      "text": "Can a surface shrink without changing shape?"
     },
     {
       "id": "model-shrink-caption",
@@ -125,7 +125,7 @@
     {
       "id": "model-translate-title",
       "type": "Heading",
-      "text": "A translator moves without changing shape"
+      "text": "What if the curvature grows faster?"
     },
     {
       "id": "model-translate-caption",
@@ -140,7 +140,7 @@
     {
       "id": "model-expand-title",
       "type": "Heading",
-      "text": "An expander smooths a wedge"
+      "text": "Can the flow continue past a singularity?"
     },
     {
       "id": "model-expand-caption",
@@ -155,7 +155,7 @@
     {
       "id": "model-oval-title",
       "type": "Heading",
-      "text": "An ancient solution can change shape"
+      "text": "Must an ancient solution keep its shape?"
     },
     {
       "id": "model-oval-caption",
@@ -170,62 +170,107 @@
     {
       "id": "tour-motion",
       "type": "Heading",
-      "text": "Which way will the surface move?"
+      "text": "How should a surface move to decrease its area?"
     },
     {
       "id": "tour-rule",
       "type": "Text",
-      "text": "Pick a point on the surface. Add its two principal curvatures to get $H$. The point moves along the normal with speed $|H|$. The sign tells you which way."
+      "text": "Imagine a surface pulled by surface tension. To reduce area most efficiently, let each point move with normal velocity $\\vec H$, the mean curvature vector."
     },
     {
       "id": "tour-try",
       "type": "Text",
-      "text": "Turn on Curvature vectors and press Play. Watch the orange dents fill in. How can parts of the surface move outward while the total area falls?"
+      "text": "Turn on Curvature vectors and press Play. The bumps move in and the dents fill out. How can both motions reduce area?"
     },
     {
       "id": "tour-singular",
       "type": "Heading",
-      "text": "What happens as the radius goes to zero?"
+      "text": "How can a smoothing process create singularities?"
     },
     {
       "id": "tour-singularLead",
       "type": "Text",
-      "text": "Start with a sphere or cylinder of radius one. As the radius shrinks, the curvature increases and the surface moves faster. At time $T$ the radius reaches zero."
+      "text": "A round sphere has no bumps to smooth out. Yet as it shrinks, its curvature increases and it shrinks even faster. Starting at radius one, it disappears at $T=1/4$."
     },
     {
       "id": "tour-zoom",
       "type": "Text",
-      "text": "Watch the two views together. On the right we keep the radius equal to one. This is the simplest example of a blow-up."
+      "text": "On the right, we magnify the shrinking sphere to keep its radius equal to one. What can we still see when the sphere on the left is too small to make out?"
     },
     {
       "id": "tour-special",
       "type": "Heading",
-      "text": "Does the shape change?"
+      "text": "What does a singularity look like under a microscope?"
     },
     {
       "id": "tour-shrink",
       "type": "Text",
-      "text": "This circle is a slice through a shrinking cylinder. On the right we undo the shrinking. The circle stays put."
+      "text": "At a neck pinch, a blow-up centered at the singular point and time can reveal a shrinking cylinder. On the right, dividing lengths by $\\sqrt{-t}$ keeps its radius fixed."
     },
     {
       "id": "tour-translate",
       "type": "Text",
-      "text": "The grim reaper cylinder slides to the left at constant speed. On the right we travel with it."
+      "text": "If curvature grows faster than $1/\\sqrt{T-t}$, we can zoom in further and follow the tip. A translator can appear at this scale. The grim reaper cylinder shows what translation looks like."
     },
     {
       "id": "tour-expand",
       "type": "Text",
-      "text": "Two rays meet at a corner. As the corner rounds off, the curve grows. Divide lengths by $\\sqrt{t}$ and the curve stands still."
+      "text": "Start with a corner at $t=0$. Watch it round off for $t>0$. This example shows one way forward. Could a cone admit two different smooth continuations?"
     },
     {
       "id": "tour-oval",
       "type": "Text",
-      "text": "The Angenent oval has been evolving for all past time. Even after we fix its height, it gets rounder. The oval times a line gives an ancient surface that is not a soliton."
+      "text": "A blow-up stretches the past. An ancient solution extends back indefinitely. Watch the Angenent oval on the right. Its height stays fixed, yet it gets rounder. This ancient flow is not a soliton."
     },
     {
       "id": "tour-news",
       "type": "Heading",
-      "text": "What do we know about singularities?"
+      "text": "Which singularities can actually occur?"
+    },
+    {
+      "id": "tour-heat",
+      "type": "Text",
+      "text": "Like heat diffusion, this motion smooths out bumps. Will the surface stay smooth forever?"
+    },
+    {
+      "id": "tour-cylinder",
+      "type": "Text",
+      "text": "A thin neck can pinch while the rest of a closed surface stays smooth. Here we isolate a model of the neck. A round cylinder of radius one collapses onto its axis at $T=1/2$."
+    },
+    {
+      "id": "tour-neck",
+      "type": "Text",
+      "text": "Why does an infinite cylinder appear when we start with a closed surface? As we zoom in on the neck, the lobes on either side move out of view."
+    },
+    {
+      "id": "tour-ball-note",
+      "type": "Text",
+      "text": "Can a singularity form in just one place? Imagine two large lobes joined by a thin neck. Choose Cylinder to see a model of the neck."
+    },
+    {
+      "id": "tour-tube-note",
+      "type": "Text",
+      "text": "The two lobes lie outside this model. What you see is part of an infinite cylinder evolving by mean curvature flow."
+    },
+    {
+      "id": "tour-scale",
+      "type": "Text",
+      "text": "Magnify distances by $\\lambda$ and slow the movie down by a factor of $\\lambda^2$. The new movie still satisfies mean curvature flow."
+    },
+    {
+      "id": "tour-results-lead",
+      "type": "Text",
+      "text": "Start with a smooth, closed surface in $\\mathbb R^3$. How much can we predict about its singularities? What changes if we allow the surface to cross itself?"
+    },
+    {
+      "id": "tour-sphere-law",
+      "type": "Equation",
+      "text": "R'=-\\frac{2}{R},\\qquad R(t)=\\sqrt{1-4t}"
+    },
+    {
+      "id": "tour-cylinder-law",
+      "type": "Equation",
+      "text": "R'=-\\frac{1}{R},\\qquad R(t)=\\sqrt{1-2t}"
     }
   ],
   "pages": [
@@ -236,12 +281,12 @@
         {
           "id": "flow-1",
           "type": "Title",
-          "text": "Which way does a surface move?"
+          "text": "From surface tension to a geometric heat equation"
         },
         {
           "id": "flow-2",
           "type": "Text",
-          "text": "Let $X(\\cdot,t):M^2\\to\\mathbb R^3$ be a smooth family of immersions with image $M_t$. For a unit normal $\\nu$, set $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$. We use the sum of the principal curvatures, with no factor of one half."
+          "text": "Consider a smooth immersion $X(\\cdot,t):M^2\\to\\mathbb R^3$ with image $M_t$. We choose $H=\\operatorname{div}_{M_t}\\nu=\\kappa_1+\\kappa_2$ for a unit normal $\\nu$. With this convention $\\vec H=-H\\nu$. The two principal curvatures add, so a saddle can have zero mean curvature even when it bends sharply."
         },
         {
           "id": "flow-3",
@@ -252,6 +297,21 @@
           "id": "flow-4",
           "type": "Text",
           "text": "Choose the outward normal. Where $H>0$ the surface moves inward. Where $H<0$ it moves outward. If we reverse the normal, $H$ also changes sign, so the vector stays the same. Tangential motion only changes how we label points."
+        },
+        {
+          "id": "flow-heat",
+          "type": "Heading",
+          "text": "Why does the surface smooth out?"
+        },
+        {
+          "id": "flow-heat-text",
+          "type": "Text",
+          "text": "If we move points normally, each coordinate of $X$ satisfies a heat equation on the surface. The Laplacian changes with the surface. Small bumps smooth out, yet the whole surface may still collapse."
+        },
+        {
+          "id": "flow-heat-law",
+          "type": "Equation",
+          "text": "\\partial_t X=\\Delta_{M_t}X"
         },
         {
           "id": "flow-5",
@@ -271,7 +331,7 @@
         {
           "id": "flow-8",
           "type": "Prompt",
-          "text": "Turn on Curvature vectors. Pick a point in a dent, then one on a bump. Which moves faster?"
+          "text": "Try the orange dent in Motion. What happens to its speed as it fills in? Then compare the dent with a sphere that starts out perfectly round."
         }
       ]
     },
@@ -295,6 +355,26 @@
           "text": "\\frac{d}{dt}|M_t|=\\int_{M_t}\\operatorname{div}_{M_t}V\\,d\\mu_t=-\\int_{M_t}\\langle\\vec H,V\\rangle\\,d\\mu_t."
         },
         {
+          "id": "area-budget",
+          "type": "Heading",
+          "text": "What does “steepest” mean?"
+        },
+        {
+          "id": "area-budget-text",
+          "type": "Text",
+          "text": "We can always move faster by multiplying the velocity by a constant. To compare directions fairly, fix the $L^2$ norm of the normal velocity. Cauchy–Schwarz gives"
+        },
+        {
+          "id": "area-bound",
+          "type": "Equation",
+          "text": "\\frac{d}{dt}|M_t|\\geq-\\|\\vec H\\|_{L^2(M_t)}\\,\\|V^\\perp\\|_{L^2(M_t)}."
+        },
+        {
+          "id": "area-steep",
+          "type": "Text",
+          "text": "When $\\vec H$ is nonzero in $L^2$, the fastest decrease occurs for $V^\\perp=c\\vec H$ with one positive constant $c$ over the surface. Choosing $c=1$ gives mean curvature flow."
+        },
+        {
           "id": "area-4",
           "type": "Text",
           "text": "Along mean curvature flow, the normal velocity is $\\vec H$. The tangential component is orthogonal to it, hence"
@@ -307,7 +387,7 @@
         {
           "id": "area-6",
           "type": "Text",
-          "text": "Both inward and outward motion reduce the total area because the integrand is $H^2$. The area can stop decreasing only if $H$ vanishes everywhere. In this sense MCF is the negative $L^2$ gradient flow of area."
+          "text": "The square explains the orange dents. Where $H<0$, the surface moves outward. Where $H>0$, it moves inward. Both regions contribute to the decrease of total area. Equality would require $H=0$ everywhere."
         },
         {
           "id": "area-7",
@@ -331,14 +411,79 @@
       "title": "Singularities",
       "blocks": [
         {
-          "id": "limits-1",
+          "id": "reaction-title",
           "type": "Title",
-          "text": "What do we see when we zoom in?"
+          "text": "How can smoothing lead to blow-up?"
+        },
+        {
+          "id": "reaction-pre",
+          "type": "Text",
+          "text": "Follow a point moving normally on a smooth surface in $\\mathbb R^3$. Write $A$ for the second fundamental form. Its squared norm satisfies"
+        },
+        {
+          "id": "reaction-law",
+          "type": "Equation",
+          "text": "\\partial_t |A|^2=\\underbrace{\\Delta_{M_t}|A|^2}_{\\text{diffusion}}\\;\\underbrace{-2|\\nabla A|^2}_{\\text{dissipation}}+\\underbrace{2|A|^4}_{\\text{reaction}}."
+        },
+        {
+          "id": "reaction-ex",
+          "type": "Text",
+          "text": "Diffusion smooths spatial variations. The positive reaction term amplifies curvature, much as in $u_t=\\Delta u+u^2$. On a round sphere the first two terms vanish. For $u=|A|^2$ the equation reduces to $du/dt=2u^2$, which forces blow-up in finite time."
+        },
+        {
+          "id": "reaction-shapes",
+          "type": "Heading",
+          "text": "Two ways to collapse"
+        },
+        {
+          "id": "reaction-ode",
+          "type": "Equation",
+          "text": "\\begin{aligned}\\text{Sphere:}\\quad&R'=-2/R,\\quad R^2=1-4t,\\quad T=1/4.\\\\\\text{Cylinder:}\\quad&R'=-1/R,\\quad R^2=1-2t,\\quad T=1/2.\\end{aligned}"
+        },
+        {
+          "id": "reaction-neck",
+          "type": "Text",
+          "text": "Both start at radius one. The sphere curves in two directions, the cylinder in just one. Both satisfy $|A|^2=1/[2(T-t)]$. Knowing the rate alone cannot tell us the shape. A cylindrical neck pinch is local. The radius of the neck tends to zero while distant regions can stay smooth."
+        },
+        {
+          "id": "tangent-title",
+          "type": "Heading",
+          "text": "Zooming in at a fixed singular event"
+        },
+        {
+          "id": "tangent-law",
+          "type": "Equation",
+          "text": "M_s^{\\lambda}=\\lambda\\big(M_{T+s/\\lambda^2}-x_0\\big),\\qquad s<0,\\quad\\lambda\\to\\infty."
+        },
+        {
+          "id": "tangent-why",
+          "type": "Text",
+          "text": "Keep $(x_0,T)$ fixed. A subsequential weak limit is a tangent flow. Huisken’s monotonicity formula forces equality in the limit. On the smooth part at $s=-1$ this gives $\\vec H+X^\\perp/2=0$. The limit shrinks self-similarly. See Entropy for the square that vanishes."
+        },
+        {
+          "id": "tangent-link",
+          "type": "Text",
+          "text": "The right panel in Singularities rescales each snapshot by $1/R(t)$. For these two exact solutions this differs from $1/\\sqrt{T-t}$ by a constant. To study a whole limit flow, we also rescale time."
+        },
+        {
+          "id": "limits-1",
+          "type": "Heading",
+          "text": "What if we follow the points of highest curvature?"
         },
         {
           "id": "limits-2",
           "type": "Text",
           "text": "Let $A$ denote the second fundamental form and $Q(t)=\\max_{M_t}\\vert A\\vert $. Before a finite singular time $T$, bounded $\\sup_{t<T}(T-t)Q(t)^2$ means Type I. Unbounded growth means Type II. This test for compact smooth flows requires information about the singular time."
+        },
+        {
+          "id": "limits-type2",
+          "type": "Text",
+          "text": "Compare the curvature length $\\ell(t)=1/Q(t)$ with the parabolic length $\\sqrt{T-t}$. In Type II there are times $t_i\\uparrow T$ with $\\ell(t_i)/\\sqrt{T-t_i}\\to0$. We can follow the moving tips at that finer scale."
+        },
+        {
+          "id": "limits-tip",
+          "type": "Text",
+          "text": "In rotationally symmetric noncompact examples of Isenberg and Wu, a suitable rescaling near the tip gives a translating bowl. The grim reaper cylinder in Special solutions illustrates translation. It is a separate exact solution. The growth rate by itself does not identify a translator."
         },
         {
           "id": "limits-3",
@@ -549,6 +694,12 @@
           "text": "The flow and its singularities"
         },
         {
+          "id": "sources-ilmanen",
+          "type": "Reference",
+          "text": "Lectures on Mean Curvature Flow and Related Equations ↗\nT. Ilmanen · 1995 lecture notes, Lectures 1–3 · arXiv:2601.21952 (posted 2026)",
+          "url": "https://arxiv.org/abs/2601.21952"
+        },
+        {
           "id": "sources-3",
           "url": "https://arxiv.org/abs/1406.7765",
           "type": "Reference",
@@ -601,6 +752,12 @@
           "url": "https://doi.org/10.1007/s00526-006-0033-1"
         },
         {
+          "id": "sources-iw",
+          "type": "Reference",
+          "text": "Mean curvature flow of noncompact hypersurfaces with Type-II curvature blow-up ↗\nJ. Isenberg & H. Wu · J. Reine Angew. Math. 754 (2019), 225–251",
+          "url": "https://doi.org/10.1515/crelle-2017-0019"
+        },
+        {
           "id": "soliton-note-22",
           "type": "Reference",
           "text": "Self-similarly expanding networks to curve shortening flow ↗\nO. C. Schnürer & F. Schulze · Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 6 (2007), 511–528",
@@ -631,7 +788,22 @@
         {
           "id": "soliton-note-2",
           "type": "Text",
-          "text": "How far back does the solution exist? An ancient solution exists for all past time. How does it move? A soliton keeps its shape up to scaling and rigid motions. Shrinkers are ancient, translators exist for all time, and our expander starts at $t=0$ with a corner."
+          "text": "“Ancient” tells us how far back a solution exists. “Soliton” tells us how it moves. A soliton keeps its shape up to scaling and rigid motions. Can a solution exist for all past time and still change shape?"
+        },
+        {
+          "id": "soliton-guide",
+          "type": "Equation",
+          "text": "\\begin{array}{lccc}\\text{Solution}&\\text{Ancient}&\\text{Eternal}&\\text{Soliton}\\\\\\hline \\text{Shrinking sphere or cylinder}&\\text{Yes}&\\text{No}&\\text{Yes}\\\\\\text{Grim reaper cylinder or bowl}&\\text{Yes}&\\text{Yes}&\\text{Yes}\\\\\\text{Expander from a wedge}&\\text{No}&\\text{No}&\\text{Yes}\\\\\\text{Angenent oval}\\times\\mathbb R&\\text{Yes}&\\text{No}&\\text{No}\\end{array}"
+        },
+        {
+          "id": "soliton-clock",
+          "type": "Text",
+          "text": "An eternal solution exists for every real time, so it is also ancient. Here “ancient” means the solution extends arbitrarily far into the past. We set the extinction time of the shrinker and the oval to zero."
+        },
+        {
+          "id": "soliton-clock2",
+          "type": "Heading",
+          "text": "How to read the two views"
         },
         {
           "id": "soliton-note-3",
@@ -667,6 +839,26 @@
           "id": "soliton-note-9",
           "type": "Text",
           "text": "We integrate the ODE by RK4 with step $1/128$ to $\\xi=10$ and extend the tail by its tangent line. The dotted rays show the estimated limiting slopes. The expander is a separate positive-time example."
+        },
+        {
+          "id": "soliton-after",
+          "type": "Heading",
+          "text": "Can the same singular shape have two futures?"
+        },
+        {
+          "id": "soliton-afterText",
+          "type": "Text",
+          "text": "The two rays of the wedge meet at a corner. Extending the wedge along a line gives a crease. The animation shows one smooth evolution for positive times."
+        },
+        {
+          "id": "soliton-cone",
+          "type": "Text",
+          "text": "Ilmanen’s Lecture 2 asks a related question for a double cone in $\\mathbb R^3$. Can the two sides separate, or can a neck join them? For suitable cones both are possible. Two self-expanders can start from the same cone and have different topologies."
+        },
+        {
+          "id": "soliton-order",
+          "type": "Text",
+          "text": "The shrinker describes the approach to a singular time. An expander can describe a smooth evolution away from a singular shape. The two animations here use different initial data."
         },
         {
           "id": "soliton-note-10",

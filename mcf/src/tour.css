@@ -94,3 +94,51 @@ body.guided{background:#f6f8f6}
 #pages .bibliography h3{margin:0}
 #pages .bibliography h3+h4{margin-top:14px}
 @media(max-width:660px){.guided #intro .stage{height:275px}.meshHead{gap:8px}.meshDark .gesture{margin-left:0}.meshHead h2{font-size:17px}}
+/* Keep the question and the mathematical observation next to the experiment. */
+.guided #intro .lecture,.tourSpread{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3.3vw,62px)}
+.tourText h2{font-size:clamp(30px,2.87vw,50px)}
+.tourText p{font-size:clamp(16px,1.28vw,21px);line-height:1.47;margin:14px 0}
+.tourText p.bridge{font-size:clamp(15px,1.18vw,18px);margin:12px 0 0}
+.tourText .tourNext{margin-top:14px}
+.velocityRead{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.noteLink{padding:4px 0;min-height:28px;background:none;border:0;color:var(--teal);font-size:14px}
+.noteLink:hover{text-decoration:underline;background:none}
+#shapeNote{font-size:clamp(15px,1.15vw,18px);color:#304d55}
+#watch{display:none}
+.guided #watch{display:block;margin-bottom:14px;border-left:3px solid #309c89;padding-left:14px}
+#watch p{margin:0;font-size:clamp(16px,1.22vw,20px);line-height:1.53;color:#304d55}
+#watch strong{color:#00685f}
+.guided #modelLead{margin-bottom:0}
+.guided #modelLead h2{font-size:clamp(27px,2.55vw,43px)}
+.guided #families .fplots canvas{height:clamp(215px,32vh,480px)}
+#pages .mathDisp{overflow-x:auto}
+@media(min-width:931px) and (max-height:830px){
+ .guided #intro,.guided #pinch,.guided #highlights{padding-top:18px}
+ .guided #modelLead{margin-top:16px}
+ .tourText h2{font-size:clamp(30px,2.69vw,39px)}
+ .tourText p{font-size:clamp(16px,1.26vw,18px);margin:11px 0}
+ .tourText .kicker{margin-bottom:8px}
+ .tourText .areaStat{padding:8px 0 0}
+ .tourText .bridge{margin-top:6px}
+ .tourText .tourNext{margin-top:10px}
+ .guided #families .fbar{padding:9px 0}
+ .guided #families .fplots canvas{height:clamp(180px,calc(100vh - 522px),32vh)}
+}
+@media(max-width:930px){
+ .guided #intro .lecture,.tourSpread{grid-template-columns:minmax(0,1fr)}
+ .tourText{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tourText .equationLine{font-size:16px}
+ .tourText p,.tourText p.bridge{margin:6px 0}
+ #pinch [data-example]{grid-row:3/6;grid-column:1}
+}
+@media(min-width:661px) and (max-width:930px){
+ #motionText [data-slot=tour-rule]{grid-row:3/5}
+ #motionText .observe{grid-column:1;grid-row:5/7}
+ #motionText .tourNext{justify-self:start}
+ #pinch .areaStat{font-size:13px;gap:6px}
+}
+@media(max-width:660px){
+ .tourText p,.tourText p.bridge{margin:12px 0}
+ .tourText .equationLine{font-size:clamp(14px,4vw,17px)}
+ #watch p{font-size:15px}
+}

@@ -6,25 +6,35 @@
  <small id="tourHint">Page Up / Page Down</small>
 </nav>
 <section id="motionText" class="tourText">
- <div class="kicker">01　/　The local rule</div>
+ <div class="kicker">01　/　Motion and area</div>
  <h2 data-slot="tour-motion"></h2>
  <p data-slot="tour-rule"></p>
  <div class="equationLine" data-slot="speed-law"></div>
+ <div class="equationLine" data-slot="area-law"></div>
  <p class="observe" data-slot="tour-try"></p>
  <div class="areaStat"><span>Surface area</span> <strong id="tourArea">—</strong><output id="tourDrop"></output></div>
- <div class="small" id="tourPoint"></div>
- <button class="tourNext" data-step="1">Can the flow stay smooth?　→</button>
+ <div class="velocityRead"><span class="small" id="tourPoint"></span><button class="noteLink" id="introArea">First variation ↗</button></div>
+ <p class="bridge" data-slot="tour-heat"></p>
+ <button class="tourNext" data-step="1">When does smoothness fail?　→</button>
 </section>
 <main id="pinch" hidden>
  <div class="tourSpread">
   <section class="tourText">
    <div class="kicker">02　/　A finite-time singularity</div>
    <h2 data-slot="tour-singular"></h2>
-   <p data-slot="tour-singularLead"></p>
-   <div id="radiusEq" class="equationLine"></div>
-   <p class="observe" data-slot="tour-zoom"></p>
+   <div data-example="sphere">
+    <p data-slot="tour-singularLead"></p>
+    <div class="equationLine" data-slot="tour-sphere-law"></div>
+    <p class="observe" data-slot="tour-zoom"></p>
+   </div>
+   <div data-example="cylinder" hidden>
+    <p data-slot="tour-cylinder"></p>
+    <div class="equationLine" data-slot="tour-cylinder-law"></div>
+    <p class="observe" data-slot="tour-neck"></p>
+   </div>
    <div class="areaStat"><span>Radius</span><strong id="radius"></strong><span>Speed |H|</span><strong id="magnitude"></strong></div>
-   <button class="tourNext" data-step="2">Which shapes stay the same?　→</button>
+   <button class="noteLink" id="introCurvature">Why can curvature blow up? ↗</button>
+   <div><button class="tourNext" data-step="2">What does a blow-up reveal?　→</button></div>
   </section>
   <section class="panel">
    <div class="specimen">
@@ -37,16 +47,17 @@
    <div class="axis"><span>Start</span><span>Approaching T · slowed near extinction</span></div></div>
   </section>
  </div>
- <p class="tourFoot" id="shapeNote"></p>
+ <p class="tourFoot" id="shapeNote"><span data-example="sphere" data-slot="tour-ball-note"></span><span hidden data-example="cylinder" data-slot="tour-tube-note"></span></p>
 </main>
 <section id="modelLead" class="tourHeading" hidden>
  <div><div class="kicker">03　/　Special solutions</div><h2 data-slot="tour-special"></h2></div>
- <button class="tourNext" data-step="3">What do the theorems say?　→</button>
- <p id="watch"><span hidden data-which="shrink" data-slot="tour-shrink"></span><span hidden data-which="translate" data-slot="tour-translate"></span><span hidden data-which="expand" data-slot="tour-expand"></span><span hidden data-which="oval" data-slot="tour-oval"></span></p>
+ <button class="tourNext" data-step="3">What can actually occur?　→</button>
+ <p data-slot="tour-scale"></p>
 </section>
 <main id="highlights" hidden>
  <div class="tourHeading"><div><div class="kicker">04　/　Selected results</div><h2 data-slot="tour-news"></h2></div>
- <button class="tourNext" data-step="0">↺　Back to motion</button></div>
+ <button class="tourNext" data-step="0">↺　Back to motion</button>
+ <p data-slot="tour-results-lead"></p></div>
  <div class="storyGrid"><aside id="papers" aria-label="Select a result"></aside>
  <article id="story" class="panel"></article></div>
  <div class="row between tourFoot"><span>Click the authors’ names to open the paper.</span><button class="plain" id="editStory">Edit result</button></div>
